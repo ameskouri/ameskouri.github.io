@@ -575,7 +575,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <a href="#policies" data-tab="policies">Privacy policies</a>
       <a href="#regulated" data-tab="regulated">Laws</a>
       <a href="#report" data-tab="report">File a complaint</a>
-      <a href="#experts" data-tab="experts">Data and research groups</a>
+      <a href="#experts" data-tab="experts">Research groups</a>
     </nav>
   </div>
 </header>
@@ -696,6 +696,12 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
         <div><label class="field" for="pol-cmp-3">Third app (optional)</label><select id="pol-cmp-3"></select></div>
       </div>
       <div class="table-scroll"><table id="pol-compare"></table></div>
+    </section>
+
+    <section aria-labelledby="exp-data-h">
+      <h2 id="exp-data-h">Download the library</h2>
+      <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels and the supporting quotes.</p>
+      <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
     </section>
 
     <section aria-labelledby="pol-live-h">
@@ -842,19 +848,13 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="exp-h" tabindex="-1">Data and research groups</h1>
+        <h1 id="exp-h" tabindex="-1">Research groups</h1>
       </div>
     </div>
 
-    <section aria-labelledby="exp-data-h">
-      <h2 id="exp-data-h">Download the library</h2>
-      <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels and the supporting quotes.</p>
-      <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
-    </section>
-
     <div class="exp-layout">
       <section aria-labelledby="exp-dir-h">
-        <h2 id="exp-dir-h">Research groups</h2>
+        <h2 id="exp-dir-h">Find a group</h2>
         <p class="exp-data-text">Each group below has published research or investigations on health app privacy. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">reported in 2020</a> that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
         <form id="exp-filters" novalidate>
           <label class="field" for="exp-text">Search</label>
@@ -904,7 +904,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
           <li><a href="#policies">Privacy policies</a></li>
           <li><a href="#regulated">Laws</a></li>
           <li><a href="#report">File a complaint</a></li>
-          <li><a href="#experts">Data and research groups</a></li>
+          <li><a href="#experts">Research groups</a></li>
         </ul>
       </div>
     </div>
