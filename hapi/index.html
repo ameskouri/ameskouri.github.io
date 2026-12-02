@@ -299,6 +299,8 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 .grade { margin: .75rem 0 .5rem; padding: .6rem .8rem; background: var(--surface); max-width: 42rem; }
 .grade strong { font-weight: 800; }
 .grade.over strong { color: var(--alert); }
+.missing { color: var(--warn); font-weight: 700; margin: 1rem 0 0; }
+[aria-invalid="true"] { outline: 2px solid var(--warn); outline-offset: 2px; }
 .ftc { margin-top: 1rem; font-size: var(--s-small); }
 .ftc > p { font-weight: 700; margin: 0 0 .3rem; }
 .ftc ul { margin: 0; padding-left: 1.1rem; }
@@ -773,6 +775,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </div>
       <div id="rep-questions"></div>
 
+      <p class="missing" id="rep-form-missing" role="alert" hidden></p>
       <div class="actions"><button type="submit" class="primary">Show where to file</button></div>
       </div>
     </form>
@@ -793,10 +796,10 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <h2>Write your complaint</h2>
       <form id="rep-packet-form" novalidate>
         <label class="field" for="rep-p-dates">When did it happen?</label>
-        <input type="text" id="rep-p-dates" placeholder="For example, I signed up in March 2025 and noticed in May">
+        <input type="text" id="rep-p-dates" required placeholder="For example, I signed up in March 2025 and noticed in May">
         <label class="field" for="rep-p-what">What happened, step by step</label>
         <p class="hint">Stick to facts, such as dates, what the app did and what its policy says.</p>
-        <textarea id="rep-p-what"></textarea>
+        <textarea id="rep-p-what" required></textarea>
         <label class="field" for="rep-p-said">What the app's privacy policy says about it, in its exact words if you have them</label>
         <textarea id="rep-p-said"></textarea>
         <label class="field" for="rep-p-effect">How it affected you</label>
@@ -811,6 +814,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
           <div class="choice"><input type="checkbox" id="rep-e-emails" value="Emails, ads or messages that show my data was shared"><label for="rep-e-emails">Emails or ads that show my data was shared</label></div>
         </fieldset>
       </form>
+      <p class="missing" id="rep-packet-missing" role="alert" hidden></p>
       <pre class="packet" id="rep-packet" aria-label="Complaint text"></pre>
       <div class="actions">
         <button type="button" class="primary" id="rep-copy">Copy complaint text</button>
@@ -1271,7 +1275,10 @@ function buildPacket(p, today) {
   lines.push(`Complaint about: ${p.service?.trim() || "(name of the app or service)"}`);
   lines.push(`Prepared: ${today}\n`);
   if (p.categories?.length) {
-    lines.push("Type of problem:\n" + p.categories.map((c) => `- ${label(c)}`).join("\n") + "\n");
+    // In the draft the app is named, where the form's checkbox says "it".
+    const name = p.service?.trim();
+    const named = (s) => (name ? s.replace(/^It /, `${name} `).replace(/^Its /, `${name}'s `).replace(/^I asked it /, `I asked ${name} `) : s);
+    lines.push("Type of problem:\n" + p.categories.map((c) => `- ${named(label(c))}`).join("\n") + "\n");
   }
   section("When it happened:", p.dates);
   section("What happened:", p.what);
@@ -1281,6 +1288,7 @@ function buildPacket(p, today) {
   if (p.evidence?.length) {
     lines.push("Evidence I can provide:\n" + p.evidence.map((e) => `- ${e}`).join("\n") + "\n");
   }
+  lines.push("I ask that you look into this.");
   return lines.join("\n").trim() + "\n";
 }
 
@@ -2483,13 +2491,44 @@ const Report = (() => {
     $("#rep-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!data) return;
+      // The form cannot be completed until it names an app and at least one thing that happened.
+      const a = answers();
+      const need = [];
+      if (!a.categories.length) need.push(["what happened", $("#rep-categories input")]);
+      if (!a.service.trim()) need.push(["the app or service", $("#rep-apps").value === OTHER_APP ? $("#rep-service") : $("#rep-apps")]);
+      for (const f of [$("#rep-apps"), $("#rep-service")]) f.removeAttribute("aria-invalid");
+      const miss = $("#rep-form-missing");
+      miss.hidden = !need.length;
+      if (need.length) {
+        miss.textContent = `Before you can continue, choose ${need.map((n) => n[0]).join(" and ")}.`;
+        for (const [, f] of need) if (f.id) f.setAttribute("aria-invalid", "true");
+        $("#rep-results").hidden = true;
+        $("#rep-packet-section").hidden = true;
+        need[0][1].focus();
+        return;
+      }
       showRoutes();
       $("#rep-results").scrollIntoView({ block: "start" });
       $("#rep-results-h").focus({ preventScroll: true });
     });
     $("#rep-packet-form").addEventListener("input", renderPacket);
     $("#rep-form").addEventListener("input", () => { if (!$("#rep-packet-section").hidden) renderPacket(); });
+    // The draft cannot be copied or saved until it says when and what happened.
+    const draftReady = () => {
+      const need = [["when it happened", $("#rep-p-dates")], ["what happened", $("#rep-p-what")]].filter(([, f]) => !f.value.trim());
+      for (const f of [$("#rep-p-dates"), $("#rep-p-what")]) f.removeAttribute("aria-invalid");
+      const miss = $("#rep-packet-missing");
+      miss.hidden = !need.length;
+      if (!need.length) return true;
+      miss.textContent = `Before you can copy or save the complaint, fill in ${need.map((n) => n[0]).join(" and ")}.`;
+      for (const [, f] of need) f.setAttribute("aria-invalid", "true");
+      $("#rep-copy-status").textContent = "";
+      need[0][1].focus();
+      return false;
+    };
+    $("#rep-packet-form").addEventListener("input", () => { if (!$("#rep-packet-missing").hidden && $("#rep-p-dates").value.trim() && $("#rep-p-what").value.trim()) draftReady(); });
     $("#rep-copy").addEventListener("click", async () => {
+      if (!draftReady()) return;
       const text = $("#rep-packet").textContent;
       try {
         await navigator.clipboard.writeText(text);
@@ -2502,6 +2541,7 @@ const Report = (() => {
       }
     });
     $("#rep-download").addEventListener("click", () => {
+      if (!draftReady()) return;
       try {
         browserDownload("health-app-complaint.txt", $("#rep-packet").textContent);
         $("#rep-copy-status").textContent = "Saved.";
