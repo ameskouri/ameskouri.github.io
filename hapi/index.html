@@ -1957,19 +1957,54 @@ const Policies = (() => {
     return pdfReady;
   }
 
+  // A reason the reader can act on. takeFile shows its message as it is.
+  const cantRead = (message) => Object.assign(new Error(message), { plain: true });
+  const MAX_PDF_PAGES = 200;
+  const MAX_CHARS = 1500000;
+  const OTHER_KINDS = [
+    [/\.(docx?|pages|odt|rtf)$/, "Word and similar files can't be read here. Save the policy as a PDF, or copy its text and paste it below."],
+    [/\.(png|jpe?g|gif|webp|heic|bmp|tiff?)$/, "That is a picture, and this check can't read text in pictures. Copy the policy's text and paste it below."],
+    [/\.(zip|rar|7z|gz|tar|dmg|exe|app)$/, "That file is an archive or a program, not a policy. Drop the policy itself as a PDF, saved web page or text file."],
+    [/\.(xlsx?|pptx?|csv|key|numbers)$/, "That file is a spreadsheet or slides, not a policy. Drop the policy as a PDF, saved web page or text file."],
+  ];
+  let fileNote = "";
+  // Reads bytes as text: UTF-8 by default, UTF-16 when the file starts with its marker.
+  function decode(bytes) {
+    if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+    if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
   async function readFile(file) {
-    const name = file.name.toLowerCase();
+    const name = String(file.name || "").toLowerCase();
+    fileNote = "";
+    for (const [kind, message] of OTHER_KINDS) if (kind.test(name)) throw cantRead(message);
+    if (/^(image|audio|video)\//.test(file.type)) throw cantRead("That file is a picture, sound or video, not a policy. Drop the policy as a PDF, saved web page or text file.");
     if (name.endsWith(".pdf") || file.type === "application/pdf") {
-      const lib = await pdfjs();
-      const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
+      let lib;
+      try { lib = await pdfjs(); } catch { throw cantRead("The PDF reader didn't load, which usually means the connection dropped. Try again, or copy the policy's text and paste it below."); }
+      let doc;
+      try {
+        doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
+      } catch (err) {
+        if (/password/i.test(`${err?.name} ${err?.message}`)) throw cantRead("That PDF is locked with a password. Open it, copy the policy's text and paste it below.");
+        throw cantRead("That PDF is damaged or isn't a real PDF. Download it again, or copy the policy's text and paste it below.");
+      }
       const pages = [];
-      for (let i = 1; i <= Math.min(doc.numPages, 200); i++) {
+      for (let i = 1; i <= Math.min(doc.numPages, MAX_PDF_PAGES); i++) {
         const content = await (await doc.getPage(i)).getTextContent();
         pages.push(content.items.map((it) => it.str + (it.hasEOL ? "\n" : " ")).join(""));
       }
-      return pages.join("\n\n");
+      const text = pages.join("\n\n");
+      if (text.replace(/\s/g, "").length < 200) throw cantRead("That PDF has no text in it. It is probably a scan or a set of pictures. Copy the policy's text from its web page and paste it below.");
+      if (doc.numPages > MAX_PDF_PAGES) fileNote = `That PDF has ${doc.numPages} pages. Only the first ${MAX_PDF_PAGES} were read.`;
+      return text;
     }
-    const raw = await file.text();
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    // A file that is not text: zero bytes in the first part mean it is some other format.
+    if (!(bytes[0] === 0xff && bytes[1] === 0xfe) && !(bytes[0] === 0xfe && bytes[1] === 0xff) && bytes.subarray(0, 4000).includes(0)) {
+      throw cantRead("That file isn't text. Drop the policy as a PDF, saved web page or text file, or paste its text below.");
+    }
+    const raw = decode(bytes).replace(/^\ufeff/, "");
     if (/\.html?$/.test(name) || file.type === "text/html") {
       const marked = raw.replace(/<(\/?(?:p|div|li|h[1-6]|br|tr|section|article|ul|ol|table))\b[^>]*>/gi, "\n<$1>");
       const doc = new DOMParser().parseFromString(marked, "text/html");
@@ -1979,17 +2014,39 @@ const Policies = (() => {
     return raw;
   }
 
-  async function takeFile(file) {
-    if (file.size > 25 * 1024 * 1024) { out().replaceChildren(problem({ userMessage: "That file is over 25 MB. Try the policy's own page or a text copy." })); return; }
+  let reading = 0;
+  async function takeFile(file, extra = "") {
+    const mine = ++reading;
+    const say = (userMessage) => out().replaceChildren(problem({ userMessage }));
+    $("#pol-file").value = ""; // so choosing the same file again is noticed
+    if (!file || typeof file.arrayBuffer !== "function") { say("Nothing was dropped that this check can read. Drop a PDF, saved web page or text file, or paste the policy's text below."); return; }
+    if (file.size > 25 * 1024 * 1024) { say("That file is over 25 MB. Try the policy's own page or a text copy."); return; }
+    if (file.size === 0) { say("That file is empty, or it is a folder. Drop the policy itself as a PDF, saved web page or text file."); return; }
     out().replaceChildren(el("p", { class: "busy", text: `Reading ${file.name}...` }));
     try {
-      const text = (await readFile(file)).trim();
-      if (text.length < 200) throw new Error("no readable text was found in it");
+      let text = (await readFile(file)).trim();
+      if (mine !== reading) return; // a newer file was dropped while this one was being read
+      if (text.length < 200) throw cantRead("That file has too little text to be a privacy policy. Check that it is the right file, or paste the policy's text below.");
+      let note = [extra, fileNote].filter(Boolean).join(" ");
+      if (text.length > MAX_CHARS) { text = text.slice(0, MAX_CHARS); note = [note, "That file is very long, so only its first part was read."].filter(Boolean).join(" "); }
       $("#pol-paste").value = text;
       scan();
+      if (note) out().prepend(el("p", { class: "hint file-note", text: note }));
     } catch (err) {
-      out().replaceChildren(problem({ userMessage: `Couldn't read that file: ${err.message}. Try pasting the text instead.` }));
+      if (mine !== reading) return;
+      say(err?.plain ? err.message : "That file couldn't be read. Drop the policy as a PDF, saved web page or text file, or paste its text below.");
     }
+  }
+  // What a drop holds: a file, several files, a folder, or text dragged from another window.
+  function takeDrop(data) {
+    const files = [...(data?.files || [])];
+    const isFolder = [...(data?.items || [])].some((it) => it.kind === "file" && it.webkitGetAsEntry?.()?.isDirectory);
+    if (isFolder) { reading++; out().replaceChildren(problem({ userMessage: "That is a folder. Drop the policy file itself, as a PDF, saved web page or text file." })); return; }
+    if (files.length) { takeFile(files[0], files.length > 1 ? `You dropped ${files.length} files. Only the first, ${files[0].name}, was read.` : ""); return; }
+    const text = (data?.getData?.("text/plain") || "").trim();
+    if (text) { reading++; $("#pol-paste").value = text; scan(); return; }
+    reading++;
+    out().replaceChildren(problem({ userMessage: "Nothing was dropped that this check can read. Drop a PDF, saved web page or text file, or paste the policy's text below." }));
   }
 
   function currentText() {
@@ -2024,9 +2081,17 @@ const Policies = (() => {
     started = true;
     const drop = $("#pol-drop");
     drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
-    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer?.files?.[0]; if (f) takeFile(f); });
-    $("#pol-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (f) takeFile(f); });
+    drop.addEventListener("dragleave", (e) => { if (!drop.contains(e.relatedTarget)) drop.classList.remove("over"); });
+    drop.addEventListener("drop", (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.remove("over"); takeDrop(e.dataTransfer); });
+    // A file dropped anywhere else on the page would make the browser open it and leave the site.
+    // On this page it is read as a policy; on other pages the drop is ignored.
+    window.addEventListener("dragover", (e) => { if ([...(e.dataTransfer?.types || [])].includes("Files")) e.preventDefault(); });
+    window.addEventListener("drop", (e) => {
+      if (![...(e.dataTransfer?.types || [])].includes("Files")) return;
+      e.preventDefault();
+      if (!$('[data-view="policies"]').hidden) { takeDrop(e.dataTransfer); $("#pol-live-h").scrollIntoView({ block: "start" }); }
+    });
+    $("#pol-file").addEventListener("change", (e) => { const fs = [...(e.target.files || [])]; if (fs.length) takeFile(fs[0], fs.length > 1 ? `You chose ${fs.length} files. Only the first, ${fs[0].name}, was read.` : ""); });
     $("#pol-scan").addEventListener("click", scan);
     $("#pol-picks").addEventListener("change", renderCompare);
     $("#exp-data-csv").addEventListener("click", (e) => saveLibrary(e.currentTarget));
