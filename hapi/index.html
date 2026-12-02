@@ -72,7 +72,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .brand-name { font: 700 var(--s-small)/1.1 var(--text); font-stretch: 85%; }
 .brand-name > span { display: block; }
-.brand-name > .the, .title-name > .the { font-size: .62em; font-weight: 500; letter-spacing: .01em; line-height: 1.25; }
+.brand-name > .the, .title-name > .the { font-size: .62em; font-weight: inherit; letter-spacing: .01em; line-height: 1.25; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .tabs a {
   flex: none; display: block; padding: .6rem .9rem .55rem; border-radius: 6px 6px 0 0;
@@ -208,6 +208,8 @@ h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items
 .view:not(.home) .examples { padding-block: 0; }
 .view:not(.home) .examples > h2 { margin-top: 1.75rem; }
 .tool-intro .examples-intro { margin-bottom: 1rem; }
+.intro-points { font-size: var(--s-lead); line-height: 1.4; max-width: 56rem; margin: 0 0 1rem; padding-left: 1.3rem; display: grid; gap: .5rem; }
+.tool-intro .examples-intro:has(+ .intro-points) { margin-bottom: .6rem; }
 .promises .examples-intro { margin-bottom: 1.25rem; }
 .promises-lead { max-width: 44rem; margin: 0 0 2.25rem; }
 @media (max-width: 1100px) { .example-list.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -611,8 +613,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <nav class="tabs" aria-label="Tools">
       <a href="#policies" data-tab="policies">The Library</a>
       <a href="#regulated" data-tab="regulated">Laws</a>
-      <a href="#report" data-tab="report">File a complaint</a>
-      <a href="#experts" data-tab="experts">Research groups</a>
+      <a href="#report" data-tab="report">File a Complaint</a>
+      <a href="#experts" data-tab="experts">Research Groups</a>
     </nav>
   </div>
 </header>
@@ -624,7 +626,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="front-main">
       <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span class="the">The</span> <span>Health App</span> <span>Privacy Index</span></span></h1>
       <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law, and the FTC Act.</p>
-      <h2 id="check-h" class="front-h">App privacy summaries</h2>
+      <h2 id="check-h" class="front-h">App Privacy Summaries</h2>
       <form class="finder" id="home-find-form" role="search" novalidate>
         <label for="home-find">App name</label>
         <div class="finder-row">
@@ -638,26 +640,26 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <p class="front-alt">For an app not in the library, <a href="#policies" data-go="pol-live-h">check its policy</a> from a file or pasted text.</p>
     </div>
     <aside class="sample" id="home-sample" aria-labelledby="sample-h">
-      <h2 id="sample-h">Privacy options in Flo</h2>
+      <h2 id="sample-h">Privacy Options in Flo</h2>
       <p class="sample-meta">Loading Flo's summary...</p>
     </aside>
   </section>
 
   <section class="tasks wrap" aria-labelledby="tasks-h">
-    <h2 id="tasks-h">How to use this site</h2>
+    <h2 id="tasks-h">How to Use This Site</h2>
     <ol class="steps">
       <li>
-        <h3>1. Search the library</h3>
+        <h3>1. Search the Library</h3>
         <p>Our library summarizes the privacy policies of <span id="home-lib-n">100</span> consumer health platforms and shows where you can opt out. For any other app, you can upload or paste its policy to see its reading level and the sentences about personal data.</p>
         <a class="button primary" href="#policies">Search policies</a>
       </li>
       <li>
-        <h3>2. Check your state's laws</h3>
+        <h3>2. Check Your State's Laws</h3>
         <p>Pick your state on our map to see its health privacy laws, your rights under them, and where to complain.</p>
         <a class="button" href="#regulated">See laws by state</a>
       </li>
       <li>
-        <h3>3. If you've been harmed, file a complaint</h3>
+        <h3>3. If You've Been Harmed, File a Complaint</h3>
         <p>Answer a short set of questions about the platform to see which laws likely apply and which agencies accept complaints, listed by relevance. You also receive a draft to paste into their forms.</p>
         <a class="button" href="#report">File a complaint</a>
       </li>
@@ -676,30 +678,30 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </div>
 
     <section class="examples" aria-labelledby="allow-h">
-      <h2 id="allow-h">Common data practices</h2>
+      <h2 id="allow-h">Common Data Practices</h2>
       <ul class="example-list four">
-        <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
-        <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
-        <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
-        <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
+        <li><h3>Selling Sensitive Data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
+        <li><h3>Training AI on Your Data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
+        <li><h3>Keeping Data After You Ask to Delete It</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
+        <li><h3>Transferring Data to a New Owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
       </ul>
     </section>
 
     <div class="paths">
       <div class="path">
-        <h2>Library entries</h2>
+        <h2>Library Entries</h2>
         <p>See what a consumer health platform's privacy policy allows, and how to opt out.</p>
         <button type="button" class="primary" data-jump="pol-lib-h">Search the library</button>
       </div>
       <div class="path">
-        <h2>Other policies</h2>
+        <h2>Other Policies</h2>
         <p>For an app that isn't in the library, upload or paste its privacy policy.</p>
         <button type="button" data-jump="pol-live-h">Check another policy</button>
       </div>
     </div>
 
     <section aria-labelledby="pol-lib-h">
-      <h2 id="pol-lib-h" tabindex="-1">Library search</h2>
+      <h2 id="pol-lib-h" tabindex="-1">Library Search</h2>
       <div class="lib-tools">
         <div><label class="field" for="pol-find">Find an app</label><input type="search" id="pol-find" autocomplete="off" placeholder="Name or company"></div>
         <div><label class="field" for="pol-kind">Kind of app</label><select id="pol-kind"><option value="">All kinds</option></select></div>
@@ -710,7 +712,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </section>
 
     <section aria-labelledby="pol-cmp-h">
-      <h2 id="pol-cmp-h" tabindex="-1">App comparison</h2>
+      <h2 id="pol-cmp-h" tabindex="-1">App Comparison</h2>
       <div id="pol-picks" class="picks">
         <div><label class="field" for="pol-cmp-1">First app</label><select id="pol-cmp-1"></select></div>
         <div><label class="field" for="pol-cmp-2">Second app</label><select id="pol-cmp-2"></select></div>
@@ -720,7 +722,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </section>
 
     <section aria-labelledby="pol-live-h">
-      <h2 id="pol-live-h" tabindex="-1">Policy check</h2>
+      <h2 id="pol-live-h" tabindex="-1">Policy Check</h2>
       <p>Upload or paste a privacy policy to see its reading level and the sentences about personal data.</p>
 
       <div id="pol-drop" class="drop">
@@ -737,7 +739,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </section>
 
     <section aria-labelledby="exp-data-h">
-      <h2 id="exp-data-h">Library data</h2>
+      <h2 id="exp-data-h">Library Data</h2>
       <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
     </section>
 
@@ -756,7 +758,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="reg-h" tabindex="-1">Existing regulation</h1>
+        <h1 id="reg-h" tabindex="-1">Existing Regulation</h1>
         <p class="lede">HIPAA, the federal health privacy law, applies to health care providers and insurers. It does not apply to most consumer health platforms. Those platforms fall under the FTC Act and, in some states, under state privacy and health data laws. The state and federal laws now in force, and those passed but not yet in effect, are listed below.</p>
       </div>
     </div>
@@ -783,8 +785,12 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="rep-h" tabindex="-1">File a complaint</h1>
-        <p class="examples-intro">What a health app does with personal data can differ from what its privacy policy discloses. In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. A <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a> found that 81% left data they collect or share off their Google Play "Data safety" label.</p>
+        <h1 id="rep-h" tabindex="-1">File a Complaint</h1>
+        <p class="examples-intro">What a health app does with personal data can differ from what its privacy policy discloses:</p>
+        <ul class="intro-points">
+          <li>In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy.</li>
+          <li>A <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a> found that 81% left data they collect or share off their Google Play "Data safety" label.</li>
+        </ul>
         <p class="lede">If a consumer health platform misused your data, you can report it to the agencies that enforce privacy law. Answer the questions below to see which agencies handle your complaint and which laws may apply. You will also get a draft to paste into their forms.</p>
       </div>
     </div>
@@ -794,13 +800,13 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <select id="rep-state"><option value="">Choose a state</option></select>
 
       <div id="rep-after-state" hidden>
-      <h2 id="rep-what-h">Complaint details</h2>
+      <h2 id="rep-what-h">Complaint Details</h2>
       <fieldset>
         <legend>Select all that apply.</legend>
         <div id="rep-categories"></div>
       </fieldset>
 
-      <h2>Platform details</h2>
+      <h2>Platform Details</h2>
       <label class="field" for="rep-apps">App or service</label>
       <select id="rep-apps"><option value="">Choose an app</option></select>
       <div id="rep-service-box" hidden>
@@ -816,18 +822,18 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
     <section id="rep-results" hidden aria-live="polite">
       <div id="rep-policy" hidden>
-        <h2 id="rep-policy-h">The app's privacy policy</h2>
+        <h2 id="rep-policy-h">The App's Privacy Policy</h2>
         <div id="rep-policy-out"></div>
       </div>
-      <h2 tabindex="-1" id="rep-results-h">Agencies to contact</h2>
+      <h2 tabindex="-1" id="rep-results-h">Agencies to Contact</h2>
       <ol class="routes" id="rep-routes"></ol>
       <p>You can file with more than one of these.</p>
-      <h2 id="rep-laws-h">Applicable laws</h2>
+      <h2 id="rep-laws-h">Applicable Laws</h2>
       <div id="rep-laws"></div>
     </section>
 
     <section id="rep-packet-section" hidden>
-      <h2>Complaint draft</h2>
+      <h2>Complaint Draft</h2>
       <form id="rep-packet-form" novalidate>
         <label class="field" for="rep-p-dates">When did it happen?</label>
         <input type="text" id="rep-p-dates" required placeholder="For example, I signed up in March 2025 and noticed in May">
@@ -859,7 +865,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </section>
 
     <section class="promises" aria-labelledby="promises-h">
-      <h2 id="promises-h">Past FTC cases</h2>
+      <h2 id="promises-h">Past FTC Cases</h2>
       <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
       <ul class="example-list">
       <li><h3>Flo</h3><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google, and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
@@ -878,8 +884,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="exp-h" tabindex="-1">Research groups</h1>
-        <p class="lede">Each group below has published research or investigations on the privacy practices of consumer health platforms. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">reported in 2020</a> that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
+        <h1 id="exp-h" tabindex="-1">Research Groups</h1>
+        <p class="lede">Each group below has published research or investigations on the privacy practices of consumer health platforms. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">reported in 2020</a> that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement. Read a group's published work through the links in its listing, or reach the group through its contact page.</p>
       </div>
     </div>
 
@@ -891,7 +897,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
           <div class="filter-row">
             <div><label class="field" for="exp-type">Type</label><select id="exp-type"><option value="">Any</option></select></div>
           </div>
-          <fieldset><legend>What they study</legend><div id="exp-tags" class="tag-grid"></div></fieldset>
+          <fieldset><legend>Research Focus</legend><div id="exp-tags" class="tag-grid"></div></fieldset>
         </form>
         <p class="hint" id="exp-count" aria-live="polite"></p>
         <div id="exp-orgs" class="cards"><p class="hint">Loading the directory...</p></div>
@@ -899,7 +905,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </section>
 
       <aside class="panel" aria-labelledby="exp-panel-h">
-        <h2 id="exp-panel-h">Your panel</h2>
+        <h2 id="exp-panel-h">Your Panel</h2>
         <p class="hint" id="exp-panel-empty">No groups yet. Choose "Add to your panel" on any group.</p>
         <ul id="exp-coverage" class="coverage"></ul>
         <ol id="exp-panel-list"></ol>
@@ -920,7 +926,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="postcard">
       <div class="pc-message">
-        <p class="pc-sign">About this site</p>
+        <p class="pc-sign">About This Site</p>
         <p>HAPI is run by Adam Meskouri, an AI &amp; American politics researcher at Harvard University and Duke University. To report a mistake, contact Adam through <a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">ameskouri.github.io</a>.</p>
         <p>The site is not an official publication of Duke University or Harvard University. It is not affiliated with the FTC, any other government agency, or any company it lists, and it is not legal advice.</p>
       </div>
@@ -1966,9 +1972,9 @@ const Policies = (() => {
 
   // The steps for each choice, in one checklist. Deleting what's collected and deleting
   // your data usually share their steps, so a repeated set shows once.
-  const ACTION = { ad_sharing: "Stop sharing for ads", training: "Opt out of AI training or research", keep_access: "Limit uses the app does not need", deletion: "Delete your data", collect: "Delete what it collected" };
+  const ACTION = { ad_sharing: "Stop Sharing for Ads", training: "Opt Out of AI Training or Research", keep_access: "Limit Uses the App Does Not Need", deletion: "Delete Your Data", collect: "Delete What It Collected" };
   function todo(p, evidence) {
-    const box = el("section", { class: "todo", "aria-label": "Opt-out and deletion steps" }, el("h3", { text: "Opt-out and deletion steps" }));
+    const box = el("section", { class: "todo", "aria-label": "Opt-Out and Deletion Steps" }, el("h3", { text: "Opt-Out and Deletion Steps" }));
     const seen = new Set();
     let n = 0;
     for (const qid of ["ad_sharing", "training", "keep_access", "deletion", "collect"]) {
@@ -1981,7 +1987,7 @@ const Policies = (() => {
       seen.add(key);
       n++;
       box.append(el("div", { class: "todo-item" },
-        el("h4", { text: ACTION[qid] + (a.returnable === "some-states" ? ", in some states" : a.returnable === "partial" ? ", for some uses" : "") }),
+        el("h4", { text: ACTION[qid] + (a.returnable === "some-states" ? ", in Some States" : a.returnable === "partial" ? ", for Some Uses" : "") }),
         el("ol", {}, how.steps.map((t) => el("li", { text: t }))),
         how.note ? el("p", { class: "how-note", text: how.note }) : null,
         how.url ? link(how.url, `${p.name}'s help page`) : null));
@@ -2268,7 +2274,7 @@ const Policies = (() => {
       return el("div", {}, ul, btn);
     };
     for (const q of QS) wrap.append(el("h4", { text: q.text }), list(found[q.id], "No sentences mention this topic.", found.more[q.id]));
-    wrap.append(el("h4", { text: "Opt-out and control options" }), list(found.opt_out, "No sentences mention opting out.", found.more.opt_out));
+    wrap.append(el("h4", { text: "Opt-Out and Control Options" }), list(found.opt_out, "No sentences mention opting out.", found.more.opt_out));
     wrap.append(gradeNote());
     out().replaceChildren(wrap);
   }
@@ -2404,7 +2410,7 @@ const AppPage = (() => {
     const report = el("a", { href: "#report", text: `File a complaint about ${p.name}` });
     report.addEventListener("click", (e) => { e.preventDefault(); goTo("report", "rep-h", () => Report.prefill(p.name, null, LAW_KIND[p.kind])); });
     return el("section", { class: "app-next", "aria-labelledby": "app-next-h" },
-      el("h2", { id: "app-next-h", text: "Next steps" }),
+      el("h2", { id: "app-next-h", text: "Next Steps" }),
       el("ul", {}, el("li", {}, report), el("li", {}, laws)));
   }
 
@@ -2457,7 +2463,7 @@ const AppCheck = (() => {
 
   // The laws for these answers, grouped by how likely each one is to apply.
   function laws(results, state) {
-    const titles = { likely: "Likely applies", possible: "Might apply", unlikely: "Unlikely to apply" };
+    const titles = { likely: "Likely Applies", possible: "Might Apply", unlikely: "Unlikely to Apply" };
     const groups = [];
     for (const key of ["likely", "possible", "unlikely"]) {
       const items = results.filter((r) => r.result === key);
@@ -2571,20 +2577,20 @@ const Regulated = (() => {
       ...(laws.length
         ? laws.map((r) => lawCard(r, code))
         : [el("p", { text: `None of the state privacy laws this site tracks apply in ${name}. Federal laws still apply, and ${name}'s attorney general can act against unfair or deceptive business practices.` })]),
-      ...(comingLaws(code).length ? [el("h4", { text: "Passed, not yet in force" }), el("ul", {}, comingLaws(code).map((r) => {
+      ...(comingLaws(code).length ? [el("h4", { text: "Passed, Not Yet in Force" }), el("ul", {}, comingLaws(code).map((r) => {
         const law = (r.short || r.name).replace("{state}", name).replace(/^the /, "The ").replace(/^./, (c) => c.toUpperCase());
         const st = statusText(r.status);
         return el("li", {}, `${/^This law\b/.test(st) ? st.replace(/^This law/, law) : `${law}. ${st}`} `, ...r.citations.filter((c) => r.states.length < 2 || c.label.includes(name)).slice(0, 1).map((c) => link(c.url, "Source")));
       }))] : []),
-      ...(otherStatesLaws(code).length ? [el("h4", { text: "Other states' laws that may apply" }), ...otherStatesLaws(code).map((r) => el("p", {}, `${r.summary} `, ...r.citations.slice(0, 1).map((c) => link(c.url, "Source"))))] : []),
-      el("h4", { text: "Federal laws" }),
+      ...(otherStatesLaws(code).length ? [el("h4", { text: "Other States' Laws That May Apply" }), ...otherStatesLaws(code).map((r) => el("p", {}, `${r.summary} `, ...r.citations.slice(0, 1).map((c) => link(c.url, "Source"))))] : []),
+      el("h4", { text: "Federal Laws" }),
       el("ul", {},
         el("li", { text: "The FTC Act, which bans unfair or deceptive business practices, covers most consumer health platforms." }),
         el("li", { text: "The FTC's Health Breach Notification Rule also covers most consumer health platforms. It makes them tell you when your health data is breached." }),
         el("li", { text: "COPPA, the federal children's privacy law, covers apps for children under 13." }),
         el("li", { text: "HIPAA covers an app only when it works for your doctor, hospital, or health plan." }),
         el("li", { text: "Federal rules also stop companies from selling Americans' health data to certain foreign countries, such as China and Russia." })),
-      el("h4", { text: "Where to file a complaint" }),
+      el("h4", { text: "Where to File a Complaint" }),
       ...(ag ? [el("p", { class: "map-complain" }, `${name}'s complaint office is the ${ag.office.replace(/^the /i, "")}. File `, link(ag.complaint_url, "online"), ag.phone ? ` or call ${ag.phone}.` : ".")]
         : [el("p", { text: `In ${name}, file with the attorney general.` })]),
       el("div", { class: "actions" }, check),
@@ -2638,7 +2644,7 @@ const Report = (() => {
     }
     if (r.id === "state-ag") {
       const s = (data.states || []).find((x) => x.code === a.state);
-      li.append(el("h3", { text: s ? `${s.name} attorney general` : "Your state attorney general" }), ...why);
+      li.append(el("h3", { text: s ? `${s.name} Attorney General` : "Your State Attorney General" }), ...why);
       if (s) {
         li.append(el("p", {}, `${s.name}'s complaint office is the ${s.office.replace(/^the /i, "")}. File `, link(s.complaint_url, "online"), s.phone ? ` or call ${s.phone}.` : "."));
       } else {
@@ -2647,17 +2653,17 @@ const Report = (() => {
       return li;
     }
     if (r.id === "app-store") {
-      li.append(el("h3", { text: "App stores" }), ...why);
+      li.append(el("h3", { text: "App Stores" }), ...why);
       li.append(el("ul", {}, (data.platforms || []).map((p) => el("li", {}, el("p", {}, link(p.url, p.name)), p.how ? el("p", { text: p.how }) : null))));
       return li;
     }
     if (r.id === "watchdogs") {
-      li.append(el("h3", { text: "Research groups" }), ...why);
+      li.append(el("h3", { text: "Research Groups" }), ...why);
       li.append(el("p", {}, el("a", { href: "#experts", text: "Research group directory" })));
       return li;
     }
     if (r.id === "company") {
-      li.append(el("h3", { text: a.service.trim() ? `${a.service.trim()} itself` : "The company itself" }), ...why);
+      li.append(el("h3", { text: a.service.trim() ? `${a.service.trim()} Itself` : "The Company Itself" }), ...why);
       li.append(el("p", { class: "after", text: "Look for a privacy contact near the end of the app's privacy policy." }));
       return li;
     }
