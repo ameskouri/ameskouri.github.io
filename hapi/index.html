@@ -9,14 +9,14 @@
    a statute page, report slips, index cards. One light palette for every viewer, at the user's request. */
 :root {
   --band: #0a0a0a;
-  --band-ink: #f1f1ef;
-  --tab: #2e2b28;
+  --band-ink: #f2f2f2;
+  --tab: #2b2b2b;
   --ground: #ffffff;
-  --surface: #e7e7e4;
-  --paper: #f1f1ef;
+  --surface: #e6e6e6;
+  --paper: #f3f3f3;
   --ink: #0a0a0a;
-  --soft: #4f4b45;
-  --line: #a9a39a;
+  --soft: #4a4a4a;
+  --line: #a3a3a3;
   --accent: #256f82;
   --accent-ink: #ffffff;
   /* the state map: one teal ramp, light to dark */
@@ -498,6 +498,12 @@ button.link { padding-block: .2rem; }
 .how-note { margin: .3rem 0; font-size: var(--s-small); }
 .law-status { margin: .5rem 0 0; }
 .app-next { margin-top: 2.5rem; max-width: 36rem; }
+@media (min-width: 1100px) {
+  .receipt-wrap .receipt { max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 3rem; align-items: start; }
+  .receipt-wrap .receipt > h1, .receipt-wrap .receipt > .grade-note { grid-column: 1 / -1; }
+  .receipt-wrap .receipt > .grade-note { max-width: 60rem; }
+  .receipt-wrap .r-main > .item:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+}
 .app-next h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); margin: 0 0 .75rem; }
 .app-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; font-size: var(--s-lead); }
 @media (max-width: 760px), (pointer: coarse) {
@@ -1846,6 +1852,15 @@ const Policies = (() => {
     listed(past, `${p.ftc?.length ? "Other past" : "Past"} ${past.length === 1 ? "action" : "actions"} over the company's handling of health data:`);
     box.append(el("p", { class: "meta", text: "Legal actions by anyone other than the FTC come from agency and court records, and a summary that lists none may be missing some." }));
     if (grade) box.append(gradeNote());
+    // On a wide screen the summary sits in two columns: what the policy is and what you can do
+    // on the left, the answers on the right. The title stays above both and the footnote below.
+    const kids = [...box.children].filter((c) => !c.matches("h1, .grade-note"));
+    const firstAnswer = kids.findIndex((c) => c.matches(".item"));
+    if (firstAnswer > 0) {
+      const side = el("div", { class: "r-side" }, ...kids.slice(0, firstAnswer));
+      const main = el("div", { class: "r-main" }, ...kids.slice(firstAnswer));
+      box.querySelector("h1").after(side, main);
+    }
     return box;
   }
 
