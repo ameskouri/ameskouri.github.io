@@ -1,0 +1,4085 @@
+{
+  "checked": "2026-12-01",
+  "platforms": [
+    {
+      "id": "23andme",
+      "name": "23andMe",
+      "company": "23andMe Research Institute",
+      "kind": "genetic-testing",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "twenty-four-genetics",
+      "name": "24Genetics",
+      "company": "24GENETICS, S.L.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "seven-cups",
+      "name": "7 Cups",
+      "company": "7 Cups (the policy names no fuller legal entity)",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "aaptiv",
+      "name": "Aaptiv",
+      "company": "Pear Health Labs Inc. dba Aaptiv",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "abify",
+      "name": "Abify: Six Pack Abs at Home",
+      "company": "Passion4Profession (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "easy-fitness-abs-workout",
+      "name": "Abs Workout - Burn Belly Fat (Easy Fitness App)",
+      "company": "TOP FITNESS & HEALTH PTE.LTD.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "caynax-abs-workout",
+      "name": "Abs Workout at Home - Six Pack (A6W)",
+      "company": "Caynax (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "accupedo",
+      "name": "Accupedo Pedometer",
+      "company": "Corusen (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "accurate-heart-rate",
+      "name": "AccuRate Heart Rate Monitor",
+      "company": "Oxford Fitness Ltd",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "ada",
+      "name": "Ada",
+      "company": "Ada Health GmbH",
+      "kind": "symptom-checker",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "adidas-running",
+      "name": "adidas Running",
+      "company": "adidas America, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 1
+    },
+    {
+      "id": "ahealth",
+      "name": "AHEALTH",
+      "company": "Gravity Labs Co., Ltd.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "aid-access",
+      "name": "Aid Access",
+      "company": "Aid Access (the policy names no fuller legal entity)",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "alloy",
+      "name": "Alloy",
+      "company": "Alloy Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "alpha-progression",
+      "name": "Alpha Progression",
+      "company": "Alpha Progression GmbH",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "americas-pharmacy",
+      "name": "America's Pharmacy",
+      "company": "AmericasPharmacy.com (the policy names no fuller legal entity)",
+      "kind": "rx-savings",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "amma-pregnancy",
+      "name": "amma Pregnancy Tracker",
+      "company": "AMMA FAMILY MX, S. de R. L. de C.V.",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "ancestry",
+      "name": "AncestryDNA",
+      "company": "Ancestry.com Operations, L.P., Ancestry.com Operations Inc. and Ancestry.com DNA, LLC",
+      "kind": "genetic-testing",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "anytime-fitness",
+      "name": "Anytime Fitness",
+      "company": "Anytime Fitness Franchisor LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "apollo-neuro",
+      "name": "Apollo Neuro",
+      "company": "Apollo Neuroscience, Inc.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "appediet",
+      "name": "Appediet",
+      "company": "Appediet INFORMATION PTE. LTD.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "apple-health",
+      "name": "Apple Health",
+      "company": "Apple Inc.",
+      "kind": "wearable",
+      "fetched": "2026-11-27",
+      "pop": 1
+    },
+    {
+      "id": "arboleaf",
+      "name": "Arboleaf",
+      "company": "Arboleaf Corporation",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "asana-rebel",
+      "name": "Asana Rebel",
+      "company": "Asana Rebel GmbH",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "runkeeper",
+      "name": "ASICS Runkeeper",
+      "company": "ASICS Runner App Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "atemate",
+      "name": "AteMate",
+      "company": "Piqniq, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "august",
+      "name": "August",
+      "company": "August Labs Inc.",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "aura",
+      "name": "Aura",
+      "company": "Aura Health, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "autosleep",
+      "name": "AutoSleep",
+      "company": "AutoSleep (the policy names no fuller legal entity)",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "aysa",
+      "name": "Aysa",
+      "company": "Logical Images, Inc. d/b/a VisualDx",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "baby-connect",
+      "name": "Baby Connect",
+      "company": "Baby Connect (the policy names no fuller legal entity)",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "baby-daybook",
+      "name": "Baby Daybook",
+      "company": "Baltapis UAB",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "baby-tracker-nighp",
+      "name": "Baby Tracker (Nighp)",
+      "company": "Nighp Software LLC",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "baby2body",
+      "name": "Baby2Body",
+      "company": "Baby2Body Limited",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "babycenter",
+      "name": "BabyCenter",
+      "company": "Everyday Health, Inc.",
+      "kind": "pregnancy-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "babysparks",
+      "name": "BabySparks",
+      "company": "BabySparks, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "balance",
+      "name": "Balance",
+      "company": "The Mind Company, an affiliate of The Mind Company Group, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "balance-menopause",
+      "name": "Balance - Menopause & Hormones",
+      "company": "Balance App Limited",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "greater-goods",
+      "name": "Balance Health (Greater Goods)",
+      "company": "Greater Goods (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "bearable",
+      "name": "Bearable",
+      "company": "BEARABLE Limited",
+      "kind": "mood-tracker",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "bend",
+      "name": "Bend",
+      "company": "Bend Health & Fitness, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "betterhelp",
+      "name": "BetterHelp",
+      "company": "BetterHelp (the policy names no fuller legal entity)",
+      "kind": "therapy-platform",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "betterme",
+      "name": "BetterMe Well-Being Coach",
+      "company": "BetterMe (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "bettersleep",
+      "name": "BetterSleep",
+      "company": "BetterSleep Health, LLC",
+      "kind": "sleep-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "bevel",
+      "name": "Bevel",
+      "company": "Finerpoint, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "bitepal",
+      "name": "BitePal",
+      "company": "Reface Lithuania UAB",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "highsecure-bp-sugar",
+      "name": "Blood pressure - Blood Sugar",
+      "company": "HIGHSECURE (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "pl-studio-blood-pressure",
+      "name": "Blood Pressure (P & L Studio)",
+      "company": "P & L Studio (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "blood-pressure-app",
+      "name": "Blood Pressure App (Akrura)",
+      "company": "AKRURA PTE LTD",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "hitchhike-blood-pressure",
+      "name": "Blood Pressure App Pro (Hitchhike Tech)",
+      "company": "Hitchhike Tech (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "blood-pressure-log",
+      "name": "Blood Pressure Log (Sharon Evans)",
+      "company": "Sharon Evans (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "blood-sugar-diabetes-app",
+      "name": "Blood Sugar - Diabetes App (Akrura)",
+      "company": "AKRURA PTE LTD",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "bluechew",
+      "name": "BlueChew",
+      "company": "Dermacare LLC",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "bodbot",
+      "name": "BodBot",
+      "company": "BodBot (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "bodi",
+      "name": "BODi",
+      "company": "Beachbody, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "bodyfast",
+      "name": "BodyFast",
+      "company": "BodyFast GmbH",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "breastfeeding-baby-tracker",
+      "name": "Breastfeeding Newborn tracker (Demapps)",
+      "company": "Whisper Arts (the policy names no fuller legal entity)",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "breathwrk",
+      "name": "Breathwrk",
+      "company": "Peloton Interactive, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "breethe",
+      "name": "Breethe",
+      "company": "OMG. I Can Meditate! Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "breeze",
+      "name": "Breeze (Basenji Apps)",
+      "company": "Basenji Apps Limited",
+      "kind": "mood-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "brightside",
+      "name": "Brightside Health",
+      "company": "Brightside Health Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "buoy",
+      "name": "Buoy Health",
+      "company": "Buoy Health, Inc.",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "buzzrx",
+      "name": "BuzzRx",
+      "company": "Watertree Ventures LLC, d/b/a BuzzRx",
+      "kind": "rx-savings",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "c25k",
+      "name": "C25K",
+      "company": "Zen Labs LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "cal-ai",
+      "name": "Cal AI",
+      "company": "Cal AI, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "caliber",
+      "name": "Caliber",
+      "company": "Caliber Fitness Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "calm",
+      "name": "Calm",
+      "company": "Calm.com, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "calm-harm",
+      "name": "Calm Harm",
+      "company": "stem4",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "calmerry",
+      "name": "Calmerry",
+      "company": "Mental Fuel Inc.",
+      "kind": "therapy-platform",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "calo-ai",
+      "name": "Calo",
+      "company": "Next Vision Limited",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "carb-manager",
+      "name": "Carb Manager",
+      "company": "Wombat Apps LLC",
+      "kind": "diet-app",
+      "fetched": "2026-11-27",
+      "pop": 1
+    },
+    {
+      "id": "carbon",
+      "name": "Carbon Diet Coach",
+      "company": "Reform LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "cardiograph",
+      "name": "Cardiograph",
+      "company": "MacroPinch Ltd.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "careclinic",
+      "name": "CareClinic",
+      "company": "CareClinic Software Inc.",
+      "kind": "medication-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "caria",
+      "name": "Caria",
+      "company": "Chorus Health Inc.",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot Fertility",
+      "company": "Carrot Fertility, Inc. and Carrot Medical, LLC",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "cbt-i-coach",
+      "name": "CBT-i Coach",
+      "company": "U.S. Department of Veterans Affairs",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "centr",
+      "name": "Centr",
+      "company": "Centr, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "cerebral",
+      "name": "Cerebral",
+      "company": "Cerebral, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "charity-miles",
+      "name": "Charity Miles",
+      "company": "Charity Miles LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "circular",
+      "name": "Circular",
+      "company": "Circular (the policy names no fuller legal entity)",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "clarity",
+      "name": "Clarity",
+      "company": "Inquiry Health LLC",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "clearblue-cycle",
+      "name": "Clearblue Period-Tracker",
+      "company": "SPD Swiss Precision Diagnostics GmbH",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "clover-period",
+      "name": "Clover: Period & Cycle Tracker",
+      "company": "Wachanga LTD",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "clue",
+      "name": "Clue",
+      "company": "BioWink GmbH",
+      "kind": "period-tracker",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "commonhealth",
+      "name": "CommonHealth",
+      "company": "The Commons Project Foundation",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "contour",
+      "name": "Contour Diabetes app",
+      "company": "Ascensia Diabetes Care Holdings AG",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "contraction-timer",
+      "name": "Contraction Timer & Counter 9m",
+      "company": "Aleksei Neiman",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "chloe-ting",
+      "name": "Core by Chloe Ting",
+      "company": "Chloe Ting (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "coros",
+      "name": "COROS",
+      "company": "COROS Wearables, Inc.",
+      "kind": "wearable",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "cri-genetics",
+      "name": "CRI Genetics",
+      "company": "CRI Genetics, LLC",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "cronometer",
+      "name": "Cronometer",
+      "company": "Cronometer Software Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "cubo-ai",
+      "name": "CuboAi",
+      "company": "Yun Yun AI Baby camera Co., Ltd.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "curology",
+      "name": "Curology",
+      "company": "Curology, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "cycles",
+      "name": "Cycles",
+      "company": "Perigee AB",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "zeopoxa-cycling",
+      "name": "Cycling App - Bike Tracker (Zeopoxa)",
+      "company": "Zeopoxa (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "da-fit",
+      "name": "Da Fit",
+      "company": "Mo Young Limited",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "daily-workouts",
+      "name": "Daily Workouts - Home Fitness",
+      "company": "Daily Workout Apps, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "daily-yoga",
+      "name": "Daily Yoga",
+      "company": "Daily Yoga (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "dancefitme",
+      "name": "DanceFitme",
+      "company": "DanceFitme (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "dante-labs",
+      "name": "Dante Labs",
+      "company": "Dante Labs International Inc.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "dare",
+      "name": "DARE",
+      "company": "BMD Publishing (DARE), Ltd.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "daylio",
+      "name": "Daylio",
+      "company": "Daylio (the policy names no fuller legal entity)",
+      "kind": "mood-tracker",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "dexcom",
+      "name": "Dexcom G7",
+      "company": "Dexcom, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "dna-complete",
+      "name": "DNA Complete",
+      "company": "DNA Complete, Inc.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "doctronic",
+      "name": "Doctronic",
+      "company": "Doctronic, Inc.",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "docus",
+      "name": "Docus",
+      "company": "Docus, Inc.",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "dofasting",
+      "name": "DoFasting",
+      "company": "UAB “Fasting Solutions”",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "down-dog",
+      "name": "Down Dog",
+      "company": "Yoga Buddhi Co.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "drip",
+      "name": "drip",
+      "company": "Heart of Code e.V.",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "drugs-com",
+      "name": "Drugs.com",
+      "company": "Drugsite Trust",
+      "kind": "health-info",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "easyfit-calorie-counter",
+      "name": "EasyFit Calorie Counter",
+      "company": "Easy Health Apps (the policy names no fuller legal entity)",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "eat-this-much",
+      "name": "Eat This Much",
+      "company": "Eat This Much, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "echelon",
+      "name": "Echelon",
+      "company": "Echelon Fitness Multimedia, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "eight-sleep",
+      "name": "Eight Sleep",
+      "company": "Eight Sleep, Inc.",
+      "kind": "sleep-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "elite-hrv",
+      "name": "Elite HRV",
+      "company": "Elite HRV, Inc.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "emoods",
+      "name": "eMoods",
+      "company": "Yottaram, LLC",
+      "kind": "mood-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "equinox-plus",
+      "name": "Equinox+",
+      "company": "Equinox Media LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "eufylife",
+      "name": "eufy Life",
+      "company": "Power Mobile Life LLC",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "euki",
+      "name": "Euki",
+      "company": "Euki, Inc.",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "eve",
+      "name": "Eve by Glow",
+      "company": "Upward Labs Holdings, Inc.",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "everlywell",
+      "name": "Everlywell",
+      "company": "Everly Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "eversense",
+      "name": "Eversense",
+      "company": "Senseonics, Incorporated",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "everydose",
+      "name": "EveryDose",
+      "company": "EveryDose, Inc.",
+      "kind": "medication-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "evidation",
+      "name": "Evidation",
+      "company": "Evidation Health, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "f45",
+      "name": "F45 Training",
+      "company": "FIT House of Brands (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "familytreedna",
+      "name": "FamilyTreeDNA",
+      "company": "Gene by Gene (the policy names no fuller legal entity)",
+      "kind": "genetic-testing",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "fastic",
+      "name": "Fastic",
+      "company": "Fastic GmbH",
+      "kind": "diet-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "fatsecret",
+      "name": "FatSecret",
+      "company": "Secret Industries Pty Ltd",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "femometer",
+      "name": "Femometer",
+      "company": "FEMOMETER INC",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fertility-friend",
+      "name": "Fertility Friend",
+      "company": "FertilityFriend.com (the policy names no fuller legal entity)",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fig",
+      "name": "Fig",
+      "company": "Food is Good, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "fightcamp",
+      "name": "FightCamp",
+      "company": "Hykso, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "finch",
+      "name": "Finch",
+      "company": "Finch Care Public Benefit Corporation",
+      "kind": "mental-health-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "red-cross-first-aid",
+      "name": "First Aid: American Red Cross",
+      "company": "American Red Cross (the policy names no fuller legal entity)",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "fitapp",
+      "name": "FITAPP",
+      "company": "FITAPP GmbH",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "fitbod",
+      "name": "Fitbod",
+      "company": "Fitbod, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "fitcloudpro",
+      "name": "FitCloudPro",
+      "company": "Shenzhen Tuobu Intelligent Big Data Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fitdays",
+      "name": "Fitdays",
+      "company": "Guangdong ICOMON Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "fitia",
+      "name": "Fitia",
+      "company": "Fitia, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fitify",
+      "name": "Fitify",
+      "company": "Fitify Workouts s.r.o.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fitme-lazy-workout",
+      "name": "FitMe - Easy Workout at Home",
+      "company": "Extramile Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "vgfit-fitness-bodybuilding",
+      "name": "Fitness & Bodybuilding",
+      "company": "VGFIT LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fitness-online-gym-plan",
+      "name": "Fitness Online",
+      "company": "FITNESS ONLINE MChJ",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "fitnotes",
+      "name": "FitNotes",
+      "company": "FitNotes (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "fiton",
+      "name": "FitOn",
+      "company": "FitOn Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fitpro",
+      "name": "FitPro",
+      "company": "Shenzhen Jusheng Intelligent Technology Co., Ltd",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "flo",
+      "name": "Flo",
+      "company": "Flo Health UK Limited (the data controller; Flo Health, Inc. is its U.S. subsidiary)",
+      "kind": "period-tracker",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "fooducate",
+      "name": "Fooducate",
+      "company": "Maple Media LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "foodvisor",
+      "name": "Foodvisor",
+      "company": "Foodvisor (the policy names no fuller legal entity)",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "form-health",
+      "name": "Form Health",
+      "company": "Form Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "found",
+      "name": "Found",
+      "company": "Found Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "freeletics",
+      "name": "Freeletics",
+      "company": "Freeletics GmbH",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "function-health",
+      "name": "Function Health",
+      "company": "Function Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "future",
+      "name": "Future (Future Research)",
+      "company": "Future Research, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "garmin-connect",
+      "name": "Garmin Connect",
+      "company": "Garmin International, Inc.",
+      "kind": "wearable",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "genomelink",
+      "name": "Genomelink",
+      "company": "Genomelink, Inc.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "genopalate",
+      "name": "GenoPalate",
+      "company": "GenoPalate, Inc.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "glo",
+      "name": "Glo",
+      "company": "Glo Digital Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "glooko",
+      "name": "Glooko",
+      "company": "Glooko, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "gloryfit",
+      "name": "GloryFit",
+      "company": "Shenzhen Youchuangyi Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "glow",
+      "name": "Glow",
+      "company": "Upward Labs Holdings, Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "glow-baby",
+      "name": "Glow Baby",
+      "company": "Upward Labs Holdings, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "glow-nurture",
+      "name": "Glow Nurture",
+      "company": "Upward Labs Holdings, Inc.",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "glucose-tracker-appsub",
+      "name": "Glucose - Blood Sugar Tracker (App Sub 1 LLC)",
+      "company": "App Sub 1 LLC",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "glucose-buddy",
+      "name": "Glucose Buddy",
+      "company": "Azumio Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "gluroo",
+      "name": "Gluroo",
+      "company": "Gluroo Imaginations, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "gofasting",
+      "name": "GoFasting Intermittent Fasting",
+      "company": "Gulooloo Tech Co., Limited",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "golo",
+      "name": "GOLO",
+      "company": "GOLO, LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "goodrx",
+      "name": "GoodRx",
+      "company": "GoodRx, Inc.",
+      "kind": "rx-savings",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "fitbit",
+      "name": "Google Health (Fitbit)",
+      "company": "Google LLC",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "gowod",
+      "name": "GOWOD",
+      "company": "GOWOD (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sportractive",
+      "name": "GPS Running Cycling & Fitness (Sportractive)",
+      "company": "Sportractive (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "gravl",
+      "name": "Gravl",
+      "company": "Gains Coach PTY LTD",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "gym-wp",
+      "name": "Gym WP - Workout Tracker & Log",
+      "company": "LEAL APPS LTDA",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "h-band",
+      "name": "H Band",
+      "company": "Shenzhen Veepoo Technology Co., LTD",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "ten-percent-happier",
+      "name": "Happier Meditation (Ten Percent Happier)",
+      "company": "Happier Meditation, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "happy-scale",
+      "name": "Happy Scale",
+      "company": "Front Pocket Software LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "hatch",
+      "name": "Hatch Sleep",
+      "company": "Hatch Baby, Inc.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "haylou-fun",
+      "name": "Haylou Fun",
+      "company": "Shenzhen Yingsheng Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "headspace",
+      "name": "Headspace",
+      "company": "Headspace, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "headway",
+      "name": "Headway",
+      "company": "Therapymatch, Inc. d/b/a Headway",
+      "kind": "therapy-platform",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "health-connect",
+      "name": "Health Connect",
+      "company": "Google LLC",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "droid-infinity-health-tracker",
+      "name": "Health Infinity: Health & Fitness Tracker",
+      "company": "Droid Infinity (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "healthi",
+      "name": "Healthi",
+      "company": "Sunshine Health Studios Inc",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "healthify",
+      "name": "Healthify",
+      "company": "Healthifyme Wellness Private Limited",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "healthline",
+      "name": "Healthline",
+      "company": "RVO Health, LLC",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "healthy-minds",
+      "name": "Healthy Minds Program",
+      "company": "Healthy Minds Innovations, Inc., doing business as Humin, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "heartin",
+      "name": "Heart Rate Monitor - HeartIn (Vision Wizard)",
+      "company": "Vision Wizard Dijital Hizmetler Anonim Şirketi",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "icardiac",
+      "name": "Heart Rate Monitor - iCardiac (Begamob)",
+      "company": "BEGAMOB Studio (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "heart-rate-pulse-app",
+      "name": "Heart Rate Monitor - Pulse App",
+      "company": "AKRURA PTE LTD",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "heart-rate-monitor-mynp",
+      "name": "Heart Rate Monitor (Meet Your Need Production)",
+      "company": "Desmond Yip (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "heart-rate-plus",
+      "name": "Heart Rate Plus",
+      "company": "PVDAPPS (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "heartify",
+      "name": "Heartify",
+      "company": "Heartify LLC",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "hello-belly",
+      "name": "Hello Belly",
+      "company": "Hello Belly (the policy names no fuller legal entity)",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "henry-meds",
+      "name": "Henry Meds",
+      "company": "Adonis Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "hero-health",
+      "name": "Hero",
+      "company": "Hero (the policy names no fuller legal entity)",
+      "kind": "medication-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "hevy",
+      "name": "Hevy",
+      "company": "HEVY STUDIOS, S.L.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "hey-jane",
+      "name": "Hey Jane",
+      "company": "Possible Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "hims-hers",
+      "name": "Hims & Hers",
+      "company": "Hims & Hers Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "leap-home-workout",
+      "name": "Home Workout - No Equipment (Leap Fitness)",
+      "company": "Leap Fitness Group (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "sharpster-home-workout",
+      "name": "Home Workout App: No Equipment",
+      "company": "Home Workout - Six Pack Abs (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "how-we-feel",
+      "name": "How We Feel",
+      "company": "The How We Feel Project, Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "hrv4training",
+      "name": "HRV4Training",
+      "company": "A.S.M.A. B.V.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "hryfine",
+      "name": "HryFine",
+      "company": "HryFine (the policy names no fuller legal entity)",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "huawei-health",
+      "name": "Huawei Health",
+      "company": "Aspiegel SE",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "huckleberry",
+      "name": "Huckleberry",
+      "company": "Huckleberry Labs, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "hume",
+      "name": "Hume Health",
+      "company": "Hume Health Corp",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "hydro-coach",
+      "name": "Hydro Coach",
+      "company": "Codium App Ideas OG",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "i-am-sober",
+      "name": "I Am Sober",
+      "company": "I Am Sober (the policy names no fuller legal entity)",
+      "kind": "mental-health-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "ifit",
+      "name": "iFIT",
+      "company": "iFIT Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "ihealth",
+      "name": "iHealth MyVitals",
+      "company": "iHealth Labs, Inc.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "inbody",
+      "name": "InBody",
+      "company": "Biospace, Inc., DBA InBody",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "inflow",
+      "name": "Inflow",
+      "company": "Get Inflow Ltd.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "inito",
+      "name": "Inito",
+      "company": "Inito Health Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "insidetracker",
+      "name": "InsideTracker",
+      "company": "Segterra, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "insight-timer",
+      "name": "Insight Timer",
+      "company": "Insight Network Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "inspire",
+      "name": "Inspire",
+      "company": "Inspire, LLC",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "instant-heart-rate",
+      "name": "Instant Heart Rate",
+      "company": "Bodymatter, Inc.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "itouch-wearables",
+      "name": "iTOUCH Wearables",
+      "company": "AMERICAN EXCHANGE GROUP (the policy names no fuller legal entity)",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "jefit",
+      "name": "JEFIT",
+      "company": "Jefit Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "justfit",
+      "name": "JustFit",
+      "company": "Enerjoy Pte. Ltd.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "kardia",
+      "name": "Kardia",
+      "company": "AliveCor, Inc.",
+      "kind": "heart-monitor",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "keelo",
+      "name": "Keelo",
+      "company": "Throwdown Labs, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "keeps",
+      "name": "Keeps",
+      "company": "Thirty Madison, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "kegg",
+      "name": "kegg",
+      "company": "Lady Technologies, Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "kindara",
+      "name": "Kindara",
+      "company": "Kindara Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "kinedu",
+      "name": "Kinedu",
+      "company": "Kinedu SAPI de CV",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "kompanion-fasting",
+      "name": "Kompanion Intermittent Fasting",
+      "company": "Ornitorenk Dijital Hizmetler Anonim Şirketi",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "kwit",
+      "name": "Kwit",
+      "company": "Kwit SAS",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "ladder",
+      "name": "Ladder",
+      "company": "Ladder Technologies, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "lasta",
+      "name": "Lasta",
+      "company": "Lasta Inc",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "lazyfit",
+      "name": "LazyFit",
+      "company": "Next Vision Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "lefun-health",
+      "name": "Lefun Health",
+      "company": "Shenzhen Tengjinda Information Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "lemonaid",
+      "name": "Lemonaid",
+      "company": "Lemonaid Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "les-mills",
+      "name": "LES MILLS+",
+      "company": "Les Mills Media Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "letsgetchecked",
+      "name": "LetsGetChecked",
+      "company": "LetsGetChecked, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "levels",
+      "name": "Levels",
+      "company": "Levels Health, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "libra",
+      "name": "Libra",
+      "company": "Libra (the policy names no fuller legal entity)",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "life-period",
+      "name": "Life Period Tracker",
+      "company": "AppHoldings Inc.",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "lifemd",
+      "name": "LifeMD",
+      "company": "LifeMD, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "lifesum",
+      "name": "Lifesum",
+      "company": "Lifesum AB",
+      "kind": "diet-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "liftoff",
+      "name": "Liftoff",
+      "company": "Liftoff (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "lingo",
+      "name": "Lingo",
+      "company": "Lingo Sensing Technology Unlimited Company",
+      "kind": "glucose-monitor",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "loona",
+      "name": "Loóna",
+      "company": "Loona Inc.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "loosid",
+      "name": "Loosid",
+      "company": "Loosid App LLC",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "loseit",
+      "name": "Lose It!",
+      "company": "FitNow, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "lovevery",
+      "name": "Lovevery",
+      "company": "Lovevery, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "company": "Meta Flow Ltd.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "lyfta",
+      "name": "Lyfta",
+      "company": "Lindberg development As",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "macrofactor",
+      "name": "MacroFactor",
+      "company": "Stronger by Science Technologies LLC",
+      "kind": "diet-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "macros-calorie-counter",
+      "name": "Macros - Calorie Counter",
+      "company": "JosmanTek SL",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mactivepro",
+      "name": "MActivePro",
+      "company": "Shenzhen Horn Big Data Software Co.,Ltd",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "madmuscles",
+      "name": "MadMuscles",
+      "company": "AmoApps Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mapmyrun",
+      "name": "MapMyRun",
+      "company": "Outside Interactive, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 1
+    },
+    {
+      "id": "maven",
+      "name": "Maven Clinic",
+      "company": "Maven Clinic Co.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "maximus",
+      "name": "Maximus",
+      "company": "Maximus Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "maya",
+      "name": "Maya",
+      "company": "Plackal Techno Systems Private Limited",
+      "kind": "period-tracker",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "mdlive",
+      "name": "MDLIVE",
+      "company": "MDLIVE, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "medela",
+      "name": "Medela Family",
+      "company": "Medela AG",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "medical-id",
+      "name": "Medical ID",
+      "company": "Elaunira SARL",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "medisafe",
+      "name": "Medisafe",
+      "company": "Medisafe Project Ltd.",
+      "kind": "medication-tracker",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "medito",
+      "name": "Medito",
+      "company": "Stichting Medito",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "meditopia",
+      "name": "Meditopia",
+      "company": "Yedi70 Yazılım ve Bilgi Teknolojileri A.Ş.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "meetyou",
+      "name": "MeetYou",
+      "company": "MEETYOU PTE.LTD.",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "menufit",
+      "name": "MenuFit",
+      "company": "Kosco Digital LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mi-fitness",
+      "name": "Mi Fitness",
+      "company": "Xiaomi Technology Netherlands B.V. and Xiaomi Technologies Singapore PTE. LTD.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "midi",
+      "name": "Midi Health",
+      "company": "Midi Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "migraine-buddy",
+      "name": "Migraine Buddy",
+      "company": "Aptar Digital Health (the policy names no fuller legal entity)",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "miiskin",
+      "name": "Miiskin",
+      "company": "Miiskin Group ApS",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "miku",
+      "name": "Miku",
+      "company": "Innovative Health Monitoring, LLC",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mimi",
+      "name": "Mimi Hearing Test",
+      "company": "Mimi Hearing Technologies GmbH",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mindbloom",
+      "name": "Mindbloom",
+      "company": "Mindbloom, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "minddoc",
+      "name": "MindDoc",
+      "company": "MindDoc Health GmbH",
+      "kind": "mood-tracker",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "mindshift",
+      "name": "MindShift CBT",
+      "company": "247 Labs Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "company": "Quanovate Tech Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "ticwatch",
+      "name": "Mobvoi Health (TicWatch)",
+      "company": "Mobvoi Information Technology Company Limited",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "momcozy",
+      "name": "Momcozy",
+      "company": "Root Technology, Ltd.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "monitor-your-weight",
+      "name": "Monitor Your Weight",
+      "company": "Monitor Your Weight (the policy names no fuller legal entity)",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "moodfit",
+      "name": "Moodfit",
+      "company": "Roble Ridge Software LLC",
+      "kind": "mood-tracker",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "moodistory",
+      "name": "Moodistory",
+      "company": "Matoph Labs e.U.",
+      "kind": "mood-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "moodmission",
+      "name": "MoodMission",
+      "company": "MoodMission Pty Ltd",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "moodnotes",
+      "name": "Moodnotes",
+      "company": "Bending Spoons S.p.A.",
+      "kind": "mood-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "moody-month",
+      "name": "Moody Month",
+      "company": "We Are Moody Limited",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "muscle-booster",
+      "name": "Muscle Booster",
+      "company": "Welltech Apps Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "muscle-monster",
+      "name": "Muscle Monster",
+      "company": "Muscle Monster (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "muse",
+      "name": "Muse",
+      "company": "Interaxon Inc.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "musely",
+      "name": "Musely",
+      "company": "Trusper Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "klimaszewski-blood-pressure",
+      "name": "My Heart - Blood Pressure",
+      "company": "My Heart - Blood Pressure (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "myair",
+      "name": "myAir by ResMed",
+      "company": "ResMed Corp.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "myfitnesspal",
+      "name": "MyFitnessPal",
+      "company": "MyFitnessPal, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "myheritage",
+      "name": "MyHeritage DNA",
+      "company": "MyHeritage (the policy names no fuller legal entity)",
+      "kind": "genetic-testing",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "mylab-box",
+      "name": "myLAB Box",
+      "company": "myLAB Box (the policy names no fuller legal entity)",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mediktor",
+      "name": "MyMediktor",
+      "company": "Teckel Medical, S.L.",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mynetdiary",
+      "name": "MyNetDiary",
+      "company": "MyNetDiary Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "myphonak",
+      "name": "myPhonak",
+      "company": "Sonova AG",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mypill",
+      "name": "myPill",
+      "company": "Bouqt.com Ltd",
+      "kind": "medication-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "mysugr",
+      "name": "mySugr",
+      "company": "mySugr GmbH",
+      "kind": "glucose-monitor",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "mytherapy",
+      "name": "MyTherapy",
+      "company": "smartpatient GmbH",
+      "kind": "medication-tracker",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "myzone",
+      "name": "Myzone",
+      "company": "Myzone Holdings Limited",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "nanit",
+      "name": "Nanit",
+      "company": "Udisense, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "nara-baby",
+      "name": "Nara Baby",
+      "company": "Nara (the policy names no fuller legal entity)",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "natural-cycles",
+      "name": "Natural Cycles",
+      "company": "NaturalCycles AG (Holding), NaturalCycles Nordic AB and NaturalCycles USA Corporation",
+      "kind": "fertility-tracker",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "nike-run-club",
+      "name": "Nike Run Club",
+      "company": "Nike, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "nike-training-club",
+      "name": "Nike Training Club",
+      "company": "Nike, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "nomo",
+      "name": "Nomo",
+      "company": "Stech LLC",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "noom",
+      "name": "Noom",
+      "company": "Noom, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "nucleus",
+      "name": "Nucleus Genomics",
+      "company": "Nucleus Genomics, Inc.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "nurx",
+      "name": "Nurx",
+      "company": "Thirty Madison, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "nutrisense",
+      "name": "Nutrisense",
+      "company": "Nutrisense, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "nutrisystem",
+      "name": "Nutrisystem",
+      "company": "Nutrisystem, LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "oak",
+      "name": "Oak (Nyllon)",
+      "company": "Nyllon LLC",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "obe",
+      "name": "obé",
+      "company": "Our Body Electric, Inc",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "okok",
+      "name": "OKOK International",
+      "company": "Shenzhen Kangyou Health Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "omnipod",
+      "name": "Omnipod",
+      "company": "Insulet Corporation",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "omo",
+      "name": "Omo",
+      "company": "Welltech Apps Limited",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "omron-connect",
+      "name": "OMRON connect",
+      "company": "OMRON Healthcare, Inc.",
+      "kind": "heart-monitor",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "onetouch-reveal",
+      "name": "OneTouch Reveal",
+      "company": "LifeScan Enterprises LLC",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "online-therapy",
+      "name": "Online-Therapy.com",
+      "company": "CRN Solutions AB",
+      "kind": "therapy-platform",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "oova",
+      "name": "Oova",
+      "company": "OOVA, Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "open",
+      "name": "Open (Open Inc.)",
+      "company": "Open, Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "optum-perks",
+      "name": "Optum Perks",
+      "company": "RVO Health, LLC",
+      "kind": "rx-savings",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "orangetheory",
+      "name": "Orangetheory Fitness",
+      "company": "OTF Franchisor, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "oticon-companion",
+      "name": "Oticon Companion",
+      "company": "Demant Enterprise A/S",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "oura",
+      "name": "Oura",
+      "company": "Oura Health Oy (Ouraring Inc. controls marketing data)",
+      "kind": "wearable",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "ovia",
+      "name": "Ovia",
+      "company": "Ovuline, Inc., doing business as Ovia Health by Labcorp",
+      "kind": "fertility-tracker",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "ovuview",
+      "name": "OvuView",
+      "company": "Tempdrop Ltd.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "owlet",
+      "name": "Owlet",
+      "company": "Owlet Baby Care, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "pacer",
+      "name": "Pacer",
+      "company": "Pacer Health, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "pandia",
+      "name": "Pandia Health",
+      "company": "Pandia Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "patientslikeme",
+      "name": "PatientsLikeMe",
+      "company": "PatientsLikeMe, LLC",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "pcos-pal",
+      "name": "PCOS Pal",
+      "company": "Slayyy, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "simple-design-pedometer",
+      "name": "Pedometer - Step Counter",
+      "company": "Simple Design Ltd.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "pedometer-ito",
+      "name": "Pedometer - Step Counter (ITO)",
+      "company": "ITO Technologies, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "kingbrain-pedometer",
+      "name": "Pedometer - Step Counter (Pedometer King)",
+      "company": "Kingbrain (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "acetools-pedometer",
+      "name": "Pedometer App - Step Counter",
+      "company": "AceTools Team (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "pedometer-plus-plus",
+      "name": "Pedometer++",
+      "company": "Pedometer++ (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "peloton",
+      "name": "Peloton",
+      "company": "Peloton Interactive, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "smsrobot-period",
+      "name": "Period and Ovulation Tracker (Lilly)",
+      "company": "SMSRobot Ltd",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "period-calendar",
+      "name": "Period Calendar Period Tracker",
+      "company": "Simple Design Ltd.",
+      "kind": "period-tracker",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "period-tracker-gp",
+      "name": "Period Tracker (GP Apps)",
+      "company": "GP International LLC",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "period-tracker-simpleinnovation",
+      "name": "Period Tracker and Calendar (SimpleInnovation)",
+      "company": "AppManage Group #1, LLC",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "petit-bambou",
+      "name": "Petit BamBou",
+      "company": "FEELVERYBIEN",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "petralex",
+      "name": "Petralex Hearing Aid App",
+      "company": "Petralex (the policy names no fuller legal entity)",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "philips-sonicare",
+      "name": "Philips Sonicare",
+      "company": "Philips Oral Healthcare, LLC",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "picnichealth",
+      "name": "PicnicHealth",
+      "company": "PicnicHealth (the policy names no fuller legal entity)",
+      "kind": "health-info",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "pillow",
+      "name": "Pillow",
+      "company": "Neybox Digital Ltd.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "pixels",
+      "name": "Pixels",
+      "company": "Teo Vogel",
+      "kind": "mood-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "piyo-log",
+      "name": "PiyoLog",
+      "company": "PiyoLog Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "plant-nanny",
+      "name": "Plant Nanny",
+      "company": "SPARKFUL Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "pliability",
+      "name": "pliability",
+      "company": "pliability, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "plum-village",
+      "name": "Plum Village",
+      "company": "Centre for Applied Ethics Ltd",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "pokemon-sleep",
+      "name": "Pokémon Sleep",
+      "company": "The Pokémon Company",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "polar-flow",
+      "name": "Polar Flow",
+      "company": "Polar Electro Oy",
+      "kind": "wearable",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "prana-breath",
+      "name": "Prana Breath",
+      "company": "Oleksandr Albul",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wachanga-pregnancy",
+      "name": "Pregnancy and Due Date Tracker (Wachanga)",
+      "company": "Wachanga LTD",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "pregnancy-tracker-amila",
+      "name": "Pregnancy Tracker (Amila)",
+      "company": "Amila Tech Limited",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "pregnancy-plus",
+      "name": "Pregnancy+",
+      "company": "Philips Consumer Lifestyle B.V.",
+      "kind": "pregnancy-app",
+      "fetched": "2026-11-27",
+      "pop": 1
+    },
+    {
+      "id": "premom",
+      "name": "Premom",
+      "company": "Easy Healthcare Corporation",
+      "kind": "fertility-tracker",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "pro-gym-workout",
+      "name": "Pro Gym Workout",
+      "company": "Pro Gym Workout (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "proov",
+      "name": "Proov",
+      "company": "MFB Fertility, Inc.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "prospre",
+      "name": "Prospre",
+      "company": "Prospre Nutrition Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "ptsd-coach",
+      "name": "PTSD Coach",
+      "company": "U.S. Department of Veterans Affairs",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "push-health",
+      "name": "Push Health",
+      "company": "Push Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "pzizz",
+      "name": "Pzizz",
+      "company": "Pzizz (the policy names no fuller legal entity)",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "despdev-quit-tracker",
+      "name": "Quit Tracker: Stop Smoking",
+      "company": "despDev (the policy names no fuller legal entity)",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "quitnow",
+      "name": "QuitNow",
+      "company": "QuitNow Digital Health SL",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "quitsure",
+      "name": "QuitSure",
+      "company": "Rapidkart Online Private Limited",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "qwatch-pro",
+      "name": "QWatch Pro",
+      "company": "QWatch Pro Terminals (the policy names no fuller legal entity)",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "rdfit",
+      "name": "RDFit",
+      "company": "Shenzhen Runde Intelligent Communication Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "reframe",
+      "name": "Reframe",
+      "company": "Glucobit, Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "regain",
+      "name": "ReGain",
+      "company": "Regain (the policy names no fuller legal entity)",
+      "kind": "therapy-platform",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "rejoyn",
+      "name": "Rejoyn",
+      "company": "Otsuka Precision Health, Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "remente",
+      "name": "Remente",
+      "company": "Remente AB",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "renpho",
+      "name": "RENPHO Health",
+      "company": "Joicom Corporation",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "replika",
+      "name": "Replika",
+      "company": "Luka, Inc.",
+      "kind": "ai-companion",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "resound-smart-3d",
+      "name": "ReSound Smart 3D",
+      "company": "GN Hearing A/S",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "ringconn",
+      "name": "RingConn",
+      "company": "Onovo Technology (Hong Kong) Limited",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "rise",
+      "name": "Rise",
+      "company": "Rise Science, Inc.",
+      "kind": "sleep-app",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "ro",
+      "name": "Ro",
+      "company": "Roman Health Ventures Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "rootd",
+      "name": "Rootd",
+      "company": "Simply Rooted Media, Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "rp-diet",
+      "name": "RP Diet Coach",
+      "company": "RP Strength, LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "rugiet",
+      "name": "Rugiet",
+      "company": "MSB Holdings Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "runmeter",
+      "name": "Runmeter",
+      "company": "Abvio Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "runna",
+      "name": "Runna",
+      "company": "The Run Buddy Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "running-distance-tracker",
+      "name": "Running Distance Tracker +",
+      "company": "Fitness22 Ltd.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "rxgo",
+      "name": "RxGo",
+      "company": "RXGO Enterprises LLC",
+      "kind": "rx-savings",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "rxsaver",
+      "name": "RxSaver",
+      "company": "GoodRx, Inc.",
+      "kind": "rx-savings",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "samsung-health",
+      "name": "Samsung Health",
+      "company": "Samsung Electronics Co., Ltd.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "selfdecode",
+      "name": "SelfDecode",
+      "company": "SelfDecode and PromicsEdge (the policy names no fuller legal entity)",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "senza",
+      "name": "Senza",
+      "company": "527H, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sequencing-com",
+      "name": "Sequencing.com",
+      "company": "Sequencing.com and Sequencing Research (the policy names no fuller legal entity)",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sesame",
+      "name": "Sesame",
+      "company": "Sesame, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "seven",
+      "name": "Seven",
+      "company": "Perigee AB",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "shotsy",
+      "name": "Shotsy",
+      "company": "Shotsy Co.",
+      "kind": "medication-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "shuteye",
+      "name": "ShutEye",
+      "company": "Enerjoy Pte. Ltd.",
+      "kind": "sleep-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "signia",
+      "name": "Signia App",
+      "company": "WS Audiology Denmark A/S",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "signos",
+      "name": "Signos",
+      "company": "Signos, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "simple",
+      "name": "Simple",
+      "company": "Simple.Life Apps Inc",
+      "kind": "diet-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "simple-habit",
+      "name": "Simple Habit",
+      "company": "Simple Habit Inc.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "singlecare",
+      "name": "SingleCare",
+      "company": "SingleCare Services, LLC",
+      "kind": "rx-savings",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "taka-six-pack",
+      "name": "Six Pack in 30 Days",
+      "company": "Takalogy Ltd",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sleep-as-android",
+      "name": "Sleep as Android",
+      "company": "Urbandroid (Petr Nálevka; the policy names no fuller legal entity)",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "sleep-cycle",
+      "name": "Sleep Cycle",
+      "company": "Sleep Cycle AB",
+      "kind": "sleep-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "sleep-monitor",
+      "name": "Sleep Monitor (Hong Kong AIO Software)",
+      "company": "Hong Kong Aio Software Technology Co.,Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "sleepiq",
+      "name": "Sleep Number app (SleepIQ)",
+      "company": "SNBR Inc. and Sleep Number Retail Corporation",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sleepscore",
+      "name": "SleepScore",
+      "company": "Consumer Sleep Solutions, LLC d/b/a SleepScore Labs",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sleeptracker-ai",
+      "name": "Sleeptracker-AI",
+      "company": "Fullpower Technologies, Inc.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sleepwave",
+      "name": "Sleepwave",
+      "company": "Reviva Softworks Ltd",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sleepzy",
+      "name": "Sleepzy",
+      "company": "Bending Spoons S.p.A.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "smartbp",
+      "name": "SmartBP",
+      "company": "Evolve Medical Systems, LLC",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "smiling-mind",
+      "name": "Smiling Mind",
+      "company": "Smiling Mind Pty Ltd",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "smoke-free",
+      "name": "Smoke Free",
+      "company": "23 Limited",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "snapcalorie",
+      "name": "SnapCalorie",
+      "company": "PerceptionLabs, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "snoregym",
+      "name": "SnoreGym",
+      "company": "Reviva Softworks Ltd",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "snorelab",
+      "name": "SnoreLab",
+      "company": "Reviva Softworks Ltd",
+      "kind": "sleep-app",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "solid-starts",
+      "name": "Solid Starts",
+      "company": "Solid Starts Inc",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "solv",
+      "name": "Solv",
+      "company": "Solv Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "somnee",
+      "name": "Somnee",
+      "company": "StimScience Inc.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "spot-on",
+      "name": "Spot On",
+      "company": "Planned Parenthood Direct (the policy names no fuller legal entity)",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sprout-baby",
+      "name": "Sprout Baby",
+      "company": "Med ART Studios, LLC",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sprout-pregnancy",
+      "name": "Sprout Pregnancy",
+      "company": "Med ART Studios, LLC",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "stardust",
+      "name": "Stardust",
+      "company": "Stardust (the policy names no fuller legal entity)",
+      "kind": "period-tracker",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "stellar-sleep",
+      "name": "Stellar Sleep",
+      "company": "Twenty Nights, Inc",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "step-counter-hitchhike",
+      "name": "Step Counter - Pedometer (Hitchhike Tech)",
+      "company": "Hitchhike Tech (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "leap-step-counter",
+      "name": "Step Counter - Pedometer (Leap Fitness)",
+      "company": "Leap Fitness Group (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "welly-step-counter",
+      "name": "Step Counter - Pedometer App (GStep)",
+      "company": "WELLY TECH., JSC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "stepbet",
+      "name": "StepBet",
+      "company": "Fitness AI Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "stepsapp",
+      "name": "StepsApp",
+      "company": "StepsApp GmbH",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "stepup",
+      "name": "StepUp",
+      "company": "StepUp (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "stoic",
+      "name": "Stoic",
+      "company": "Stoic App Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "stompers",
+      "name": "Stompers",
+      "company": "Stompers (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "strava",
+      "name": "Strava",
+      "company": "Strava, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "stretchit",
+      "name": "STRETCHIT",
+      "company": "STRETCHIT, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "strong",
+      "name": "Strong",
+      "company": "Strong Fitness PTE Ltd.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "stronglifts",
+      "name": "Stronglifts",
+      "company": "Stronglifts Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sugarmate",
+      "name": "Sugarmate",
+      "company": "Tandem Diabetes Care, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sunnyside",
+      "name": "Sunnyside",
+      "company": "Cutback Coach, Inc.",
+      "kind": "mental-health-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "superpower",
+      "name": "Superpower",
+      "company": "Superpower Health, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "suunto",
+      "name": "Suunto",
+      "company": "Suunto Oy",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sweat",
+      "name": "Sweat",
+      "company": "The Bikini Body Training Company Pty Ltd",
+      "kind": "fitness-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "sweatcoin",
+      "name": "Sweatcoin",
+      "company": "SweatCo Ltd",
+      "kind": "fitness-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "sweatmates",
+      "name": "Sweatmates",
+      "company": "Sweatmates (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "sworkit",
+      "name": "Sworkit",
+      "company": "Nexercise, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "symptoma",
+      "name": "Symptoma",
+      "company": "Symptoma GmbH",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "symptomate",
+      "name": "Symptomate",
+      "company": "Infermedica Sp. z o.o.",
+      "kind": "symptom-checker",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "talkspace",
+      "name": "Talkspace",
+      "company": "Talkspace (a New York limited liability company; the policy gives no fuller legal name)",
+      "kind": "therapy-platform",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "tandem",
+      "name": "Tandem Diabetes",
+      "company": "Tandem Diabetes Care, Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "teen-counseling",
+      "name": "Teen Counseling",
+      "company": "Teen Counseling (the policy names no fuller legal entity)",
+      "kind": "therapy-platform",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "tellmegen",
+      "name": "tellmeGen",
+      "company": "GENELINK, S.L.",
+      "kind": "genetic-testing",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "tempdrop",
+      "name": "Tempdrop",
+      "company": "Tempdrop Ltd.",
+      "kind": "fertility-tracker",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo (Tempo Interactive)",
+      "company": "Tempo Interactive Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "the-bump",
+      "name": "The Bump",
+      "company": "The Knot Worldwide Inc.",
+      "kind": "pregnancy-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "tapping-solution",
+      "name": "The Tapping Solution",
+      "company": "The Tapping Solution, LLC",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wonder-weeks",
+      "name": "The Wonder Weeks",
+      "company": "Twise Victory Publishing B.V.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "thenics",
+      "name": "Thenics: Calisthenics Coach",
+      "company": "Innothenics GmbH",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "thenx",
+      "name": "THENX",
+      "company": "Calisthenics Online, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "tide",
+      "name": "Tide",
+      "company": "Moreless Network Technology Co., Ltd.",
+      "kind": "sleep-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "tidepool",
+      "name": "Tidepool",
+      "company": "Tidepool Project",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "tinyhood",
+      "name": "Tinyhood",
+      "company": "Tinyhood, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "tonal",
+      "name": "Tonal",
+      "company": "Tonal Systems, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "trainerroad",
+      "name": "TrainerRoad",
+      "company": "Trainer Road, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "trainingpeaks",
+      "name": "TrainingPeaks",
+      "company": "TrainingPeaks, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "ubie",
+      "name": "Ubie",
+      "company": "Ubie, Inc.",
+      "kind": "symptom-checker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "ultrahuman",
+      "name": "Ultrahuman",
+      "company": "Ultrahuman Healthcare Private Limited",
+      "kind": "wearable",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "undermyfork",
+      "name": "Undermyfork",
+      "company": "Undermyfork Inc.",
+      "kind": "glucose-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "unimeal",
+      "name": "Unimeal",
+      "company": "AmoApps Limited",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "unplug",
+      "name": "Unplug",
+      "company": "Unplug Meditation LLC",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "veryfit",
+      "name": "VeryFit",
+      "company": "Shenzhen DO Intelligent Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "vesync",
+      "name": "VeSync",
+      "company": "Vesync (US) Corporation, Vesync Technology Corporation and Arovast Corporation",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "vihealth",
+      "name": "ViHealth",
+      "company": "Shenzhen Viatom Technology Co., Ltd.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "viome",
+      "name": "Viome",
+      "company": "Viome Life Sciences Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wahoo",
+      "name": "Wahoo Fitness and ELEMNT apps",
+      "company": "Wahoo Fitness, LLC",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wahoo-systm",
+      "name": "Wahoo SYSTM",
+      "company": "Wahoo Fitness, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wakeout",
+      "name": "Wakeout",
+      "company": "Wakeout LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "waking-up",
+      "name": "Waking Up",
+      "company": "Waking Up LLC",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "walkfit",
+      "name": "WalkFit",
+      "company": "Welltech Apps Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "waterllama",
+      "name": "Waterllama",
+      "company": "Llama Luna Apps Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "waterminder",
+      "name": "WaterMinder",
+      "company": "Funn Media, LLC",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wearfit-pro",
+      "name": "Wearfit Pro",
+      "company": "Shenzhen Weike Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "wearpro",
+      "name": "WearPro",
+      "company": "Shenzhen Wanruxia Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "webmd",
+      "name": "WebMD",
+      "company": "WebMD LLC",
+      "kind": "health-info",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "ez-weight-loss-women",
+      "name": "Weight Loss for Women: Workout",
+      "company": "EZ Health (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "aktiwir-weight-tracker",
+      "name": "Weight Tracker: BMI Calculator (aktiBMI)",
+      "company": "aktiwir GmbH",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "weightwatchers",
+      "name": "WeightWatchers",
+      "company": "WW International, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-11-26",
+      "pop": 1
+    },
+    {
+      "id": "welllog",
+      "name": "WellLog",
+      "company": "WellLog (the policy names no fuller legal entity)",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wellrx",
+      "name": "WellRx",
+      "company": "Medical Security Card Company, LLC",
+      "kind": "rx-savings",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "welltory",
+      "name": "Welltory",
+      "company": "Welltory Inc.",
+      "kind": "heart-monitor",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "weward",
+      "name": "WeWard",
+      "company": "WeWard SAS",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "what-to-expect",
+      "name": "What to Expect",
+      "company": "Everyday Health, Inc.",
+      "kind": "pregnancy-app",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "whoop",
+      "name": "WHOOP",
+      "company": "Whoop, Inc.",
+      "kind": "wearable",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "willow",
+      "name": "Willow",
+      "company": "Willow Innovations, Inc.",
+      "kind": "baby-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wim-hof",
+      "name": "Wim Hof Method",
+      "company": "Innerfire B.V.",
+      "kind": "meditation-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "winona",
+      "name": "Winona",
+      "company": "Winona, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "wisp",
+      "name": "Wisp",
+      "company": "Wisp, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-11-27",
+      "pop": 3
+    },
+    {
+      "id": "withings",
+      "name": "Withings",
+      "company": "Withings Inc.",
+      "kind": "wearable",
+      "fetched": "2026-11-26",
+      "pop": 2
+    },
+    {
+      "id": "womanlog",
+      "name": "WomanLog",
+      "company": "SIA “PRO ACTIVE APP”",
+      "kind": "period-tracker",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "fit-health-workout-planner",
+      "name": "Workout Planner 30 Day Fitness (Fit Health)",
+      "company": "Fit Health Inc. Studio (the policy names no fuller legal entity)",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "workout-planner-social-tech",
+      "name": "Workout Planner Gym Log - Fit AI (Social Tech)",
+      "company": "Social Tech A.S.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "skimble-workout-trainer",
+      "name": "Workout Trainer AI",
+      "company": "Skimble, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "wysa",
+      "name": "Wysa",
+      "company": "Wysa Inc. (US company of a group that also includes Wysa Ltd. and Touchkin eServices Pvt. Ltd.)",
+      "kind": "mental-health-app",
+      "fetched": "2026-11-26",
+      "pop": 3
+    },
+    {
+      "id": "yazio",
+      "name": "Yazio",
+      "company": "YAZIO GmbH",
+      "kind": "diet-app",
+      "fetched": "2026-11-27",
+      "pop": 1
+    },
+    {
+      "id": "yoga-go",
+      "name": "Yoga-Go",
+      "company": "Welltech Apps Limited",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "mel-studio-yoga",
+      "name": "Yoga: Weight Loss, Fitness App (mEL Studio)",
+      "company": "Mel Studio Group, LLC",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 3
+    },
+    {
+      "id": "zepp",
+      "name": "Zepp",
+      "company": "Anhui Huami Information Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "zepp-life",
+      "name": "Zepp Life",
+      "company": "Anhui Huami Information Technology Co., Ltd.",
+      "kind": "wearable",
+      "fetched": "2026-12-01",
+      "pop": 1
+    },
+    {
+      "id": "zero",
+      "name": "Zero",
+      "company": "Zero Longevity Science, Inc.",
+      "kind": "diet-app",
+      "fetched": "2026-11-27",
+      "pop": 2
+    },
+    {
+      "id": "zocdoc",
+      "name": "Zocdoc",
+      "company": "ZocDoc, Inc.",
+      "kind": "telehealth",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "zoe",
+      "name": "ZOE",
+      "company": "Zoe Limited",
+      "kind": "diet-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    },
+    {
+      "id": "zwift",
+      "name": "Zwift",
+      "company": "Zwift, Inc.",
+      "kind": "fitness-app",
+      "fetched": "2026-12-01",
+      "pop": 2
+    }
+  ]
+}

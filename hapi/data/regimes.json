@@ -1,0 +1,3454 @@
+{
+  "checked": "2026-11-29",
+  "regimes": [
+    {
+      "id": "hipaa",
+      "name": "HIPAA Privacy, Security, and Breach Notification Rules",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "HIPAA protects health information held by health plans, by most doctors, hospitals, and clinics, and by the companies that handle data for them (called business associates). It does not cover most consumer health apps that people download on their own.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "likely",
+          "why": "When a service is offered by or for your doctor, hospital, clinic, or health plan, HIPAA likely protects the health information it handles."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "HIPAA applies if this service is offered by or for a doctor, clinic, or health plan. Check who provides it."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "Clinicians must follow HIPAA if they bill health insurance electronically. Many telehealth services do, but some cash-only services are not covered."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "HIPAA covers health plans, most health care providers, and the companies working for them, not most apps that people download and use on their own."
+      },
+      "rights": [
+        "You can see and get a copy of your health records, usually within 30 days. Starting July 19, 2027, the limit is 15 days. From that date, you also cannot be charged for viewing your records in person or online, such as through a health app you choose.",
+        "You can ask to fix wrong information in your records.",
+        "Your health information generally cannot be sold or used for marketing without your written permission.",
+        "You must be told if your unsecured health information is exposed in a breach.",
+        "You can file a complaint with the HHS Office for Civil Rights, generally within 180 days of learning about the problem. Your state attorney general can also sue over HIPAA violations, but HIPAA does not let you sue."
+      ],
+      "complain_to": [
+        "hhs-ocr",
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "45 CFR § 160.103 (who is a covered entity or business associate)",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-160/subpart-A/section-160.103"
+        },
+        {
+          "label": "45 CFR Part 164, Subpart E (HIPAA Privacy Rule)",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E"
+        },
+        {
+          "label": "45 CFR Part 164, Subpart D (breach notification)",
+          "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-D"
+        },
+        {
+          "label": "HHS Office for Civil Rights, Resources for Mobile Health Apps Developers",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/health-apps/index.html"
+        },
+        {
+          "label": "HHS Office for Civil Rights, Your Rights Under HIPAA",
+          "url": "https://www.hhs.gov/hipaa/for-individuals/guidance-materials-for-consumers/index.html"
+        },
+        {
+          "label": "HHS Office for Civil Rights, Filing a Health Information Privacy Complaint",
+          "url": "https://www.hhs.gov/hipaa/filing-a-complaint/index.html"
+        },
+        {
+          "label": "91 Fed. Reg. 74848 (November 19, 2026), HIPAA Privacy Rule changes (15-day access limit, free access through health apps), compliance by July 19, 2027",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23429.htm"
+        },
+        {
+          "label": "Purl v. HHS, No. 2:24-cv-228 (N.D. Tex. June 18, 2025), order vacating most of the 2024 reproductive health privacy rule",
+          "url": "https://www.govinfo.gov/app/details/USCOURTS-txnd-2_24-cv-00228/USCOURTS-txnd-2_24-cv-00228-2"
+        }
+      ],
+      "status": "This law's Privacy Rule has been in force since 2003-04-14. On 2025-06-18, a federal court struck down most of the 2024 changes on reproductive health privacy. A 2026 update to the Privacy Rule takes effect on 2027-01-19 and must be followed by 2027-07-19.",
+      "in_force": true
+    },
+    {
+      "id": "ftc-act",
+      "name": "Federal Trade Commission Act (FTC Act), ban on unfair or deceptive practices",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "The Federal Trade Commission Act bans unfair or deceptive business practices. Examples include false health claims, broken privacy promises, and sharing health data in ways people would not expect. It applies to most for-profit companies, including the makers of health apps and AI chatbots.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "The FTC can act against for-profit companies, including app makers working for health care providers. It generally cannot act against nonprofit hospitals or government health plans."
+        }
+      ],
+      "default": {
+        "result": "likely",
+        "why": "The FTC Act covers almost any for-profit company that markets a service to consumers, including what the company says about health benefits and privacy."
+      },
+      "rights": [
+        "Companies must not make false or unsupported health claims, and health claims generally need solid scientific evidence behind them.",
+        "Companies must keep the privacy and security promises they make. The FTC has brought cases alleging that health apps shared health data with advertisers without clear permission.",
+        "The FTC does not resolve individual complaints, but it uses reports to bring cases that can lead to refunds and orders to delete data.",
+        "Your state attorney general can also act under your state's own consumer protection law."
+      ],
+      "complain_to": [
+        "ftc",
+        "state-ag"
+      ],
+      "citations": [
+        {
+          "label": "15 U.S.C. § 45 (FTC Act Section 5)",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec45.htm"
+        },
+        {
+          "label": "15 U.S.C. § 52 (false advertising of foods, drugs, and devices)",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2-subchapI-sec52.htm"
+        },
+        {
+          "label": "FTC, Health Products Compliance Guidance",
+          "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance"
+        },
+        {
+          "label": "FTC, Collecting, Using, or Sharing Consumer Health Information? Look to HIPAA, the FTC Act, and the Health Breach Notification Rule",
+          "url": "https://www.ftc.gov/business-guidance/resources/collecting-using-or-sharing-consumer-health-information-look-hipaa-ftc-act-health-breach"
+        },
+        {
+          "label": "FTC, ReportFraud.ftc.gov",
+          "url": "https://reportfraud.ftc.gov/"
+        }
+      ],
+      "status": "This law is in force.",
+      "in_force": true
+    },
+    {
+      "id": "ftc-hbnr",
+      "name": "FTC Health Breach Notification Rule",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "This FTC rule covers health apps and similar services that keep personal health records outside HIPAA. After a breach, they must notify you, the FTC, and sometimes the media. A hack counts as a breach, and so does sharing your health data without your permission.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This rule only covers services that hold health information about you."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This rule does not apply to health information already covered by HIPAA."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "If HIPAA does not cover this service, this rule likely covers the health records it keeps. If HIPAA does cover it, this rule does not apply."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "tracker",
+              "wearable",
+              "symptom-checker",
+              "therapy-app",
+              "rx-savings"
+            ]
+          },
+          "result": "likely",
+          "why": "A health app or device that keeps your health information is likely a personal health record under this rule. Apps like this often combine what you enter with data from your phone or another device."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "This rule covers health information held outside HIPAA. It applies only if the service keeps a health record that can pull in data from more than one source."
+      },
+      "rights": [
+        "If your health data is breached, the company must tell you without unreasonable delay and no later than 60 days after it finds out. Sharing your health data without your permission counts as a breach.",
+        "The notice must explain what happened, what data was involved, and what you can do to protect yourself.",
+        "The FTC can seek civil penalties (fines) from companies that fail to notify."
+      ],
+      "complain_to": [
+        "ftc",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "16 CFR Part 318 (Health Breach Notification Rule)",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318"
+        },
+        {
+          "label": "89 Fed. Reg. 47028 (May 30, 2024), final rule updating the Health Breach Notification Rule to cover health apps",
+          "url": "https://www.federalregister.gov/documents/2024/05/30/2024-10855/health-breach-notification-rule"
+        },
+        {
+          "label": "FTC, Complying with FTC's Health Breach Notification Rule",
+          "url": "https://www.ftc.gov/business-guidance/resources/complying-ftcs-health-breach-notification-rule-0"
+        },
+        {
+          "label": "FTC, FTC Withdraws Obsolete Policy Statement (September 9, 2026; 2021 health app policy statement withdrawn as replaced by the 2024 rule)",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/09/ftc-withdraws-obsolete-policy-statement"
+        }
+      ],
+      "status": "This law is in force, and its updated version has been in effect since 2024-07-29.",
+      "in_force": true
+    },
+    {
+      "id": "coppa",
+      "name": "Children's Online Privacy Protection Act (COPPA) and the FTC's COPPA Rule",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "COPPA applies to apps and websites aimed at children under 13, and to those that know they are collecting data from a child under 13. They must get a parent's verifiable consent before collecting a child's data. Verifiable means the company takes reasonable steps to make sure a parent is the one agreeing. The FTC updated the rule in 2025, and companies had to follow the new requirements by April 22, 2026.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "under13",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "likely",
+          "why": "COPPA covers services aimed at children under 13, and any service that knows it is collecting data from a child under 13. Its parental consent rules likely apply to this service."
+        },
+        {
+          "when": {
+            "q": "under13",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "COPPA applies if the service is aimed at children under 13 or the company knows it collects data from children under 13."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "COPPA only protects children under 13, and this service is not aimed at or used by them."
+      },
+      "rights": [
+        "A parent must give verifiable consent before the service collects a child's personal information. Verifiable means the company takes reasonable steps to make sure a parent is the one agreeing. Most sharing with third parties, such as for targeted ads, needs separate consent.",
+        "Parents can review the child's information, have it deleted, and stop further collection.",
+        "Companies may keep a child's information only as long as reasonably needed and must have a written data security program.",
+        "The FTC can seek civil penalties (fines). State attorneys general can also sue to stop violations and get damages or other compensation for people in their state."
+      ],
+      "complain_to": [
+        "ftc",
+        "state-ag"
+      ],
+      "citations": [
+        {
+          "label": "15 U.S.C. §§ 6501-6506 (COPPA)",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap91-sec6501.htm"
+        },
+        {
+          "label": "16 CFR Part 312 (COPPA Rule)",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+        },
+        {
+          "label": "90 Fed. Reg. 16918 (April 22, 2025), amended COPPA Rule",
+          "url": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"
+        },
+        {
+          "label": "FTC, Children's Online Privacy Protection Rule (COPPA)",
+          "url": "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa"
+        }
+      ],
+      "status": "This law is in force. Its 2025 amendments took effect on 2025-06-23, and companies have had to follow them since 2026-04-22.",
+      "in_force": true
+    },
+    {
+      "id": "wa-mhmda",
+      "name": "Washington My Health My Data Act",
+      "short": "the Washington My Health My Data Act",
+      "level": "state",
+      "kind": "health-data",
+      "states": [
+        "WA"
+      ],
+      "summary": "Washington's law protects consumer health data that falls outside HIPAA, such as data from health apps, trackers, and wearables. It covers almost any company, of any size, that collects health data from people in Washington.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law only covers services that collect health data."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "Health information that HIPAA protects is exempt. Other health data the service collects, such as through its app or website, may still be covered."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "If this service collects health information, this Washington law likely covers it."
+        }
+      ],
+      "default": {
+        "result": "likely",
+        "why": "This law covers almost any company, whatever its size, that collects health data from someone in Washington."
+      },
+      "rights": [
+        "A company must get your consent before collecting or sharing your health data, beyond what is needed to provide the service you asked for.",
+        "A company must get your separate signed authorization before selling your health data.",
+        "You can find out what health data was collected and who it was shared with or sold to. You can also withdraw your consent and ask for your health data to be deleted.",
+        "Companies may not use geofences within 2,000 feet of places that provide in-person health care to track you, collect your health data, or send you ads. A geofence is a virtual boundary that detects phones entering an area.",
+        "The Washington Attorney General enforces the law, and you may be able to sue for damages under Washington's Consumer Protection Act."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "RCW 19.373 (Washington My Health My Data Act)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true"
+        },
+        {
+          "label": "Washington Attorney General, Protecting Washingtonians' Personal Health Data and Privacy",
+          "url": "https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy"
+        }
+      ],
+      "status": "This law has been in force since 2024-03-31. Small businesses have had to follow it since 2024-06-30. Its geofence ban has applied since 2023-07-23.",
+      "in_force": true
+    },
+    {
+      "id": "nv-consumer-health-data",
+      "name": "Nevada consumer health data privacy law",
+      "short": "Nevada's consumer health data law",
+      "level": "state",
+      "kind": "health-data",
+      "states": [
+        "NV"
+      ],
+      "summary": "Nevada's law protects consumer health data that falls outside HIPAA, such as data from health apps and trackers. It does not apply to organizations that are covered by HIPAA.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law only covers services that collect health data."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law does not apply to organizations covered by HIPAA, such as your doctor, clinic, or health plan."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "It applies unless the organization providing the service is covered by HIPAA."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "If this service collects health information, this Nevada law likely covers it."
+        }
+      ],
+      "default": {
+        "result": "likely",
+        "why": "This law covers organizations that collect health data from people in Nevada and are not covered by HIPAA."
+      },
+      "rights": [
+        "A company must get your consent before collecting or sharing your health data, beyond what is needed to provide the service you asked for.",
+        "A company must get your written authorization before selling your health data.",
+        "You can ask a company to confirm whether it collects, shares, or sells your health data. You can ask for a list of the companies it shared or sold your health data to. You can also ask it to stop collecting, sharing, or selling your health data, and to delete it.",
+        "Companies may not use geofences within 1,750 feet of health care facilities to track you or collect your health data. They also may not use them to send you messages or ads about your health care. A geofence is a virtual boundary that detects phones entering an area.",
+        "The Nevada Attorney General enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "NRS 603A.400 to 603A.550 (consumer health data)",
+          "url": "https://www.leg.state.nv.us/NRS/NRS-603A.html"
+        }
+      ],
+      "status": "This law has been in force since 2024-03-31.",
+      "in_force": true
+    },
+    {
+      "id": "ct-consumer-health-data",
+      "name": "Connecticut Data Privacy Act, consumer health data rules",
+      "short": "Connecticut's consumer health data rules",
+      "level": "state",
+      "kind": "health-data",
+      "states": [
+        "CT"
+      ],
+      "summary": "Connecticut's privacy law gives extra protection to consumer health data, such as mental health and reproductive health information collected by apps and websites. Its health data rules have applied to businesses of any size since 2023. Since July 1, 2026, the rest of the law also covers any business that processes health information or other sensitive data. Processing includes collecting, using, storing and sharing data. The rest of the law includes your rights to see and delete your data.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "Its health data rules apply only to services that collect health information."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "Organizations covered by HIPAA, such as your doctor, clinic, or health plan and the companies working for them, are exempt."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "It applies unless the organization providing the service is covered by HIPAA."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "If this service collects health information, this Connecticut law likely covers it."
+        }
+      ],
+      "default": {
+        "result": "likely",
+        "why": "This law covers any company, of any size, that processes (such as collects, uses, stores or shares) health data about a Connecticut resident."
+      },
+      "rights": [
+        "A company must get your consent before processing (such as collecting, using, storing or sharing) your health data. It may process the data only when reasonably necessary, and must get your consent before selling it.",
+        "You can see, correct, delete, and get a copy of your personal data.",
+        "You can opt out of targeted ads, the sale of your data, and certain automated decisions about you.",
+        "Since October 1, 2026, a company may not sell your precise location data.",
+        "Companies may not use geofences within 1,750 feet of mental health or reproductive health facilities to track you or send you messages. A geofence is a virtual boundary that detects phones entering an area.",
+        "The Connecticut Attorney General enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Conn. Gen. Stat. §§ 42-515 to 42-525, as amended by Public Act 25-113 (2026 supplement)",
+          "url": "https://www.cga.ct.gov/2026/sup/chap_743jj.htm"
+        },
+        {
+          "label": "Conn. Gen. Stat. § 42-526 (consumer health data: consent to sell, geofences)",
+          "url": "https://www.cga.ct.gov/current/pub/chap_743jj.htm#sec_42-526"
+        },
+        {
+          "label": "Connecticut Public Act 25-113 (SB 1295, 2025), expanding the law from July 1, 2026",
+          "url": "https://www.cga.ct.gov/2025/ACT/PA/PDF/2025PA-00113-R00SB-01295-PA.PDF"
+        },
+        {
+          "label": "Connecticut Attorney General, The Connecticut Data Privacy Act",
+          "url": "https://portal.ct.gov/ag/sections/privacy/the-connecticut-data-privacy-act"
+        },
+        {
+          "label": "Connecticut Public Act 26-64 (SB 4, 2026), effective October 1, 2026",
+          "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00064-R00SB-00004-PA.PDF"
+        }
+      ],
+      "status": "This law's consumer health data rules have been in force since 2023. Since 2026-07-01, the whole law has covered any business that processes sensitive data. Its ban on selling precise location data has applied since 2026-10-01.",
+      "in_force": true
+    },
+    {
+      "id": "ca-ccpa",
+      "name": "California Consumer Privacy Act (CCPA), including sensitive personal information",
+      "short": "the California Consumer Privacy Act",
+      "level": "state",
+      "kind": "general-privacy",
+      "states": [
+        "CA"
+      ],
+      "summary": "California's privacy law gives Californians rights over personal information held by larger businesses. Health information counts as sensitive personal information, and you can tell a business to limit how it uses that information.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "Medical information covered by HIPAA or California's medical privacy law is exempt, but other personal information the company collects may still be covered."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "This law covers health information held by larger businesses. A business counts as larger if it has about $26.6 million or more in yearly revenue. It also counts if it buys, sells, or shares data on 100,000 or more California consumers or households. So does a business that makes half or more of its yearly revenue from selling or sharing personal information. Many popular apps meet one of these tests."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "This law covers personal information held by larger businesses, even when it is not health information."
+      },
+      "rights": [
+        "You can find out what personal information a business collects and how it uses and shares it.",
+        "You can ask a business to delete personal information it collected from you, and to correct personal information about you that is wrong. Starting January 1, 2027, you can also ask it to delete information about you that it got from other sources.",
+        "You can opt out of the sale or sharing of your personal information, including for targeted ads.",
+        "You can tell a business to limit its use of your health information to what is needed to provide the service.",
+        "You can sue only if certain data, including medical information, is exposed in a breach caused by poor security. Otherwise, the California Privacy Protection Agency and the Attorney General enforce the law."
+      ],
+      "complain_to": [
+        "state-ag",
+        "calprivacy",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Cal. Civ. Code § 1798.121 (right to limit use of sensitive personal information)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.121"
+        },
+        {
+          "label": "Cal. Civ. Code § 1798.140 (definitions, including sensitive personal information and covered businesses)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.140"
+        },
+        {
+          "label": "Cal. Civ. Code § 1798.150 (lawsuits after data breaches)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.150"
+        },
+        {
+          "label": "California Attorney General, California Consumer Privacy Act",
+          "url": "https://oag.ca.gov/privacy/ccpa"
+        },
+        {
+          "label": "California Privacy Protection Agency",
+          "url": "https://cppa.ca.gov/"
+        },
+        {
+          "label": "California Privacy Protection Agency, CCPA monetary thresholds (adjusted January 1, 2025: $26,625,000)",
+          "url": "https://cppa.ca.gov/regulations/cpi_adjustment.html"
+        },
+        {
+          "label": "California Privacy Protection Agency, SB 923 expands the right to delete (September 27, 2026)",
+          "url": "https://privacy.ca.gov/2026/09/california-expands-privacy-protections-by-strengthening-deletion-rights/"
+        }
+      ],
+      "status": "This law has been in force since 2020-01-01. Its rights for sensitive personal information have applied since 2023-01-01, and updated regulations since 2026-01-01. The right to delete expands on 2027-01-01 under SB 923.",
+      "in_force": true
+    },
+    {
+      "id": "ca-cmia",
+      "name": "California Confidentiality of Medical Information Act (CMIA), including health apps",
+      "short": "California's medical privacy law (CMIA)",
+      "level": "state",
+      "kind": "medical-confidentiality",
+      "states": [
+        "CA"
+      ],
+      "summary": "California's medical privacy law covers doctors, clinics, and health plans. It also treats many health apps as health care providers, including apps that keep your medical information, mental health apps, and reproductive or sexual health apps.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "likely",
+          "why": "California's medical privacy law covers your doctor, clinic, or health plan, and the companies working for them."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "likely",
+          "why": "California's medical privacy law covers licensed clinicians who treat you."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law protects medical information, and this service does not collect health information."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "service_type",
+                "in": [
+                  "therapy-app"
+                ]
+              },
+              {
+                "q": "claim",
+                "in": [
+                  "diagnose",
+                  "treat"
+                ]
+              }
+            ]
+          },
+          "result": "likely",
+          "why": "Under this law, California treats apps that keep your medical information to help diagnose, treat, or manage a condition as health care providers. This includes mental health apps."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "If clinicians provide care through this service, California's medical privacy law likely covers the records they keep."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "This service may be covered if it keeps medical information to help you manage your health or a condition. Period trackers and other reproductive health apps do this."
+      },
+      "rights": [
+        "Your medical information generally cannot be shared or used for other purposes, such as marketing, without your written authorization.",
+        "Covered apps must keep your information as confidential as a health care provider would.",
+        "If your medical information is carelessly released, you can sue for $1,000 without proving harm, plus any actual damages (money for the harm you can prove).",
+        "The Attorney General and local prosecutors can seek penalties."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Cal. Civ. Code § 56.06 (apps and digital services treated as health care providers)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.06"
+        },
+        {
+          "label": "Cal. Civ. Code § 56.10 (authorization needed to disclose medical information)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.10"
+        },
+        {
+          "label": "Cal. Civ. Code § 56.36 (damages and penalties)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.36"
+        }
+      ],
+      "status": "This law is in force. It has covered mental health apps since 2023-01-01 and reproductive health apps since 2024-01-01.",
+      "in_force": true
+    },
+    {
+      "id": "state-privacy-sensitive-data",
+      "name": "State consumer privacy laws that treat some health data as sensitive",
+      "short": "{state}'s consumer privacy law",
+      "level": "state",
+      "kind": "general-privacy",
+      "states": [
+        "VA",
+        "CO",
+        "UT",
+        "TX",
+        "OR",
+        "MT",
+        "IA",
+        "DE",
+        "NE",
+        "NH",
+        "NJ",
+        "TN",
+        "MN",
+        "MD",
+        "IN",
+        "KY",
+        "RI"
+      ],
+      "summary": "Your state has a general privacy law that gives you rights over your personal data and treats some health information as sensitive data. Depending on the state, that means data about a health condition or diagnosis, or only data that reveals a diagnosis. These laws mostly cover larger businesses and usually exempt data covered by HIPAA, though a few rules on selling health data also reach smaller businesses.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "These laws exempt health information covered by HIPAA, and most exempt HIPAA-covered organizations entirely."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "possible",
+          "why": "Your state's privacy law may cover the personal data this service collects if the business is large enough. Its extra protections for health data would not apply."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "Your state's privacy law treats some health information as sensitive, but most of its rules cover only businesses above a certain size. Usually that means businesses that handle data on tens of thousands to 100,000 or more residents. In Utah and Tennessee, the business must also have at least $25 million in yearly revenue. In Texas and Nebraska, it means most businesses that are not small businesses. In Texas, Nebraska, and Minnesota, even small businesses need your consent to sell sensitive data, such as a health diagnosis. In New Jersey, no business may sell your health data."
+      },
+      "rights": [
+        {
+          "text": "A business must get your opt-in consent before processing data about your mental or physical health condition or diagnosis. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing and sharing data.",
+          "states": [
+            "CO",
+            "OR",
+            "MT",
+            "DE",
+            "NH",
+            "NJ",
+            "MN",
+            "RI"
+          ]
+        },
+        {
+          "text": "A business must get your opt-in consent before processing data that reveals a mental or physical health diagnosis. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing and sharing data. Health details that do not reveal a diagnosis, such as symptom or cycle logs, may not be covered.",
+          "states": [
+            "VA",
+            "TX",
+            "NE",
+            "TN",
+            "KY"
+          ]
+        },
+        {
+          "text": "A business must get your opt-in consent before processing data that reveals a mental or physical health diagnosis made by a health care provider. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing and sharing data. Health details that do not reveal such a diagnosis may not be covered.",
+          "states": [
+            "IN"
+          ]
+        },
+        {
+          "text": "A business must give you notice and a chance to opt out before processing your health data. Processing includes collecting, using, storing and sharing data.",
+          "states": [
+            "UT",
+            "IA"
+          ]
+        },
+        "You can confirm what personal data a business has about you and ask for a copy or for deletion.",
+        {
+          "text": "You can ask a business to correct your personal data.",
+          "states": [
+            "VA",
+            "CO",
+            "UT",
+            "TX",
+            "OR",
+            "MT",
+            "DE",
+            "NE",
+            "NH",
+            "NJ",
+            "TN",
+            "MN",
+            "MD",
+            "IN",
+            "KY",
+            "RI"
+          ]
+        },
+        "Most of these laws let you opt out of targeted ads, the sale of your data, and certain automated profiling. Profiling means automated analysis of your data to predict things about you.",
+        {
+          "text": "Maryland bans covered businesses from selling health data, and lets them collect, use or share it only when strictly necessary for what you asked for. They also may not use geofences (virtual boundaries that detect phones entering an area) within 1,750 feet of mental health or reproductive health facilities.",
+          "states": [
+            "MD"
+          ]
+        },
+        {
+          "text": "Since June 30, 2026, no business of any size may sell your health data.",
+          "states": [
+            "NJ"
+          ]
+        },
+        {
+          "text": "Even small businesses that the rest of the law does not cover must get your consent before selling sensitive data. That includes data that reveals a health diagnosis (in Minnesota, a health condition or diagnosis).",
+          "states": [
+            "TX",
+            "NE",
+            "MN"
+          ]
+        },
+        {
+          "text": "A business may not sell your precise location data.",
+          "states": [
+            "VA",
+            "OR",
+            "MD"
+          ]
+        },
+        "Your state attorney general enforces these laws (in Colorado, district attorneys can too). These laws do not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Virginia Consumer Data Protection Act, Va. Code § 59.1-575 et seq.",
+          "url": "https://law.lis.virginia.gov/vacode/title59.1/chapter53/"
+        },
+        {
+          "label": "Colorado Privacy Act, SB 21-190 (C.R.S. § 6-1-1301 et seq.)",
+          "url": "https://leg.colorado.gov/sites/default/files/2021a_190_signed.pdf"
+        },
+        {
+          "label": "Utah Consumer Privacy Act, Utah Code Title 13, Chapter 61",
+          "url": "https://le.utah.gov/xcode/Title13/Chapter61/13-61.html"
+        },
+        {
+          "label": "Texas Data Privacy and Security Act, Tex. Bus. & Com. Code ch. 541",
+          "url": "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.541.htm"
+        },
+        {
+          "label": "Oregon Consumer Privacy Act, ORS 646A.570 to 646A.589",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors646A.html"
+        },
+        {
+          "label": "Montana Consumer Data Privacy Act, Mont. Code Ann. Title 30, ch. 14, part 28",
+          "url": "https://leg.mt.gov/bills/mca/title_0300/chapter_0140/part_0280/sections_index.html"
+        },
+        {
+          "label": "Iowa Code chapter 715D (consumer data protection)",
+          "url": "https://www.legis.iowa.gov/docs/code/715D.pdf"
+        },
+        {
+          "label": "Delaware Personal Data Privacy Act, 6 Del. C. ch. 12D",
+          "url": "https://delcode.delaware.gov/title6/c012d/index.html"
+        },
+        {
+          "label": "Nebraska Data Privacy Act, Neb. Rev. Stat. §§ 87-1101 to 87-1130",
+          "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=87-1101"
+        },
+        {
+          "label": "New Hampshire RSA chapter 507-H (expectation of privacy)",
+          "url": "https://gc.nh.gov/rsa/html/LII/507-H/507-H-mrg.htm"
+        },
+        {
+          "label": "New Jersey Data Privacy Act, S332 (2022-2023 session)",
+          "url": "https://www.njleg.state.nj.us/bill-search/2022/S332"
+        },
+        {
+          "label": "Tennessee Information Protection Act, HB 1181 (2023)",
+          "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=HB1181&GA=113"
+        },
+        {
+          "label": "Minnesota Consumer Data Privacy Act, Minn. Stat. ch. 325M",
+          "url": "https://www.revisor.mn.gov/statutes/cite/325M"
+        },
+        {
+          "label": "Maryland Online Data Privacy Act, SB 541 (2024)",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0541?ys=2024RS"
+        },
+        {
+          "label": "Indiana Consumer Data Protection Act, SB 5 (2023), Ind. Code art. 24-15",
+          "url": "https://iga.in.gov/legislative/2023/bills/senate/5/details"
+        },
+        {
+          "label": "Kentucky Consumer Data Protection Act, HB 15 (2024)",
+          "url": "https://apps.legislature.ky.gov/record/24RS/hb15.html"
+        },
+        {
+          "label": "Rhode Island Data Transparency and Privacy Protection Act, R.I. Gen. Laws ch. 6-48.1",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE6/6-48.1/INDEX.htm"
+        },
+        {
+          "label": "New Jersey P.L.2026, c.25 (ban on selling sensitive data)",
+          "url": "https://pub.njleg.gov/bills/2026/PL26/25_.HTM"
+        },
+        {
+          "label": "Virginia SB 338 (2026), Acts of Assembly ch. 820, ban on selling precise location data",
+          "url": "https://lis.virginia.gov/bill-details/20261/SB338"
+        },
+        {
+          "label": "Oregon HB 2008 (2025), Oregon Laws 2025 ch. 251, ban on selling precise location data",
+          "url": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB2008"
+        }
+      ],
+      "status": "This law is in force in all 17 states, from these dates: Virginia since 2023-01-01, Colorado since 2023-07-01, Utah since 2023-12-31, Texas since 2024-07-01, Oregon since 2024-07-01, Montana since 2024-10-01, Delaware since 2025-01-01, Iowa since 2025-01-01, Nebraska since 2025-01-01, New Hampshire since 2025-01-01, New Jersey since 2025-01-15, Tennessee since 2025-07-01, Minnesota since 2025-07-31, Maryland since 2025-10-01, Indiana since 2026-01-01, Kentucky since 2026-01-01, and Rhode Island since 2026-01-01. Since 2026-06-30, New Jersey has banned the sale of sensitive data, and since 2026-07-01, Virginia has banned the sale of precise location data. Delaware's 2026 amendments take effect on 2027-01-01.",
+      "in_force": true
+    },
+    {
+      "id": "va-reproductive-health",
+      "name": "Virginia ban on collecting or sharing reproductive and sexual health information without consent",
+      "short": "Virginia's reproductive health data law",
+      "level": "state",
+      "kind": "reproductive",
+      "states": [
+        "VA"
+      ],
+      "summary": "Virginia's consumer protection law bars businesses from obtaining, sharing, or selling personally identifiable reproductive or sexual health information without your consent. That includes data about periods, fertility, pregnancy, or sexual activity.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This rule only covers services that collect health information."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "Health information protected by HIPAA is excluded from this rule."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "It applies if the service collects reproductive or sexual health information, such as period, fertility, pregnancy, or sexual activity data."
+      },
+      "rights": [
+        "A business needs your consent before obtaining, sharing, selling, or spreading your reproductive or sexual health information.",
+        "If a violation causes you a loss, you can sue for your actual damages (money for the harm you can prove) or $500, whichever is more. You can get more if the violation was willful.",
+        "The Virginia Attorney General can also enforce the ban."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Va. Code § 59.1-200(A)(85) (prohibited practice)",
+          "url": "https://law.lis.virginia.gov/vacode/title59.1/chapter17/section59.1-200/"
+        },
+        {
+          "label": "Va. Code § 59.1-198 (definition of reproductive or sexual health information)",
+          "url": "https://law.lis.virginia.gov/vacode/title59.1/chapter17/section59.1-198/"
+        },
+        {
+          "label": "Va. Code § 59.1-204 (your right to sue)",
+          "url": "https://law.lis.virginia.gov/vacode/title59.1/chapter17/section59.1-204/"
+        }
+      ],
+      "status": "This law has been in force since 2025-07-01.",
+      "in_force": true
+    },
+    {
+      "id": "ok-consumer-data-privacy",
+      "name": "Oklahoma consumer data privacy law",
+      "short": "Oklahoma's consumer data privacy law",
+      "level": "state",
+      "states": [
+        "OK"
+      ],
+      "kind": "general-privacy",
+      "summary": "Oklahoma's new privacy law gives Oklahomans rights over their personal data and requires consent before a business uses data that reveals a health diagnosis. It takes effect January 1, 2027. It covers only businesses that handle data on at least 100,000 Oklahomans a year. For businesses that get more than half their revenue from selling data, the number is 25,000.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law does not apply to organizations covered by HIPAA, such as your doctor, clinic, or health plan, or to the companies working for them."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "possible",
+          "why": "Once it takes effect on January 1, 2027, this law may cover the personal data this service collects if the business is large enough. Its consent rule for health data would not apply."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "Starting January 1, 2027, a covered business will need your consent to process data that reveals a health diagnosis. Until then, this law does not protect you. Processing includes collecting, using, storing and sharing data. The law covers only businesses that handle data on at least 100,000 Oklahomans a year. For businesses that get more than half their revenue from selling data, the number is 25,000."
+      },
+      "rights": [
+        "Starting January 1, 2027, a covered business must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing and sharing data.",
+        "You will be able to confirm what personal data a business has about you, get a copy, correct it, and ask the business to delete it.",
+        "You will be able to opt out of targeted ads and the sale of your data. You will also be able to opt out of profiling used to make important decisions about you, such as on housing, loans, or insurance. Profiling means automated analysis of your data to predict things about you.",
+        "The Oklahoma Attorney General enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Oklahoma SB 546 (2026), enrolled text, to be codified at 75A O.S. §§ 300 to 320",
+          "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/SB/SB546%20ENR.PDF"
+        },
+        {
+          "label": "Oklahoma Legislature, SB 546 bill history (approved by the Governor March 20, 2026)",
+          "url": "https://www.oklegislature.gov/BillInfo.aspx?Bill=SB546&Session=2600"
+        }
+      ],
+      "status": "This law was signed on 2026-03-20 and takes effect on 2027-01-01.",
+      "in_force": false
+    },
+    {
+      "id": "al-personal-data-protection",
+      "name": "Alabama Personal Data Protection Act",
+      "short": "Alabama's Personal Data Protection Act",
+      "level": "state",
+      "states": [
+        "AL"
+      ],
+      "kind": "general-privacy",
+      "summary": "Alabama's new privacy law gives Alabamians rights over their personal data and requires consent before a business uses their health data. It takes effect May 1, 2027. It covers businesses that handle data on more than 25,000 Alabamians or earn over a quarter of their revenue selling data. It does not cover businesses with fewer than 500 employees that do not sell personal data.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law does not apply to organizations covered by HIPAA, such as your doctor, clinic, or health plan, or to the companies working for them."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "possible",
+          "why": "Once it takes effect on May 1, 2027, this law may cover the personal data this service collects if the business is large enough. Its consent rule for health data would not apply."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "Starting May 1, 2027, a covered business will need your consent to process your health data. Until then, this law does not protect you. Processing includes collecting, using, storing and sharing data. The law covers businesses that handle data on more than 25,000 Alabamians or earn more than a quarter of their revenue selling data. It does not cover businesses with fewer than 500 employees that do not sell personal data."
+      },
+      "rights": [
+        "Starting May 1, 2027, a covered business must get your consent before processing your health data. Processing includes collecting, using, storing and sharing data.",
+        "You will be able to confirm what personal data a business has about you, get a copy, correct it, and ask the business to delete it.",
+        "You will be able to opt out of targeted ads and the sale of your data. You will also be able to opt out of profiling used to make fully automated decisions about you on things like housing, loans, or insurance. Profiling means automated analysis of your data to predict things about you.",
+        "The Alabama Attorney General enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Alabama Personal Data Protection Act, HB 351 (2026), enrolled text",
+          "url": "https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf"
+        },
+        {
+          "label": "Alabama Secretary of State, Act 2026-552 (signed by the Governor April 16, 2026)",
+          "url": "https://arc-sos.state.al.us/cgi/actdetail.mbr/detail?page=act&year=2026&act=552"
+        }
+      ],
+      "status": "This law was signed on 2026-04-16 and takes effect on 2027-05-01.",
+      "in_force": false
+    },
+    {
+      "id": "la-data-privacy",
+      "name": "Louisiana Data Privacy Act",
+      "short": "Louisiana's Data Privacy Act",
+      "level": "state",
+      "states": [
+        "LA"
+      ],
+      "kind": "general-privacy",
+      "summary": "Louisiana's new privacy law gives Louisianans rights over their personal data and requires consent before a business uses data that reveals a health diagnosis. It takes effect January 1, 2027. It covers businesses with over $25 million in yearly revenue. It also covers businesses that handle data on 75,000 or more people, households, or devices a year. Businesses that earn half or more of their revenue selling data are covered too.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law does not apply to organizations covered by HIPAA, such as your doctor, clinic, or health plan, or to the companies working for them."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "possible",
+          "why": "Once it takes effect on January 1, 2027, this law may cover the personal data this service collects if the business is large enough. Its consent rule for health data would not apply."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "Starting January 1, 2027, a covered business will need your consent to process data that reveals a health diagnosis. Until then, this law does not protect you. Processing includes collecting, using, storing and sharing data. The law covers businesses with more than $25 million in yearly revenue. It also covers businesses that handle data on 75,000 or more people, households, or devices a year, and businesses that earn half or more of their revenue selling data."
+      },
+      "rights": [
+        "Starting January 1, 2027, a covered business must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing and sharing data.",
+        "You will be able to confirm what personal data a business has about you, get a copy, correct it, and ask the business to delete it.",
+        "You will be able to opt out of targeted ads and the sale of your data. You will also be able to opt out of profiling used to make important decisions about you, such as on housing, loans, or insurance. Profiling means automated analysis of your data to predict things about you.",
+        "The Louisiana Attorney General enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Louisiana Data Privacy Act, Act 502 of 2026 (SB 386), La. R.S. 51:1780.1 to 1780.5",
+          "url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1480202"
+        },
+        {
+          "label": "Louisiana Legislature, SB 386 (2026) bill history (signed by the Governor May 29, 2026)",
+          "url": "https://legis.la.gov/legis/BillInfo.aspx?s=26RS&b=SB386&sbi=y"
+        }
+      ],
+      "status": "This law was signed on 2026-05-29 and takes effect on 2027-01-01.",
+      "in_force": false
+    },
+    {
+      "id": "vt-data-privacy",
+      "name": "Vermont Data Privacy and Online Surveillance Act",
+      "short": "Vermont's Data Privacy and Online Surveillance Act",
+      "level": "state",
+      "states": [
+        "VT"
+      ],
+      "kind": "general-privacy",
+      "summary": "Vermont's new privacy law gives Vermonters rights over their personal data and requires consent before a business uses or sells their health data. It takes effect on January 1, 2028. Its health data rules will then cover businesses of any size. The rest of the law will cover businesses that handle data on at least 35,000 Vermonters. It will also cover businesses that handle sensitive data on, or sell data about, at least 3,000 Vermonters.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "Organizations covered by HIPAA, such as your doctor, clinic, or health plan, and the companies working for them, are exempt."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "possible",
+          "why": "Once it takes effect on January 1, 2028, this law may cover the personal data this service collects if the business is large enough. Its health data rules would not apply."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "It applies unless the organization providing the service is covered by HIPAA."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "If this service collects health information, this Vermont law's health data rules may apply."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "Starting January 1, 2028, this law's health data rules will apply to any business that serves Vermonters, whatever its size. Until then, this law does not protect you."
+      },
+      "rights": [
+        "Starting January 1, 2028, a covered business must get your consent before processing (such as collecting, using, storing or sharing) your health data. From that date, it may process the data only when reasonably necessary, and must get your consent before selling it.",
+        "Any business that serves Vermonters, whatever its size, will need your consent to sell your health data. It also may not use geofences within 1,850 feet of health care facilities to track you or send you messages. A geofence is a virtual boundary that detects phones entering an area.",
+        "You will be able to see, correct, delete, and get a copy of your personal data. You will also be able to get a list of the companies a business sold your data to. If the business does not keep that list, you will be able to get a list of every company it sold data to.",
+        "You will be able to opt out of targeted ads, the sale of your data, and profiling used to make important decisions about you. Profiling means automated analysis of your data to predict things about you.",
+        "The Vermont Attorney General enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Vermont Data Privacy and Online Surveillance Act, Act 145 of 2026, 9 V.S.A. ch. 61A (as enacted)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf"
+        },
+        {
+          "label": "Vermont Legislature, S.71 (2026) bill status (signed by the Governor June 16, 2026)",
+          "url": "https://legislature.vermont.gov/bill/status/2026/S.71"
+        }
+      ],
+      "status": "This law was signed on 2026-06-16 and takes effect on 2028-01-01.",
+      "in_force": false
+    },
+    {
+      "id": "fl-digital-bill-of-rights",
+      "name": "Florida Digital Bill of Rights",
+      "short": "the Florida Digital Bill of Rights",
+      "level": "state",
+      "states": [
+        "FL"
+      ],
+      "kind": "general-privacy",
+      "summary": "Florida's Digital Bill of Rights treats data that reveals a health diagnosis as sensitive. Most of the law covers only very large tech companies. To be covered, a company must have over $1 billion in yearly revenue. It must also earn at least half its revenue from online ads, run a smart speaker voice assistant, or run an app store with 250,000 or more apps. One rule covers any for-profit business doing business in Florida. It must get your consent before selling your sensitive data, such as data that reveals a health diagnosis.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law does not apply to organizations covered by HIPAA, such as your doctor, clinic, or health plan, or to the companies working for them."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "Most of this law covers only very large tech companies. Its rule for other businesses is about selling sensitive data, such as data that reveals a health diagnosis, which this service does not seem to collect."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "If this service collects data that reveals a health diagnosis, any for-profit business doing business in Florida must get your consent before selling it. Most other rights apply only to very large tech companies."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "Any for-profit business doing business in Florida must get your consent before selling data that reveals a health diagnosis. The law's other rights apply only to very large tech companies. To be covered, a company must have over $1 billion in yearly revenue and also earn at least half its revenue from online ads, run a smart speaker voice assistant, or run an app store with 250,000 or more apps."
+      },
+      "rights": [
+        "Any for-profit business doing business in Florida must get your consent before selling your sensitive data. That includes data that reveals a mental or physical health diagnosis. A business that sells such data must post a notice.",
+        "A very large tech company covered by the full law must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing and sharing data.",
+        "You can see, correct, delete, and get a copy of the personal data a covered company holds about you.",
+        "You can tell a covered company to opt you out of targeted ads, the sale of your data, and profiling used for important decisions about you. Profiling means automated analysis of your data to predict things about you. You can also opt out of the collection of sensitive data, or of data from voice or facial recognition.",
+        "The Florida Attorney General (Department of Legal Affairs) enforces this law. It does not let you sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Florida Digital Bill of Rights, Fla. Stat. § 501.702 (definitions, including the $1 billion controller test and sensitive data)",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.702.html"
+        },
+        {
+          "label": "Florida Digital Bill of Rights, Fla. Stat. § 501.715 (consent before any for-profit business sells sensitive data)",
+          "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.715.html"
+        },
+        {
+          "label": "Florida Senate, SB 262 (2023), chapter 2023-201, Laws of Florida (effective July 1, 2024)",
+          "url": "https://www.flsenate.gov/Session/Bill/2023/262"
+        }
+      ],
+      "status": "This law has been in force since 2024-07-01.",
+      "in_force": true
+    },
+    {
+      "id": "ca-health-location-privacy",
+      "name": "California family planning center location data and health care geofencing law",
+      "short": "California's health location privacy law",
+      "level": "state",
+      "states": [
+        "CA"
+      ],
+      "kind": "health-location",
+      "summary": "California bars any person or company from collecting, using, sharing, selling, or keeping personal information about people at or near a family planning center. It allows collecting and using that information only to provide what the person asked for. The law also bans geofencing places in California that provide in-person health care in order to track patients or send them ads. Health care providers and organizations covered by HIPAA are exempt from the family planning center rule.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "Health care providers, health plans, and companies covered by HIPAA are exempt from the family planning center rule. The ban on geofencing other health care sites can still apply."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "This law can protect you if the app or its partners use your phone's location, for example to tell when you visit a clinic. It applies to any company, whatever its size."
+      },
+      "rights": [
+        "A company may not collect, use, share, sell, or keep personal information about you while you are at or within about 1,850 feet of a family planning center. It may collect and use that information only as needed to give you a service or product you asked for. It may never sell or share it.",
+        "No one may use a geofence around a place in California that provides in-person health care to identify or track you. The same ban covers using one to collect your personal information or send you notifications or ads about your health care. A geofence is a virtual boundary that detects phones entering an area.",
+        "Companies may not sell or share your personal information so that someone else can geofence you this way.",
+        "If a company breaks the family planning center rule, you can sue for three times your actual damages (money for the harm you can prove), plus lawyer's fees. The California Attorney General enforces the geofencing ban, with penalties of $25,000 per violation."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Cal. Civ. Code § 1798.99.91 (family planning centers)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.99.91"
+        },
+        {
+          "label": "Cal. Civ. Code § 1798.99.92 (geofencing places that provide health care)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.99.92"
+        }
+      ],
+      "status": "This law is in force. Its current text, including the health care geofencing ban, has applied since 2026-01-01 (AB 45).",
+      "in_force": true
+    },
+    {
+      "id": "ny-health-facility-geofence",
+      "name": "New York ban on geofencing health care facilities",
+      "short": "New York's health care geofencing ban",
+      "level": "state",
+      "states": [
+        "NY"
+      ],
+      "kind": "health-location",
+      "summary": "New York limits how companies can use geofences around health care facilities they do not run. Companies may not use them to send ads, build profiles of people, or guess their health conditions or treatment. It applies to any company, and it covers clinics, hospitals, and other places that provide medical care.",
+      "outcomes": [],
+      "default": {
+        "result": "possible",
+        "why": "This law can protect you if the app or its advertising partners use your phone's location near clinics, hospitals, or other health care sites."
+      },
+      "rights": [
+        "Companies may not use a geofence within 1,850 feet of a health care facility they do not run to send you ads. They also may not use one to build a profile of you or guess your health status, condition, or treatment. A geofence is a virtual boundary that detects phones entering an area.",
+        "Companies may not use a geofence to send digital ads to your phone while you are at a health care facility they do not run.",
+        "The law does not set its own penalty or let you sue. The New York Attorney General can take action against businesses that repeatedly break the law."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "N.Y. General Business Law § 394-g (geofencing of health care facilities)",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/394-G"
+        },
+        {
+          "label": "New York Laws of 2023, chapter 57 (S.4007-C/A.3007-C, signed May 3, 2023), Part U, which added § 394-g effective on the 60th day",
+          "url": "https://legislation.nysenate.gov/pdf/bills/2023/S4007C"
+        },
+        {
+          "label": "N.Y. Executive Law § 63(12) (Attorney General actions against repeated illegal business conduct)",
+          "url": "https://www.nysenate.gov/legislation/laws/EXC/63"
+        }
+      ],
+      "status": "This law has been in force since 2023-07-02.",
+      "in_force": true
+    },
+    {
+      "id": "reproductive-data-warrant-shield",
+      "name": "New York and Washington shield laws for records about reproductive and gender-affirming care",
+      "short": "{state}'s shield law for tech company records",
+      "level": "state",
+      "states": [
+        "NY",
+        "WA"
+      ],
+      "kind": "reproductive",
+      "reach": "company",
+      "summary": "These shield laws limit what companies based in New York or Washington can hand over to another state. They apply when that state investigates reproductive or gender-affirming care that is legal in the home state. Washington's rule and New York's warrant rule cover messaging and other electronic communication services. Since December 2025, New York's rule for subpoenas and other requests covers any company located or based in New York. They protect anyone whose records such a company holds, wherever that person lives. They do not cover ads or data sales.",
+      "outcomes": [],
+      "default": {
+        "result": "possible",
+        "why": "This protects you wherever you live, but only if the company is located, based or incorporated in New York or Washington, as each state's law defines it. It applies only when another state seeks records about reproductive or gender-affirming care. In Washington, and for warrants in New York, the company must also offer messaging or other electronic communication services."
+      },
+      "rights": [
+        "A covered company must not hand over your records under another state's warrant if it knows the warrant is tied to reproductive or gender-affirming care. The rule covers care that is legal in New York or Washington.",
+        {
+          "text": "In Washington, the rule also covers subpoenas and court orders. Before the company turns over records related to that care, it must get a sworn statement that the request is not about such care.",
+          "states": [
+            "WA"
+          ]
+        },
+        {
+          "text": "In Washington, the company must tell the Washington Attorney General if a request comes without the sworn statement, or with an incomplete one. This duty does not apply when a law or court order bars the company from telling.",
+          "states": [
+            "WA"
+          ]
+        },
+        {
+          "text": "In New York, a messaging or other electronic communication company may follow another state's warrant if the requester states in writing that it is not about such care.",
+          "states": [
+            "NY"
+          ]
+        },
+        {
+          "text": "In New York, a company located or based in the state may not answer a subpoena or other request for information about this care. It may answer only if the request comes with a sworn statement that the information will not be used to punish anyone for that care, or names a narrow exception. The company must also tell the New York Attorney General within five business days, try to tell you at least 30 days before it hands anything over, and wait 30 days after telling the Attorney General, unless a court order enforceable in New York says otherwise.",
+          "states": [
+            "NY"
+          ]
+        },
+        "The Attorney General of the state where the company is based (New York or Washington) can go to court to enforce these rules. They do not give you a right to sue the company."
+      ],
+      "complain_to": [
+        "company-state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "New York General Business Law § 394-f (warrants for electronic data related to legally protected health activities)",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/394-F"
+        },
+        {
+          "label": "Washington RCW 7.115.020(2)(d) (business entities that provide electronic communication services); see RCW 7.115.050 for Attorney General enforcement",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=7.115&full=true"
+        },
+        {
+          "label": "New York General Business Law § 394-i (requests to New York companies about legally protected health activity; Laws of 2025, ch. 694)",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/394-I"
+        }
+      ],
+      "status": "This law is in force in both states, from these dates: New York since 2023-07-02 and Washington since 2023-04-27. New York expanded its law on 2025-12-19 and 2026-06-05. Washington amended its law on 2025-07-27.",
+      "in_force": true
+    },
+    {
+      "id": "tx-medical-records-privacy",
+      "name": "Texas Medical Records Privacy Act",
+      "short": "Texas's medical records privacy law",
+      "level": "state",
+      "states": [
+        "TX"
+      ],
+      "kind": "medical-confidentiality",
+      "summary": "Texas's medical records law covers any person or company that collects, stores, or uses protected health information, a wider group than HIPAA covers. It reaches an app only if the app holds health information that came from a doctor, clinic, health plan, or similar source. Data you enter into an app yourself is probably not covered.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "no"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law protects health information, and this service does not collect health information."
+        },
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "likely",
+          "why": "Texas's medical records law covers your doctor, clinic, or health plan, and the companies that handle their records."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "This law may apply if this service works for a doctor or health plan, or if licensed clinicians create records about your care through it. Texas treats those records as protected health information, so the company that keeps them may be covered."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "Texas's law covers health information that came from a doctor, clinic, health plan, or similar source. Health data you type into an app yourself is probably not covered."
+      },
+      "rights": [
+        "A covered company may not sell your protected health information, except in narrow cases the law allows.",
+        "A covered company must post a notice if your health information may be shared electronically. It needs your separate consent for each electronic disclosure, unless another law allows the disclosure. It does not need that consent to share with another covered entity (another person or company this law covers) for treatment, payment, health care operations, or insurance functions. Health care operations are the business side of health care, such as quality reviews, staff training and audits.",
+        "A health care provider that keeps electronic health records must give you a copy of your electronic record within 15 business days of your written request.",
+        "The Texas Attorney General can seek court orders and civil penalties (fines). The fines can reach $250,000 per violation when health information is used for financial gain. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Tex. Health & Safety Code ch. 181 (§ 181.001 defines covered entity; §§ 181.153 and 181.154 cover sale and electronic disclosure; § 181.201 covers penalties)",
+          "url": "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.181.htm"
+        },
+        {
+          "label": "Texas HB 300 (82nd Legislature, 2011), enrolled text, adding §§ 181.153 and 181.154 and raising penalties, effective September 1, 2012",
+          "url": "https://capitol.texas.gov/tlodocs/82R/billtext/html/HB00300F.htm"
+        }
+      ],
+      "status": "This law is in force. Its sale ban and electronic disclosure rules have applied since 2012-09-01.",
+      "in_force": true,
+      "map_level": 1
+    },
+    {
+      "id": "state-dtc-genetic-privacy",
+      "name": "State genetic information privacy laws for direct-to-consumer DNA testing companies",
+      "short": "{state}'s genetic privacy law for DNA testing companies",
+      "level": "state",
+      "states": [
+        "AL",
+        "AZ",
+        "CT",
+        "IN",
+        "KY",
+        "MD",
+        "MT",
+        "NE",
+        "RI",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WY"
+      ],
+      "kind": "genetic",
+      "summary": "Your state has a law that protects DNA and other genetic data. It covers data held by companies that sell DNA tests directly to consumers, such as ancestry and health kits. In most of these states it also covers companies that analyze DNA data you give them. These laws usually do not cover tests ordered by your doctor or genetic data protected by HIPAA.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "These laws usually do not cover tests ordered through your doctor, clinic, or health plan, or genetic data protected by HIPAA."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "genetic-test"
+                ]
+              },
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "Your state's law covers DNA tests sold directly to consumers, but usually not tests ordered by a doctor. Check who ordered your test."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "likely",
+          "why": "Your state's law covers companies that sell DNA tests directly to consumers. In most of these states it also covers companies that analyze DNA data that consumers give them."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "service_type",
+                "in": [
+                  "other"
+                ]
+              },
+              {
+                "q": "health_data",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "This law applies only if the service collects, tests, or analyzes your DNA or other genetic data."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers DNA and genetic testing services, not other kinds of health apps."
+      },
+      "rights": [
+        "A company must explain how it handles your genetic data. It must get your consent before it shares or sells your data to other companies, other than its service providers. It also needs your consent before it uses your data for other purposes.",
+        {
+          "text": "It must get your express consent (a clear, direct yes) before it collects or uses your genetic data at all.",
+          "states": [
+            "AL",
+            "AZ",
+            "CT",
+            "KY",
+            "MD",
+            "MT",
+            "NE",
+            "RI",
+            "SD",
+            "TN",
+            "UT",
+            "VT",
+            "VA",
+            "WY"
+          ]
+        },
+        {
+          "text": "It must get your consent before keeping your DNA sample after testing.",
+          "states": [
+            "AL",
+            "AZ",
+            "CT",
+            "KY",
+            "MD",
+            "MT",
+            "NE",
+            "RI",
+            "SD",
+            "TN",
+            "TX",
+            "UT",
+            "VT",
+            "VA",
+            "WY"
+          ]
+        },
+        {
+          "text": "It must get your consent before keeping your DNA sample, or data from your test, for more than 30 days after testing.",
+          "states": [
+            "IN"
+          ]
+        },
+        "You can see your genetic data, ask the company to delete it, and have your DNA sample destroyed.",
+        {
+          "text": "You can take back consent you gave, and the company must honor it.",
+          "states": [
+            "AL",
+            "IN",
+            "MT",
+            "RI",
+            "SD",
+            "VT",
+            "VA"
+          ]
+        },
+        {
+          "text": "A business may not refuse to serve you or charge you a different price because you used a DNA test or because of your results.",
+          "states": [
+            "IN"
+          ]
+        },
+        {
+          "text": "A company may not share your genetic data with health or life insurers or with your employer, even with your consent.",
+          "states": [
+            "AZ",
+            "CT",
+            "IN",
+            "RI",
+            "VT"
+          ]
+        },
+        {
+          "text": "A company may not share your genetic data with health or life insurers or with your employer unless you give written or express consent (a clear, direct yes).",
+          "states": [
+            "AL",
+            "KY",
+            "MD",
+            "MT",
+            "NE",
+            "TN",
+            "TX",
+            "UT",
+            "VA",
+            "WY"
+          ]
+        },
+        {
+          "text": "A company may not give your genetic data to police or other government agencies without your consent or legal process, such as a warrant or court order.",
+          "states": [
+            "AZ",
+            "CT",
+            "KY",
+            "MT",
+            "NE",
+            "TN",
+            "TX",
+            "UT",
+            "WY"
+          ]
+        },
+        {
+          "text": "A company may not give any information about you, including your genetic data, to a government agency. It may do so only if a court issues a search warrant or you give express consent.",
+          "states": [
+            "VT"
+          ]
+        },
+        {
+          "text": "Your state attorney general enforces this law; it generally does not let you sue.",
+          "states": [
+            "AL",
+            "AZ",
+            "CT",
+            "IN",
+            "KY",
+            "MT",
+            "NE",
+            "RI",
+            "SD",
+            "TN",
+            "TX",
+            "UT",
+            "VA"
+          ]
+        },
+        {
+          "text": "Your state attorney general enforces this law. You can also sue after giving the company written notice and 60 days to fix the problem.",
+          "states": [
+            "WY"
+          ]
+        },
+        {
+          "text": "Your state attorney general enforces this law. A violation counts as an unfair or deceptive practice. If it caused you a loss, you may be able to sue under the state consumer protection law.",
+          "states": [
+            "MD"
+          ]
+        },
+        {
+          "text": "Your state attorney general enforces this law. A violation counts as an unfair or deceptive practice. If it caused you a loss, you may be able to sue under the state consumer protection law. You must first give the company 30 days to fix it.",
+          "states": [
+            "VT"
+          ]
+        }
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Alabama Genetic Data Privacy Act, Ala. Code § 8-43-1 et seq. (Act 2024-384)",
+          "url": "https://alison.legislature.state.al.us/code-of-alabama?section=8-43-3"
+        },
+        {
+          "label": "Arizona Genetic Information Privacy Act, A.R.S. §§ 44-8001 to 44-8004",
+          "url": "https://www.azleg.gov/ars/44/08002.htm"
+        },
+        {
+          "label": "Connecticut Public Act 26-64 (SB 4, 2026), sections 17 to 19 (direct-to-consumer genetic testing)",
+          "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00064-R00SB-00004-PA.PDF"
+        },
+        {
+          "label": "Indiana consumer genetic testing law, Ind. Code ch. 24-4-24 (House Enrolled Act 1521, 2025)",
+          "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1521/HB1521.04.ENRS.pdf"
+        },
+        {
+          "label": "Kentucky Genetic Information Privacy Act, KRS 311.705",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=52988"
+        },
+        {
+          "label": "Maryland Genetic Information Privacy Act, Md. Code, Com. Law §§ 14-4401 to 14-4408",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcl&section=14-4404&enactments=false"
+        },
+        {
+          "label": "Montana Genetic Information Privacy Act, Mont. Code Ann. §§ 30-23-101 to 30-23-106",
+          "url": "https://mca.legmt.gov/bills/2025/mca/title_0300/chapter_0230/part_0010/section_0040/0300-0230-0010-0040.html"
+        },
+        {
+          "label": "Nebraska Genetic Information Privacy Act, Neb. Rev. Stat. §§ 87-901 to 87-904",
+          "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=87-903"
+        },
+        {
+          "label": "Rhode Island Genetic Information Privacy Act, R.I. Gen. Laws ch. 6-63",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE6/6-63/INDEX.htm"
+        },
+        {
+          "label": "South Dakota genetic data law, SDCL 37-24-59 to 37-24-64 (SB 49, 2026)",
+          "url": "https://sdlegislature.gov/api/Statutes/37-24-60.html"
+        },
+        {
+          "label": "Tennessee Genetic Information Privacy Act, Tenn. Code Ann. § 47-18-4901 et seq. (Public Chapter 324, 2023)",
+          "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default.aspx?BillNumber=HB1310&GA=113"
+        },
+        {
+          "label": "Texas Business and Commerce Code ch. 503A (direct-to-consumer genetic testing companies, HB 2545, 2023)",
+          "url": "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.503A.htm"
+        },
+        {
+          "label": "Utah Genetic Information Privacy Act, Utah Code §§ 13-60-101 to 13-60-106",
+          "url": "https://le.utah.gov/xcode/Title13/Chapter60/C13-60-P1_2023050320230503.pdf"
+        },
+        {
+          "label": "Vermont Genetic Information Privacy Act, 9 V.S.A. §§ 2421a to 2421d (Act 135, 2026)",
+          "url": "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT135/ACT135%20As%20Enacted.pdf"
+        },
+        {
+          "label": "Virginia genetic data privacy law, Va. Code §§ 59.1-593 to 59.1-602",
+          "url": "https://law.lis.virginia.gov/vacodefull/title59.1/chapter56/"
+        },
+        {
+          "label": "Wyoming genetic data privacy law, Wyo. Stat. §§ 35-32-101 to 35-32-105",
+          "url": "https://wyoleg.gov/statutes/compress/title35.pdf"
+        },
+        {
+          "label": "Indiana Code ch. 22-9-14 (genetic discrimination; P.L. 233-2025)",
+          "url": "https://iga.in.gov/ic/2026/Title_22/Article_9.pdf"
+        }
+      ],
+      "status": "This law is in force in all 16 states, from these dates: Utah since 2021-05-05, Arizona since 2021-09-29, Wyoming since 2022-07-01, Kentucky since 2022-07-14, Maryland since 2022-10-01, Tennessee since 2023-07-01, Virginia since 2023-07-01, Texas since 2023-09-01, Montana since 2023-10-01, Nebraska since 2024-07-19, Alabama since 2024-10-01, Indiana since 2025-05-06, Rhode Island since 2026-06-19, South Dakota since 2026-07-01, Vermont since 2026-07-01, and Connecticut since 2026-10-01. Montana's law has also covered neural data since 2025-10-01.",
+      "in_force": true
+    },
+    {
+      "id": "ca-gipa",
+      "name": "California Genetic Information Privacy Act",
+      "short": "California's Genetic Information Privacy Act",
+      "level": "state",
+      "states": [
+        "CA"
+      ],
+      "kind": "genetic",
+      "summary": "California's law protects genetic data held by companies that sell DNA tests directly to consumers or analyze DNA data you give them. It does not cover medical information protected by HIPAA or by California's medical privacy law.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "This law does not cover genetic data that your doctor, clinic, or health plan handles as medical information under HIPAA or California's medical privacy law."
+        },
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "genetic-test"
+                ]
+              },
+              {
+                "q": "provider_link",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "California's law covers DNA tests sold directly to consumers, but not tests handled as medical records by a doctor. Check who ordered your test."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "likely",
+          "why": "California's law covers companies that sell DNA tests directly to consumers or analyze DNA data that consumers give them."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "service_type",
+                "in": [
+                  "other"
+                ]
+              },
+              {
+                "q": "health_data",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "This law applies only if the service collects, tests, or analyzes your DNA or other genetic data."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers DNA and genetic testing services, not other kinds of health apps."
+      },
+      "rights": [
+        "A company must get your express consent (a clear, direct yes) before it collects, uses, or shares your genetic data. It needs your separate consent before it keeps your DNA sample, uses your data for another purpose, or markets to you based on your genes. It also needs separate consent to transfer your data to another company, which it must name.",
+        "You can take back your consent at any time. The company must honor it within 30 days, and it must destroy your sample within 30 days if you withdraw consent to store it.",
+        "You can see your genetic data, delete your account and data, and have your DNA sample destroyed.",
+        "The company generally may not share your genetic data with health, life, disability, or long-term care insurers or with employers. No one may treat you worse for using these rights.",
+        "The Attorney General, district attorneys, and some city attorneys enforce this law, and any penalties are paid to you. You cannot sue under this law yourself, but you can file a complaint with them."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "California Genetic Information Privacy Act, Cal. Civ. Code §§ 56.18 to 56.186",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=1.&title=&part=2.6.&chapter=2.6.&article="
+        },
+        {
+          "label": "Cal. Civ. Code § 56.181 (consent, deletion, and sample destruction)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.181"
+        },
+        {
+          "label": "Cal. Civ. Code § 56.182 (penalties and who enforces)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=56.182"
+        }
+      ],
+      "status": "This law has been in force since 2022-01-01.",
+      "in_force": true
+    },
+    {
+      "id": "il-gipa",
+      "name": "Illinois Genetic Information Privacy Act (GIPA)",
+      "short": "Illinois's Genetic Information Privacy Act (GIPA)",
+      "level": "state",
+      "states": [
+        "IL"
+      ],
+      "kind": "genetic",
+      "summary": "Illinois's law keeps genetic test results private, including results from DNA testing companies, and limits how insurers and employers can use them. It applies to anyone who holds your genetic test results, and it lets you sue.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "likely",
+          "why": "Illinois's law covers genetic test results from DNA testing companies. Unlike most genetic privacy laws, it also covers tests done through doctors, though it allows sharing needed for your care."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "service_type",
+                "in": [
+                  "other"
+                ]
+              },
+              {
+                "q": "health_data",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "This law applies only if the service does genetic testing or holds your genetic test results."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law protects genetic test results, which this kind of service does not usually hold."
+      },
+      "rights": [
+        "Your genetic test results are confidential. A company may release them only to you or to people you approve in writing, with limited exceptions such as some criminal cases.",
+        "A DNA testing company may not share your genetic test results or other personal information with a health or life insurer without your written consent.",
+        "Health insurers may not seek or use your genetic test results for coverage decisions, and employers may not ask for, require, or use them in job decisions.",
+        "This law is enforced mainly through lawsuits by the people it protects. You can sue for $2,500 for each careless violation or $15,000 for each intentional or reckless violation. If your actual damages (money for the harm you can prove) are higher, you can get those instead. You can also get lawyer's fees."
+      ],
+      "complain_to": [
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Illinois Genetic Information Privacy Act, 410 ILCS 513",
+          "url": "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=1567&ChapterID=35"
+        },
+        {
+          "label": "Illinois Public Act 104-0642 (SB 2886, 2026), adding biomarker testing from January 1, 2027",
+          "url": "https://ilga.gov/Legislation/PublicActs/View/104-0642"
+        }
+      ],
+      "status": "This law has been in force since 1998-01-01. Its rule on DNA testing companies and insurers has applied since 2020-01-01. An amendment adding biomarker tests takes effect on 2027-01-01.",
+      "in_force": true
+    },
+    {
+      "id": "fl-dna-privacy",
+      "name": "Florida DNA privacy laws",
+      "short": "Florida's DNA privacy law",
+      "level": "state",
+      "states": [
+        "FL"
+      ],
+      "kind": "genetic",
+      "summary": "Florida's laws make your DNA test results your property. They require your express consent (a clear, direct yes) before anyone collects, analyzes, keeps, or shares your DNA. They cover any person or company, not only DNA testing companies, and breaking them is a crime.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "unlikely",
+          "why": "Florida's DNA privacy law does not apply to DNA tests used for your medical diagnosis or treatment when the rules for clinical testing are met."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "likely",
+          "why": "Florida's law covers anyone who collects, tests, keeps, or shares DNA from people in Florida, including DNA testing companies."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "service_type",
+                "in": [
+                  "other"
+                ]
+              },
+              {
+                "q": "health_data",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "This law applies only if the service collects, tests, or shares your DNA."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers DNA samples and DNA test results, which this kind of service does not usually collect."
+      },
+      "rights": [
+        "A person or company must get your express consent (a clear, direct yes) before collecting, keeping, or analyzing your DNA, or sharing your DNA test results.",
+        "Your DNA test results are your property and must be kept confidential.",
+        "Selling or transferring your DNA sample or test results to someone else without your express consent is a felony, even if you agreed to the test.",
+        "Anyone who tests your DNA or gets the results must tell you. That includes telling you whether the results were used in an insurance, job, loan, credit, or school decision about you.",
+        "These rules are enforced as crimes by police and state prosecutors. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Florida Statutes § 760.40 (genetic testing; express consent; confidentiality)",
+          "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0760/Sections/0760.40.html"
+        },
+        {
+          "label": "Florida Statutes § 817.5655 (unlawful use of DNA)",
+          "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0800-0899/0817/Sections/0817.5655.html"
+        },
+        {
+          "label": "Florida HB 833 (2021), Protecting DNA Privacy Act, chapter 2021-216",
+          "url": "https://www.flsenate.gov/Session/Bill/2021/833"
+        }
+      ],
+      "status": "This law is in force, and its current version has applied since 2021-10-01.",
+      "in_force": true
+    },
+    {
+      "id": "tx-genomic-act",
+      "name": "Texas Genomic Act of 2025",
+      "short": "the Texas Genomic Act",
+      "level": "state",
+      "states": [
+        "TX"
+      ],
+      "kind": "genetic",
+      "summary": "This Texas law limits foreign adversaries' access to the genome data of Texans. It covers medical facilities, research facilities, companies, and nonprofits that sequence or study human genomes in Texas.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "possible",
+          "why": "This law applies to DNA companies only if they sequence or study human genomes in Texas, and it mainly limits access by foreign adversaries."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers genome sequencing and genome research, not other kinds of health apps."
+      },
+      "rights": [
+        "A covered company may not store Texans' genome data in a foreign adversary country, such as China or Russia. It must protect the data with encryption and access limits.",
+        "A covered company may not sell or transfer Texans' genome data to a foreign adversary, or to a company based in one, as part of a bankruptcy.",
+        "A covered company must certify to the Texas Attorney General each year that it follows these rules.",
+        "The Texas Attorney General can seek $10,000 for each violation. If you are a patient or research subject harmed by a violation, you can sue. You can get your actual damages (money for the harm you can prove) or up to $5,000 for each violation, whichever is more."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Texas Health and Safety Code ch. 174 (Texas Genomic Act of 2025)",
+          "url": "https://statutes.capitol.texas.gov/Docs/HS/htm/HS.174.htm"
+        },
+        {
+          "label": "Texas HB 130 (89th Legislature), bill history",
+          "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB130"
+        }
+      ],
+      "status": "This law has been in force since 2025-09-01.",
+      "in_force": true
+    },
+    {
+      "id": "state-genetic-testing-consent",
+      "name": "Older state genetic testing privacy laws",
+      "short": "{state}'s older genetic testing privacy law",
+      "level": "state",
+      "states": [
+        "AK",
+        "DE",
+        "IA",
+        "NV",
+        "NH",
+        "NJ",
+        "NY",
+        "OR"
+      ],
+      "kind": "genetic",
+      "summary": "Your state has an older law that protects genetic test results and DNA samples held by anyone who does genetic testing, not only DNA testing companies. In Delaware and Nevada, it covers only tests for disease risk. In New York, it covers tests for disease risk and DNA profile analysis. In those states, it may not cover every ancestry test. These laws were written mainly with doctors, labs, insurers, and employers in mind. Outside New Hampshire, it is not settled how far they reach online DNA companies that test your sample in another state.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "possible",
+          "why": "Your state's law covers anyone who does genetic testing, but in some states only tests for disease risk. Outside New Hampshire, it is not settled whether the law reaches an online DNA company that tests your sample in another state."
+        },
+        {
+          "when": {
+            "any": [
+              {
+                "q": "service_type",
+                "in": [
+                  "other"
+                ]
+              },
+              {
+                "q": "health_data",
+                "in": [
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "This law applies only if the service tests your DNA or holds your genetic test results."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law protects genetic test results and DNA samples, which this kind of service does not usually hold."
+      },
+      "rights": [
+        {
+          "text": "Anyone who does genetic testing generally needs your informed consent, usually in writing, before testing your DNA or sharing your results with others. Informed consent means you agree after being told what you are agreeing to.",
+          "states": [
+            "AK",
+            "IA",
+            "NJ",
+            "OR"
+          ]
+        },
+        {
+          "text": "Anyone who tests your DNA for diseases, disorders or disease risk generally needs your informed consent before testing it or sharing your results with others. Informed consent means you agree after being told what you are agreeing to.",
+          "states": [
+            "DE",
+            "NV"
+          ]
+        },
+        {
+          "text": "Anyone who tests your DNA for disease risk, or does a DNA profile analysis, needs your written informed consent first. Informed consent means you agree after being told what you are agreeing to. They also need your written consent before sharing your results.",
+          "states": [
+            "NY"
+          ]
+        },
+        {
+          "text": "Anyone who tests your DNA generally needs your written informed consent first. Informed consent means you agree after being told what you are agreeing to. This covers testing done in New Hampshire, and testing done anywhere on a sample a New Hampshire resident gives in the state. Your results can go only to people you approve in writing.",
+          "states": [
+            "NH"
+          ]
+        },
+        {
+          "text": "A company also needs your consent to keep your DNA sample or genetic information.",
+          "states": [
+            "AK",
+            "DE",
+            "IA",
+            "NV",
+            "NJ",
+            "NY",
+            "OR"
+          ]
+        },
+        {
+          "text": "You can take back your consent at any time.",
+          "states": [
+            "AK"
+          ]
+        },
+        {
+          "text": "You can ask the company to destroy your genetic information.",
+          "states": [
+            "NV"
+          ]
+        },
+        {
+          "text": "You can ask the company to destroy your DNA sample.",
+          "states": [
+            "NJ",
+            "OR"
+          ]
+        },
+        {
+          "text": "Your DNA sample must be destroyed when testing ends, or within 60 days after it was taken, unless you agreed in writing to keep it longer.",
+          "states": [
+            "NY"
+          ]
+        },
+        {
+          "text": "You can see and get a copy of your genetic test results.",
+          "states": [
+            "DE",
+            "NV",
+            "NJ",
+            "OR"
+          ]
+        },
+        {
+          "text": "You can sue under this law.",
+          "states": [
+            "AK",
+            "NH",
+            "OR"
+          ]
+        },
+        {
+          "text": "You can sue if your genetic information is wrongly disclosed.",
+          "states": [
+            "DE",
+            "NV",
+            "NJ"
+          ]
+        },
+        {
+          "text": "Breaking this law's consent, storage, or sharing rules is an offense punished by a fine, jail time, or both.",
+          "states": [
+            "NJ"
+          ]
+        },
+        {
+          "text": "The attorney general or a county attorney can ask a court to stop a violation. Individuals can sue mainly in job-related cases.",
+          "states": [
+            "IA"
+          ]
+        },
+        {
+          "text": "It is enforced through fines and criminal charges, and it does not let you sue.",
+          "states": [
+            "NY"
+          ]
+        },
+        {
+          "text": "The Attorney General can also sue.",
+          "states": [
+            "OR"
+          ]
+        }
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Alaska Stat. §§ 18.13.010 to 18.13.100 (genetic privacy)",
+          "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=18.13.010&secEnd=18.13.100"
+        },
+        {
+          "label": "Delaware Code tit. 16, ch. 12, subch. I (genetic information)",
+          "url": "https://delcode.delaware.gov/title16/c012/sc01/index.html"
+        },
+        {
+          "label": "Iowa Code § 729.6 (genetic testing; written consent)",
+          "url": "https://www.legis.iowa.gov/docs/code/729.6.pdf"
+        },
+        {
+          "label": "Nevada Rev. Stat. §§ 629.101 to 629.201 (genetic information)",
+          "url": "https://www.leg.state.nv.us/NRS/NRS-629.html"
+        },
+        {
+          "label": "New Hampshire RSA ch. 141-H (genetic testing)",
+          "url": "https://gc.nh.gov/rsa/html/X/141-H/141-H-mrg.htm"
+        },
+        {
+          "label": "New Jersey Genetic Privacy Act, P.L. 1996, c. 126 (N.J.S.A. 10:5-43 to 10:5-49)",
+          "url": "https://pub.njleg.gov/bills/9697/PL96/126_.htm"
+        },
+        {
+          "label": "New York Civil Rights Law § 79-l (genetic tests)",
+          "url": "https://www.nysenate.gov/legislation/laws/CVR/79-L"
+        },
+        {
+          "label": "Oregon genetic privacy law, ORS 192.531 to 192.549",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors192.html"
+        }
+      ],
+      "status": "This law is in force in all 8 states, from these dates: New Hampshire since 1996-01-01, New Jersey since 1996-11-19, Nevada since 1997-10-01, Delaware since 1998-07-17, Alaska since 2004-10-24, and Iowa since 2010-07-01. New York's law dates from 1996, and Oregon's from 1995.",
+      "in_force": true
+    },
+    {
+      "id": "il-bipa",
+      "name": "Illinois Biometric Information Privacy Act (BIPA)",
+      "short": "Illinois's biometric privacy law (BIPA)",
+      "level": "state",
+      "states": [
+        "IL"
+      ],
+      "kind": "biometric",
+      "summary": "Illinois's BIPA protects scans of your face geometry, fingerprints, voiceprints, and irises or retinas that private companies collect, whatever their size. Scans collected for your medical care under HIPAA are not covered.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "BIPA does not cover scans collected from patients for medical care, billing, or other uses covered by HIPAA. It may still apply if this service scans your face, fingerprint, voice, or eyes for another reason."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "BIPA applies only if the app scans your face, fingerprint, voice, or eyes, for example to log you in or check who you are. Unlocking an app with your phone's built-in Face ID or fingerprint reader usually does not give the app your scan."
+      },
+      "rights": [
+        "Before a company collects a scan of your face, fingerprint, voice, or eyes, it must tell you in writing what it collects, why, and for how long. It must also get your written consent first. An electronic signature counts as consent.",
+        "A company may not sell your biometric data or otherwise profit from it. It may share the data only with your consent, to complete a payment you asked for, or when the law, a warrant, or a subpoena requires it.",
+        "A company must publish a policy on how long it keeps biometric data. It must delete the data once its purpose is met or within 3 years of your last contact with the company, whichever comes first.",
+        "You can sue a company that breaks this law for $1,000 per negligent violation or $5,000 per intentional or reckless violation. If your actual damages (money for the harm you can prove) are higher, you can get those instead. You can also get lawyer's fees. Under a 2024 change, collecting the same scan from you the same way counts as one violation. So does sharing it with the same recipient the same way. No state agency enforces BIPA, so lawsuits are the way it is enforced."
+      ],
+      "complain_to": [
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "740 ILCS 14 (Illinois Biometric Information Privacy Act), current text",
+          "url": "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=3004&ChapterID=57"
+        },
+        {
+          "label": "Illinois Public Act 103-0769 (SB 2979, 2024), limiting damages to one recovery per person and method",
+          "url": "https://www.ilga.gov/Legislation/PublicActs/View/103-0769"
+        },
+        {
+          "label": "Clay v. Union Pacific Railroad, No. 25-2185 (7th Cir. April 1, 2026), damages amendment applies to pending cases",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ca7-25-02185/pdf/USCOURTS-ca7-25-02185-0.pdf"
+        }
+      ],
+      "status": "This law has been in force since 2008-10-03. An amendment on damages (SB 2979, Public Act 103-0769) has been in force since 2024-08-02. On 2026-04-01, a federal appeals court held that the amendment also applies to cases already pending then.",
+      "in_force": true
+    },
+    {
+      "id": "tx-cubi",
+      "name": "Texas Capture or Use of Biometric Identifier Act (CUBI)",
+      "short": "Texas's biometric privacy law (CUBI)",
+      "level": "state",
+      "states": [
+        "TX"
+      ],
+      "kind": "biometric",
+      "summary": "Texas's CUBI covers any person or company that captures a scan of your face or hand geometry, fingerprint, voiceprint, or iris or retina for a commercial purpose. Since January 1, 2026, it does not cover biometric data used only to build or train AI, unless the AI is used to identify a specific person. Since then, it also does not cover AI built or used to prevent fraud, identity theft, or security incidents.",
+      "outcomes": [],
+      "default": {
+        "result": "possible",
+        "why": "This law applies only if the app captures a scan of your face, fingerprint, voice, or eyes for a commercial purpose. Unlocking an app with your phone's built-in Face ID or fingerprint reader usually does not give the app your scan."
+      },
+      "rights": [
+        "A company must tell you and get your consent before it captures a scan of your face, fingerprint, voice, or eyes for a commercial purpose.",
+        "A photo or recording of you on the internet does not count as consent, unless you posted it yourself.",
+        "A company may not sell, lease, or share your biometric data except in limited cases. It may share the data with your consent to identify you if you go missing or die, or to complete a payment you asked for. It may also share it when a federal or state law requires or allows it, or with police in response to a warrant.",
+        "A company must protect your biometric data and delete it within a reasonable time, no later than one year after the purpose for collecting it ends.",
+        "Only the Texas Attorney General can enforce this law, with civil penalties (fines) of up to $25,000 per violation. You cannot sue under it."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Tex. Bus. & Com. Code § 503.001 (capture or use of biometric identifier)",
+          "url": "https://statutes.capitol.texas.gov/Docs/BC/htm/BC.503.htm"
+        },
+        {
+          "label": "Texas Attorney General, Texas Capture or Use of Biometric Identifier Act",
+          "url": "https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-privacy-rights/biometric-identifier-act"
+        },
+        {
+          "label": "Texas HB 149 (89th Legislature, 2025), Section 2, amending § 503.001 effective January 1, 2026",
+          "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm"
+        }
+      ],
+      "status": "This law has been in force since 2009-04-01. Its AI amendments (HB 149) have been in force since 2026-01-01.",
+      "in_force": true
+    },
+    {
+      "id": "wa-biometric",
+      "name": "Washington biometric identifiers law",
+      "short": "Washington's biometric identifiers law",
+      "level": "state",
+      "states": [
+        "WA"
+      ],
+      "kind": "biometric",
+      "summary": "Washington's law covers companies that store your fingerprint, voiceprint, eye scan, or similar body data to sell or share it for marketing. The law applies only when the data is in a database linked to you. It does not cover photos, video or audio recordings, or data used for your health care under HIPAA.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "This law does not cover biometric data used for your care, billing, or other uses covered by HIPAA. It may still apply if this service stores your fingerprint, voice, or eye scan to sell or share for marketing."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "This law applies only if the app scans your fingerprint, voice, eyes, or a similar body feature. For the law to apply, the app must also store the scan in a database linked to you and sell or share it for marketing. Photos and video are not covered."
+      },
+      "rights": [
+        "Before a company stores your biometric data in a database to use for marketing, it must give you notice. Depending on the situation, it must also get your consent or give you a way to stop that use.",
+        "Without your consent, a company may not sell, lease, or share your stored biometric data for marketing, unless an exception applies. The exceptions include sharing that fits the notice the company gave you, and sharing with a company that promises in a contract not to share it further. They also include sharing needed for a service or payment you asked for, and sharing that a law or court order requires or expressly allows.",
+        "A company must protect your biometric data and keep it no longer than reasonably needed. It must get your consent before using or sharing it in a new way you were not told about.",
+        "Only the Washington Attorney General can enforce this law. You cannot sue under it."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "RCW 19.375 (Washington biometric identifiers)",
+          "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=19.375&full=true"
+        },
+        {
+          "label": "Washington HB 1493 (2017), Chapter 299, Laws of 2017, bill history and effective date",
+          "url": "https://app.leg.wa.gov/billsummary?BillNumber=1493&Year=2017&Initiative=false"
+        }
+      ],
+      "status": "This law has been in force since 2017-07-23.",
+      "in_force": true
+    },
+    {
+      "id": "co-biometric",
+      "name": "Colorado Privacy Act biometric rules",
+      "short": "Colorado's biometric privacy rules",
+      "level": "state",
+      "states": [
+        "CO"
+      ],
+      "kind": "biometric",
+      "summary": "Since July 1, 2025, Colorado's privacy law has extra rules for scans of your face, fingerprints, voice, eyes, and similar features that can identify you. These rules cover any company that collects or processes (such as uses, stores or shares) this data about Colorado residents, whatever its size.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "provider_link",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "Health information protected by HIPAA is exempt from Colorado's privacy law. These rules may still apply if this service scans your face, fingerprint, voice, or eyes for another reason, such as checking who you are."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "These rules apply only if the app scans your face, fingerprint, voice, or eyes, for example to log you in or check who you are. Unlocking an app with your phone's built-in Face ID or fingerprint reader usually does not give the app your scan."
+      },
+      "rights": [
+        "Before a company collects a scan of your face, fingerprint, voice, or eyes, it must tell you. It must say why it wants the scan, how long it will keep it, and whether it will share it with a service provider. It needs your consent before collecting scans used to identify you.",
+        "A company may not sell, lease, or trade your biometric data. It may share the data with your consent or with a service provider for the purpose you agreed to. Otherwise, it may share the data only to complete a payment you asked for, or when the law requires it.",
+        "A company may not refuse you service because you do not consent, unless the scan is needed for the service.",
+        "A company must delete your biometric data once its purpose is met or 24 months after your last contact with the company, whichever comes first. You can also ask it to delete the data. Larger companies must tell you on request where they got it and who they shared it with.",
+        "The Colorado Attorney General and district attorneys enforce these rules. You cannot sue under them."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Colorado HB 24-1130, Privacy of Biometric Identifiers and Data (bill history and effective date)",
+          "url": "https://leg.colorado.gov/bills/hb24-1130"
+        },
+        {
+          "label": "Colorado HB 24-1130, signed act (adds C.R.S. § 6-1-1314)",
+          "url": "https://leg.colorado.gov/bill_files/42280/download"
+        },
+        {
+          "label": "Colorado Attorney General, Colorado Privacy Act",
+          "url": "https://coag.gov/resources/colorado-privacy-act/"
+        }
+      ],
+      "status": "This law has been in force since 2025-07-01.",
+      "in_force": true
+    },
+    {
+      "id": "ut-mental-health-chatbots",
+      "name": "Utah mental health chatbot law",
+      "short": "Utah's mental health chatbot law",
+      "level": "state",
+      "states": [
+        "UT"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Utah limits what companies can do with what you tell an AI mental health chatbot. It covers AI chatbots that offer therapy or help with mental health conditions, not scripted content such as guided meditations.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot"
+            ]
+          },
+          "result": "possible",
+          "why": "Utah's law applies if this chatbot offers mental health therapy or help managing a mental health condition. Chatbots that only answer general health questions are not covered."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "Utah's law applies if this app has an AI chatbot that talks with you about your mental health. Human therapists and scripted content such as guided meditations are not covered."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "Utah's law covers only AI chatbots that offer mental health help."
+      },
+      "rights": [
+        "A mental health chatbot may not sell or share your health information or what you type with other companies. Exceptions include sharing with your doctor or health plan when you consent or ask, and with contractors that help run the chatbot under HIPAA-level privacy rules.",
+        "It may not use what you type to choose or tailor ads for you, except to decide whether to show an ad for the chatbot itself. Any ad in a chat must be clearly labeled, along with any sponsor or business tie behind it.",
+        "It must tell you it is AI and not a human before you start, again if you have not used it for seven days, and whenever you ask.",
+        "Utah's Division of Consumer Protection enforces the law and can fine companies up to $2,500 per violation. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "ut-dcp",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Utah Code Title 13, Chapter 72a (Artificial Intelligence Applications Relating to Mental Health)",
+          "url": "https://le.utah.gov/xcode/Title13/Chapter72A/13-72a.html"
+        },
+        {
+          "label": "Utah HB 452 (2025), Artificial Intelligence Amendments",
+          "url": "https://le.utah.gov/~2025/bills/static/HB0452.html"
+        }
+      ],
+      "status": "This law has been in force since 2025-05-07. Utah amended its definitions and enforcement sections in 2026 (Chapter 95, 2026 General Session).",
+      "in_force": true,
+      "backs": [
+        "shared-health-data"
+      ]
+    },
+    {
+      "id": "il-ai-therapy",
+      "name": "Illinois Wellness and Oversight for Psychological Resources Act",
+      "short": "Illinois's AI therapy law (WOPR Act)",
+      "level": "state",
+      "states": [
+        "IL"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Illinois bans AI from providing therapy on its own and requires licensed therapists to keep your records and sessions confidential. Therapists need your written consent before using AI on recorded or transcribed sessions.",
+      "outcomes": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "therapy-app"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes"
+                ]
+              }
+            ]
+          },
+          "result": "likely",
+          "why": "Licensed therapists who treat you through this app must keep your records and conversations confidential. They need your written consent before using AI on recorded or transcribed sessions."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "These confidentiality and consent rules apply when licensed therapists provide care through the app. Illinois also bars apps from offering therapy through AI alone."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot"
+            ]
+          },
+          "result": "possible",
+          "why": "Illinois bars companies from offering therapy through AI unless a licensed professional provides it. Its confidentiality and consent rules cover licensed therapists, so they apply only if a licensed professional treats you through this service."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "If licensed therapists or counselors treat you through this service, they must keep your records confidential. They also need your written consent before using AI on recorded or transcribed sessions. Doctors are not covered by this law."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers therapy services and AI tools that act as therapists, not general health apps."
+      },
+      "rights": [
+        "Records kept by a licensed therapist, and your conversations with them, must stay confidential and may be shared only as Illinois's mental health confidentiality law allows.",
+        "Before using AI on a recorded or transcribed session, a therapist must tell you in writing that AI will be used and why. The therapist must also get your written consent first. You can take back your consent.",
+        "A company may not offer therapy, including through AI, unless a licensed professional provides it. A licensed therapist may not let AI make therapy decisions, talk with you as your therapist, or try to detect your emotions.",
+        "The Illinois Department of Financial and Professional Regulation enforces the law and can fine violators up to $10,000 per violation. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "state-licensing-board",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "225 ILCS 155 (Illinois Wellness and Oversight for Psychological Resources Act)",
+          "url": "https://www.ilga.gov/Legislation/ILCS/Articles?ActID=4608&ChapterID=24"
+        },
+        {
+          "label": "Illinois Public Act 104-0054 (HB 1806, 2025)",
+          "url": "https://www.ilga.gov/Legislation/PublicActs/View/104-0054"
+        }
+      ],
+      "status": "This law has been in force since 2025-08-01.",
+      "in_force": true,
+      "backs": [
+        "shared-health-data",
+        "no-opt-out"
+      ]
+    },
+    {
+      "id": "ri-ai-mental-health",
+      "name": "Rhode Island Oversight of Artificial Intelligence Technology in Mental Health Care Act",
+      "short": "Rhode Island's AI mental health care law",
+      "level": "state",
+      "states": [
+        "RI"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Rhode Island bans offering therapy through AI unless a licensed professional provides it, and keeps records and conversations with licensed mental health providers confidential. AI tools cleared by FDA are exempt.",
+      "outcomes": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "therapy-app"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes"
+                ]
+              }
+            ]
+          },
+          "result": "likely",
+          "why": "Licensed therapists who treat you through this app must keep your records and conversations confidential. They need your written consent before using AI companion tools in recorded or transcribed sessions."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "These confidentiality and consent rules apply when licensed therapists provide care through the app. Rhode Island also bars apps from offering therapy through AI alone."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot"
+            ]
+          },
+          "result": "possible",
+          "why": "Rhode Island bars companies from offering therapy through AI unless a licensed professional provides it. Its confidentiality and consent rules cover licensed therapists, so they apply only if a licensed professional treats you through this service."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "If licensed therapists or counselors treat you through this service, they must keep your records confidential. They also need your written consent before using AI companion tools in recorded or transcribed sessions."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers therapy services and AI tools that act as therapists, not general health apps."
+      },
+      "rights": [
+        "Records kept by a licensed mental health professional or provider, and your conversations with them, must stay confidential. They may be shared only as Rhode Island's mental health law allows.",
+        "Before using AI companion tools in a recorded or transcribed session, a therapist must tell you in writing that AI will be used and why. The therapist must also get your written consent first. You can take back your consent.",
+        "A company may not offer therapy through AI unless a licensed professional provides it, and AI may not make treatment decisions or set your treatment plan.",
+        "The Executive Office of Health and Human Services can investigate violations. If your records are shared in violation of the confidentiality rule, you may be able to sue for damages under Rhode Island's health information confidentiality law."
+      ],
+      "complain_to": [
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "R.I. Gen. Laws ch. 40.1-5.5 (Oversight of Artificial Intelligence Technology in Mental Health Care Act; P.L. 2026, ch. 373 and 374)",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40.1/40.1-5.5/INDEX.htm"
+        },
+        {
+          "label": "Rhode Island S 2197 Sub A as amended (2026), adding R.I. Gen. Laws ch. 40.1-5.5",
+          "url": "https://webserver.rilegislature.gov/BillText26/SenateText26/S2197Aaa.htm"
+        },
+        {
+          "label": "Rhode Island General Assembly press release, AI chatbot and mental health care bills signed into law (June 23, 2026)",
+          "url": "https://www.rilegislature.gov/pressrelease/Lists/PressReleases/DispForm.aspx?ID=376765"
+        },
+        {
+          "label": "R.I. Gen. Laws § 5-37.3-9 (penalties that apply to confidentiality violations)",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE5/5-37.3/5-37.3-9.htm"
+        }
+      ],
+      "status": "This law has been in force since 2026-06-22.",
+      "in_force": true,
+      "backs": [
+        "shared-health-data",
+        "no-opt-out"
+      ]
+    },
+    {
+      "id": "me-ai-therapy",
+      "name": "Maine law on AI in therapy",
+      "short": "Maine's AI therapy law",
+      "level": "state",
+      "states": [
+        "ME"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Maine bans offering therapy through AI unless a licensed professional provides it. Licensed therapists who use AI on recorded sessions must explain how your session data will be stored, used for training, and deleted, and get your consent.",
+      "outcomes": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "therapy-app"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes"
+                ]
+              }
+            ]
+          },
+          "result": "likely",
+          "why": "Licensed therapists who treat you through this app need your written consent before using AI on recorded or transcribed sessions. They must also tell you in writing beforehand how your session data will be stored, used for training, and deleted."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "These consent rules apply when licensed therapists provide care through the app. Maine also bars apps from offering therapy through AI alone."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot"
+            ]
+          },
+          "result": "possible",
+          "why": "Maine bars companies from offering therapy through AI unless a licensed professional provides it. Its consent rules cover licensed therapists, so they apply only if a licensed professional treats you through this service."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "If licensed therapists or counselors treat you through this service, they need your written consent before using AI on recorded or transcribed sessions. They must also tell you beforehand how your session data will be used."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers therapy services and AI tools that act as therapists, not general health apps."
+      },
+      "rights": [
+        "Before a licensed therapist uses AI on a recorded or transcribed session, they must tell you in writing that AI will be used and why. They must also explain in writing how your session data will be stored, kept, used for training, and deleted. They also need your written consent first. You can take back your consent.",
+        "A therapist may not refuse to treat you only because you do not consent to AI. The therapist must make sure any AI tool follows state and federal privacy laws. Any waiver of these rules you sign is not valid.",
+        "A company may not offer therapy, including through AI, unless a licensed professional provides it.",
+        "The Maine Attorney General can act against AI therapy offered without a licensed professional under the state's Unfair Trade Practices Act. If you lost money, you may be able to sue. Licensing boards can discipline therapists who misuse AI."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Maine LD 2082 (2026), Public Law 2025, chapter 687, chaptered text",
+          "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP1397&item=3&snum=132"
+        },
+        {
+          "label": "Maine Legislature, LD 2082 status (signed April 13, 2026)",
+          "url": "https://legislature.maine.gov/legis/bills/display_ps.asp?ld=2082&snum=132"
+        },
+        {
+          "label": "Laws of the State of Maine, 132nd Legislature Second Regular Session (general effective date July 29, 2026)",
+          "url": "https://legislature.maine.gov/doc/12627"
+        }
+      ],
+      "status": "This law has been in force since 2026-07-29.",
+      "in_force": true,
+      "backs": [
+        "no-opt-out"
+      ]
+    },
+    {
+      "id": "co-ai-psychotherapy",
+      "name": "Colorado law on AI in psychotherapy",
+      "short": "Colorado's AI psychotherapy law",
+      "level": "state",
+      "states": [
+        "CO"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Colorado limits how licensed therapists use AI. It also bars AI tools from claiming to give therapy or to keep your data as confidential as a therapist would. Therapists need your written consent before using AI to record or transcribe your sessions.",
+      "outcomes": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "therapy-app"
+                ]
+              },
+              {
+                "q": "clinicians",
+                "in": [
+                  "yes"
+                ]
+              }
+            ]
+          },
+          "result": "likely",
+          "why": "Licensed therapists who treat you through this app must tell you in writing and get your written consent before using AI to record or transcribe your sessions."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "These consent rules apply when licensed therapists provide care through the app. Colorado also bars AI tools from claiming to provide therapy or claiming your data is protected the way it would be with a therapist."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot"
+            ]
+          },
+          "result": "possible",
+          "why": "Colorado bars AI tools from claiming to provide therapy, or claiming your data is protected the way it would be with a therapist. Wellness tools that do not diagnose or treat, and that say they are not a substitute for care, are exempt."
+        },
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "If licensed therapists or counselors treat you through this service, they must get your written consent before using AI to record or transcribe your sessions."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers therapists' use of AI and AI tools that claim to offer therapy, not general health apps."
+      },
+      "rights": [
+        "Before a therapist uses AI to record or transcribe your session, they must tell you in writing that AI will be used and why. They also need your written consent first. You can take back your consent, and a therapist may not deny you care because you say no or take it back.",
+        "A therapist may not let AI talk with you as your therapist unless the therapist takes part at the same time. The therapist also may not let AI write treatment plans that the therapist has not reviewed.",
+        "An AI tool may not claim to provide therapy. It also may not say your data is kept confidential in a way that suggests the protection you would get with a therapist. Wellness tools that do not diagnose or treat, and that say they are not a substitute for care, are exempt.",
+        "Colorado's mental health licensing boards can discipline therapists who break these rules. The law does not let you sue."
+      ],
+      "complain_to": [
+        "state-licensing-board",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Colorado Session Laws 2026, chapter 358 (HB 26-1195), adding C.R.S. 12-245-224.5 and 6-1-1705.2",
+          "url": "https://leg.colorado.gov/laws/session-laws/HB26-1195/358/download"
+        },
+        {
+          "label": "Colorado General Assembly, HB 26-1195 bill page (signed June 3, 2026; effective August 12, 2026)",
+          "url": "https://leg.colorado.gov/bills/hb26-1195"
+        }
+      ],
+      "status": "This law has been in force since 2026-08-12.",
+      "in_force": true,
+      "backs": [
+        "no-opt-out"
+      ]
+    },
+    {
+      "id": "ca-companion-chatbot-child-data",
+      "name": "California companion chatbot child safety law (Adam's Law)",
+      "short": "California's companion chatbot child safety law (Adam's Law)",
+      "level": "state",
+      "states": [
+        "CA"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Starting July 1, 2027, California will limit how companion chatbots use the personal information of users under 18. A companion chatbot is AI that gives human-like replies and can keep up a relationship over many chats.",
+      "outcomes": [
+        {
+          "when": {
+            "all": [
+              {
+                "q": "service_type",
+                "in": [
+                  "ai-chatbot",
+                  "therapy-app"
+                ]
+              },
+              {
+                "q": "under13",
+                "in": [
+                  "yes",
+                  "unsure"
+                ]
+              }
+            ]
+          },
+          "result": "possible",
+          "why": "From July 1, 2027, if this is a companion chatbot, it may not sell a child's personal information or use it for targeted ads. It also may not use that information beyond what the service needs."
+        },
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot",
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "These rules apply only to users under 18, and only if this service is a companion chatbot that builds an ongoing relationship with the user. They start July 1, 2027."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers only companion chatbots used by children and teens."
+      },
+      "rights": [
+        "A companion chatbot company may not sell the personal information of a user under 18 that it gathers through the chatbot.",
+        "It may not use or share that information beyond what is needed to provide the service, keep users safe, or follow the law.",
+        "It may not show a user under 18 ads targeted from their activity on other sites, or target ads using personal information from their chats. Any ad must be clearly labeled.",
+        "Public prosecutors, including the California Attorney General, can seek penalties. A child harmed by a violation, or their parent, can sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "California SB 1119 (Stats. 2026, ch. 190), adding Cal. Bus. & Prof. Code § 21810 and following",
+          "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1119"
+        }
+      ],
+      "status": "This law was enacted in 2026 (Stats. 2026, ch. 190). Its data and advertising limits take effect on 2027-07-01.",
+      "in_force": false
+    },
+    {
+      "id": "ny-ai-companions-minors",
+      "name": "New York ban on unsafe AI companion features for minors",
+      "short": "New York's AI companion safety law for minors",
+      "level": "state",
+      "states": [
+        "NY"
+      ],
+      "kind": "ai-mental-health",
+      "summary": "Starting January 1, 2027, New York bars AI chatbots that keep up ongoing conversations from using certain features. These include memory of your health information from past chats. The ban does not apply if the company has checked that you are an adult. It can cover many AI chatbots used in New York, but not narrow customer service or research tools.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "ai-chatbot",
+              "therapy-app"
+            ]
+          },
+          "result": "possible",
+          "why": "From January 1, 2027, if this chatbot keeps up ongoing conversations, it may not use your health or personal information from earlier chats. This does not apply if the company has checked that you are an adult."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "This law covers only AI chatbots that keep up ongoing conversations."
+      },
+      "rights": [
+        "Unless a company has checked that you are an adult, its AI chatbot may not use certain information you shared earlier. This covers information about your mental or physical health, or other personal matters, that you shared more than 12 hours earlier or in a past session.",
+        "Information collected to check your age may be used only for that check and must be deleted right after.",
+        "Unless the company has checked that you are an adult, the chatbot also may not claim to be human, flatter you, or encourage secrecy or self-harm. The same applies to other features the law lists as unsafe.",
+        "The New York Attorney General enforces the law and must run a website for complaints. The Attorney General can seek penalties of up to $25,000 per violation and the deletion of unlawfully obtained data. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "state-ag",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "N.Y. Gen. Bus. Law Article 48, §§ 1800 to 1805 (unsafe AI companion features for minors)",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/A48"
+        },
+        {
+          "label": "N.Y. Gen. Bus. Law § 1800 (definitions, including use of health information from earlier sessions)",
+          "url": "https://www.nysenate.gov/legislation/laws/GBS/1800"
+        }
+      ],
+      "status": "This law has been enacted and takes effect on 2027-01-01.",
+      "in_force": false
+    },
+    {
+      "id": "ca-delete-act",
+      "name": "California Delete Act and the Delete Request and Opt-out Platform (DROP)",
+      "short": "California's Delete Act",
+      "level": "state",
+      "states": [
+        "CA"
+      ],
+      "kind": "data-broker",
+      "summary": "California's Delete Act covers data brokers, which are companies that collect and sell personal information about people they have no direct relationship with. It lets Californians ask every registered data broker to delete their data with one request through the state's free DROP website.",
+      "outcomes": [],
+      "default": {
+        "result": "possible",
+        "why": "Data brokers often buy data that apps share or sell, including health data. If you live in California, you can use DROP to tell registered data brokers to delete what they hold about you. It does not cover the app you use directly, or health information covered by HIPAA."
+      },
+      "rights": [
+        "You can use the free DROP website to ask all registered data brokers to delete your personal information with a single request. You can leave out brokers you choose.",
+        "Since August 1, 2026, data brokers must check DROP at least every 45 days. They must delete your data within 45 days, then delete new data about you on the same 45-day schedule. A 2026 law (AB 883) shortens this to at least every 30 days starting January 1, 2027. Once they delete your data, they may not sell or share new data about you unless you agree.",
+        "If a broker cannot verify your request, it must treat it as a request to opt out of the sale or sharing of your data.",
+        "Some data is exempt, such as health information covered by HIPAA or California's medical privacy law. Data covered by credit reporting and banking laws is exempt too, and so is publicly available information, such as government records.",
+        "The California Privacy Protection Agency (CalPrivacy) enforces the law and can fine brokers $200 for each request for each day they fail to delete. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "calprivacy",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Cal. Civ. Code § 1798.99.86 (deletion mechanism and data broker duties)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.99.86"
+        },
+        {
+          "label": "California Privacy Protection Agency, Delete Request and Opt-out Platform (DROP)",
+          "url": "https://privacy.ca.gov/drop/"
+        },
+        {
+          "label": "California Privacy Protection Agency, Information for Data Brokers (DROP processing from August 1, 2026)",
+          "url": "https://cppa.ca.gov/data_brokers/"
+        },
+        {
+          "label": "California Privacy Protection Agency, DROP for data brokers (AB 883: processing at least every 30 days from January 1, 2027)",
+          "url": "https://privacy.ca.gov/drop-for-data-brokers/"
+        }
+      ],
+      "status": "This law has been in force since 2024-01-01. DROP has been open to consumers since 2026-01-01, and data brokers have had to process DROP requests since 2026-08-01. From 2027-01-01, they must process them at least every 30 days (AB 883).",
+      "in_force": true
+    },
+    {
+      "id": "ct-data-broker",
+      "name": "Connecticut data broker registry and deletion tool",
+      "short": "Connecticut's data broker deletion law",
+      "level": "state",
+      "states": [
+        "CT"
+      ],
+      "kind": "data-broker",
+      "summary": "Connecticut's 2026 law requires data brokers to register with the state starting January 1, 2027. It will also let residents ask all registered brokers to delete their personal data with one request. The state must open the deletion tool by July 1, 2028.",
+      "outcomes": [],
+      "default": {
+        "result": "possible",
+        "why": "Data brokers often buy data that apps share or sell, including health data. Once Connecticut's deletion tool opens in 2028, residents can use it to tell registered brokers to delete what they hold. It does not cover the app you use directly, or organizations covered by HIPAA."
+      },
+      "rights": [
+        "By July 1, 2028, the state must open a free tool where you can ask every registered data broker to delete your personal data with one request. You can leave out brokers you choose.",
+        "Starting October 1, 2028, registered brokers must check the tool at least every 45 days. They must delete your data, then repeat the deletion on the same 45-day schedule. After that they may not keep, use, or share new data about you, with some exceptions.",
+        "If your request cannot be verified, brokers must treat it as a request to opt out of the sale of your data.",
+        "Starting January 1, 2027, a data broker may not sell or license personal data in Connecticut unless it is registered with the state.",
+        "The Department of Consumer Protection enforces these rules and can fine brokers up to $200 per day for each consumer affected. The law does not give you a right to sue."
+      ],
+      "complain_to": [
+        "ct-dcp",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "Connecticut Public Act 26-64 (SB 4, 2026), sections 1 to 10 (data brokers)",
+          "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00064-R00SB-00004-PA.PDF"
+        },
+        {
+          "label": "Connecticut Public Act 26-100 (HB 5222, 2026), sections 39 to 43 (amendments to the data broker rules)",
+          "url": "https://www.cga.ct.gov/2026/ACT/PA/PDF/2026PA-00100-R00HB-05222-PA.PDF"
+        }
+      ],
+      "status": "This law was enacted on 2026-05-27 and took effect on 2026-10-01, but its main duties start later. Brokers must register from 2027-01-01, and the deletion tool must open by 2028-07-01. Brokers must process requests from 2028-10-01.",
+      "in_force": false
+    },
+    {
+      "id": "padfa",
+      "name": "Protecting Americans' Data from Foreign Adversaries Act of 2024 (PADFA)",
+      "short": "the federal ban on data brokers selling Americans' sensitive data to foreign adversaries (PADFA)",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "This federal law bars data brokers from selling or giving Americans' sensitive data to China, Iran, North Korea, or Russia, or to companies they control. Sensitive data includes health, genetic, biometric, and location data. It covers companies that sell data they did not collect directly from you.",
+      "outcomes": [],
+      "default": {
+        "result": "possible",
+        "why": "This law covers data brokers, which sell data they did not collect from you directly, including health data that came from apps. It does not cover the app's own sale of data it collected from you. The Justice Department's bulk data rule covers large sales of that kind."
+      },
+      "rights": [
+        "A data broker may not sell, transfer, or give access to your sensitive data to China, Iran, North Korea, or Russia. The same goes for any company or person they control.",
+        "Sensitive data includes health information, genetic and biometric data, precise location, private messages, log-in credentials, and any information about people under 17.",
+        "The FTC enforces the law and can seek civil penalties (fines). You cannot sue under it, but you can report a problem to the FTC."
+      ],
+      "complain_to": [
+        "ftc"
+      ],
+      "citations": [
+        {
+          "label": "15 U.S.C. § 9901 (Protecting Americans' Data from Foreign Adversaries Act of 2024, Pub. L. 118-50, div. I)",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap123-sec9901.htm"
+        },
+        {
+          "label": "FTC, Protecting Americans' Data from Foreign Adversaries Act of 2024 (PADFAA)",
+          "url": "https://www.ftc.gov/legal-library/browse/statutes/protecting-americans-data-foreign-adversaries-act-2024-padfaa"
+        },
+        {
+          "label": "FTC, FTC Reminds Data Brokers of Their Obligations to Comply with PADFAA (February 9, 2026)",
+          "url": "https://www.ftc.gov/news-events/news/press-releases/2026/02/ftc-reminds-data-brokers-their-obligations-comply-padfaa"
+        }
+      ],
+      "status": "This law was enacted on 2024-04-24 and has been in force since 2024-06-23, 60 days later.",
+      "in_force": true
+    },
+    {
+      "id": "doj-bulk-data-rule",
+      "name": "Justice Department rule on Americans' bulk sensitive personal data",
+      "short": "the Justice Department's bulk sensitive data rule",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "This federal rule bars U.S. companies from selling large amounts of Americans' health, genetic, biometric, location, or financial data to China, Cuba, Iran, North Korea, Russia, or Venezuela. The ban covers people and companies tied to those countries, too. It also limits vendor, job, and investment deals that would give them access to that data.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "service_type",
+            "in": [
+              "genetic-test"
+            ]
+          },
+          "result": "possible",
+          "why": "The rule bars U.S. companies, including DNA testing companies, from selling or giving access to genetic data on more than 100 people, or to DNA samples. It applies to sales or access given to the listed countries or companies tied to them, even if names are removed."
+        },
+        {
+          "when": {
+            "q": "health_data",
+            "in": [
+              "yes",
+              "unsure"
+            ]
+          },
+          "result": "possible",
+          "why": "The rule bars U.S. companies, including health apps, from selling health data on more than 10,000 people to the listed countries or companies tied to them. It also limits vendor, job, and investment deals that would give them access to that data."
+        }
+      ],
+      "default": {
+        "result": "possible",
+        "why": "The rule applies to companies that hold large amounts of sensitive data about Americans and deal with the listed countries or companies tied to them. Precise location data from more than 1,000 devices counts as a large amount."
+      },
+      "rights": [
+        "A U.S. company may not sell or broker large amounts of your sensitive data to China, Cuba, Iran, North Korea, Russia, or Venezuela. The same goes for people or companies tied to those countries. The rule applies to data on more than 100 people for genetic data, and more than 1,000 people or devices for biometric or location data. For health or financial data, it applies to data on more than 10,000 people.",
+        "A company may not let those countries or companies access large sets of genetic data or human samples at all, even if names are removed.",
+        "A company that sells this data to other foreign buyers must bar them by contract from passing it on to those countries.",
+        "The Justice Department's National Security Division enforces the rule with civil and criminal penalties. You cannot sue under it."
+      ],
+      "complain_to": [
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "28 CFR part 202 (Access to U.S. Sensitive Personal Data and Government-Related Data by Countries of Concern or Covered Persons)",
+          "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-202"
+        },
+        {
+          "label": "90 Fed. Reg. 1636 (January 8, 2025), final rule",
+          "url": "https://www.federalregister.gov/documents/2025/01/08/2024-31486/preventing-access-to-us-sensitive-personal-data-and-government-related-data-by-countries-of-concern-or-covered-persons"
+        },
+        {
+          "label": "U.S. Department of Justice, National Security Division, Data Security Program",
+          "url": "https://www.justice.gov/nsd/data-security"
+        }
+      ],
+      "status": "This law has been in force since 2025-04-08. Its due diligence, audit, and reporting rules have applied since 2025-10-06.",
+      "in_force": true
+    },
+    {
+      "id": "part2-sud-records",
+      "name": "Confidentiality of Substance Use Disorder Patient Records (Part 2)",
+      "short": "the federal rule for drug and alcohol treatment records (42 CFR Part 2)",
+      "level": "federal",
+      "kind": "federal",
+      "summary": "This federal rule protects records from drug and alcohol treatment programs that get federal help. Examples of federal help are Medicare enrollment, a DEA registration to prescribe addiction treatment medicines, or federal funds. It also binds anyone who receives those records, but most health apps are not covered.",
+      "outcomes": [
+        {
+          "when": {
+            "q": "clinicians",
+            "in": [
+              "yes"
+            ]
+          },
+          "result": "possible",
+          "why": "Part 2 applies if clinicians diagnose or treat drug or alcohol use through this service as a program that gets federal help. Examples include billing Medicare or prescribing addiction treatment medicines under a DEA registration. If so, your treatment records get extra protection."
+        }
+      ],
+      "default": {
+        "result": "unlikely",
+        "why": "Part 2 covers drug and alcohol treatment programs that get federal help, and people who receive their records. Most health apps are not such programs. It may apply if this app provides substance use treatment through clinicians."
+      },
+      "rights": [
+        "A covered program generally needs your written consent before sharing records that show you have or had a substance use disorder. One consent can cover future sharing for treatment, payment, and health care operations. Health care operations are the business side of health care, such as quality reviews, staff training and audits. You can take back your consent.",
+        "Your records cannot be used against you in a criminal, civil, or administrative case, or to investigate you, without your consent or a special court order.",
+        "You must be told if your records are exposed in a breach, and you can ask the program to limit some sharing.",
+        "You can file a complaint with the HHS Office for Civil Rights, which can impose penalties like those under HIPAA. You cannot sue under this rule."
+      ],
+      "complain_to": [
+        "hhs-ocr",
+        "company"
+      ],
+      "citations": [
+        {
+          "label": "42 CFR § 2.12 (who Part 2 applies to, including what counts as federally assisted)",
+          "url": "https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2/subpart-B/section-2.12"
+        },
+        {
+          "label": "HHS, Fact Sheet: 42 CFR Part 2 Final Rule (updated January 30, 2026)",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/fact-sheet-42-cfr-part-2-final-rule/index.html"
+        },
+        {
+          "label": "89 Fed. Reg. 12472 (February 16, 2024), Part 2 final rule",
+          "url": "https://www.federalregister.gov/documents/2024/02/16/2024-02544/confidentiality-of-substance-use-disorder-sud-patient-records"
+        }
+      ],
+      "status": "This law is in force. Its 2024 updates took effect on 2024-04-16, and compliance has been required since 2026-02-16.",
+      "in_force": true
+    }
+  ]
+}

@@ -1,0 +1,1142 @@
+{
+  "checked": "2026-11-26",
+  "orgs": [
+    {
+      "id": "icsi-usable-privacy-security",
+      "name": "Usable Privacy and Security Group (Berkeley Lab for Usable and Experimental Security)",
+      "parent": "International Computer Science Institute (ICSI) and UC Berkeley",
+      "type": "research-institute",
+      "location": "Berkeley, CA, USA",
+      "lead": "Serge Egelman",
+      "summary": "The group automatically analyzes what data mobile apps send and to whom. Its 2018 analysis of 5,855 popular free children's apps found that a majority may have violated COPPA, the federal children's online privacy law. The potential violations came mainly through third-party SDKs (code from other companies built into an app). The group's current work compares what users expect telehealth and other health apps to do with their data against what the apps disclose. It also compares those expectations against the apps' Google Play Data Safety labels, the data summaries shown on each app's store page.",
+      "tags": [
+        "data-flow-testing",
+        "third-party-trackers",
+        "childrens-apps",
+        "policy-practice-mismatch",
+        "consumer-surveys"
+      ],
+      "capabilities": [
+        "app-audits",
+        "traffic-interception",
+        "large-scale-scans",
+        "surveys"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "\"Won't Somebody Think of the Children?\" Examining COPPA Compliance at Scale (Reyes et al., PoPETs)",
+          "year": 2018,
+          "url": "https://petsymposium.org/popets/2018/popets-2018-0021.php",
+          "url_status": "200"
+        },
+        {
+          "title": "Bridging the Privacy Gap in Mobile Health Apps (ICSI impact story)",
+          "year": 2026,
+          "url": "https://icsi.berkeley.edu/stories/bridging-the-privacy-gap-in-mobile-health-apps/",
+          "url_status": "200"
+        },
+        {
+          "title": "Are Bite-Size Data Safety Details a Healthy Diet for Android Telehealth App Users? (Frik et al., PoPETs)",
+          "year": 2026,
+          "url": "https://petsymposium.org/popets/2026/popets-2026-0019.php",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://icsi.berkeley.edu/contact/",
+      "contact_status": "200",
+      "conflicts": "ICSI's group page lists group lead Serge Egelman as co-founder and Chief Scientist of AppCensus, Inc., an app privacy analysis company.",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "macquarie-aihi",
+      "name": "Australian Institute of Health Innovation",
+      "parent": "Macquarie University",
+      "type": "research-institute",
+      "location": "Sydney, NSW, Australia",
+      "lead": null,
+      "summary": "A 2021 study in the BMJ by Tangari and colleagues covered 20,991 Google Play health and fitness apps. The researchers, from the institute and Macquarie's computing school, analyzed the apps' code and network traffic (the data the apps send over the internet). They checked the results against the apps' privacy policies. Most data collection and transmission involved third parties, meaning companies other than the app maker. Of the apps studied, 28.1% had no privacy policy. Only 47% of user data transmissions complied with the app's policy.",
+      "tags": [
+        "data-flow-testing",
+        "policy-practice-mismatch",
+        "third-party-trackers"
+      ],
+      "capabilities": [
+        "app-audits",
+        "traffic-interception",
+        "static-analysis",
+        "large-scale-scans"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Mobile health and privacy: cross sectional study (Tangari et al., BMJ)",
+          "year": 2021,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8207561/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/australian-institute-of-health-innovation",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "black-dog-institute",
+      "name": "Black Dog Institute",
+      "parent": "UNSW Sydney",
+      "type": "research-institute",
+      "location": "Sydney, NSW, Australia",
+      "lead": null,
+      "summary": "Kit Huckvale and Mark Larsen, with John Torous, published a 2019 study in JAMA Network Open on 36 top-ranked depression and smoking-cessation apps. They compared each app's privacy policy with its captured network traffic (the data the app sent over the internet). Of the 36 apps, 33 sent data to third parties (other companies) and 29 sent it to Google or Facebook. Only 12 of the 28 apps that sent data to Google, and 6 of the 12 that sent it to Facebook, disclosed this.",
+      "tags": [
+        "data-flow-testing",
+        "policy-practice-mismatch",
+        "third-party-trackers",
+        "mental-health-apps"
+      ],
+      "capabilities": [
+        "app-audits",
+        "traffic-interception"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Assessment of the Data Sharing and Privacy Practices of Smartphone Apps for Depression and Smoking Cessation (Huckvale, Torous and Larsen, JAMA Network Open)",
+          "year": 2019,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6481440/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.blackdoginstitute.org.au/contact-us/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "penn-ldi",
+      "name": "Leonard Davis Institute of Health Economics",
+      "parent": "University of Pennsylvania",
+      "type": "research-institute",
+      "location": "Philadelphia, PA, USA",
+      "lead": null,
+      "summary": "LDI senior fellows Ari Friedman and Matthew McCoy measure third-party tracking (tracking code from outside companies) on health websites. In a 2023 study in Health Affairs, they found such tracking on 98.6% of US nonfederal acute care hospital websites. In a 2022 study in JAMA Internal Medicine with Carnegie Mellon University's Lujo Bauer, they found it on over 99% of abortion clinic web pages.",
+      "tags": [
+        "hospital-telehealth-tracking",
+        "third-party-trackers",
+        "reproductive-health"
+      ],
+      "capabilities": [
+        "large-scale-scans",
+        "traffic-interception"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "Widespread Third-Party Tracking On Hospital Websites Poses Privacy Risks For Patients And Legal Liability For Hospitals (Friedman et al., Health Affairs)",
+          "year": 2023,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11145977/",
+          "url_status": "200"
+        },
+        {
+          "title": "Prevalence of Third-Party Tracking on Abortion Clinic Web Pages (Friedman, Bauer, Gonzales and McCoy, JAMA Internal Medicine)",
+          "year": 2022,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9459905/",
+          "url_status": "200"
+        },
+        {
+          "title": "Why Health Privacy Online Is a Myth (LDI)",
+          "year": 2024,
+          "url": "https://ldi.upenn.edu/our-work/research-updates/why-health-privacy-online-is-a-myth/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://ldi.upenn.edu/about-us/contact-us/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "citizen-lab",
+      "name": "Citizen Lab",
+      "parent": "University of Toronto, Munk School of Global Affairs & Public Policy",
+      "type": "university-lab",
+      "location": "Toronto, ON, Canada",
+      "lead": "Ronald J. Deibert",
+      "summary": "The Citizen Lab contributed to Every Step You Fake (2016), a technical comparison of eight wearable fitness trackers and their companion apps. Its research partner Open Effect led the study. The study found persistent Bluetooth identifiers (device IDs that do not change) that allow long-term location tracking. It also found apps that could be made to record fake fitness data, and data that could be read, altered or deleted without authorization.",
+      "tags": [
+        "data-flow-testing"
+      ],
+      "capabilities": [
+        "app-audits",
+        "traffic-interception"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC"
+      ],
+      "evidence": [
+        {
+          "title": "Every Step You Fake: A Comparative Analysis of Fitness Tracker Privacy and Security (Citizen Lab research page)",
+          "year": 2016,
+          "url": "https://citizenlab.ca/research/fitness-tracker-privacy-and-security/",
+          "url_status": "200"
+        },
+        {
+          "title": "Every Step You Fake (full report, Open Effect with the Citizen Lab)",
+          "year": 2016,
+          "url": "https://openeffect.ca/reports/Every_Step_You_Fake.pdf",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://citizenlab.ca/contact/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "tamu-spies-lab",
+      "name": "SPIES Lab",
+      "parent": "Texas A&M University",
+      "type": "university-lab",
+      "location": "College Station, TX, USA",
+      "lead": "Nitesh Saxena",
+      "summary": "Saini and Saxena examined period-tracking and fertility apps in a 2024 study. They reviewed the apps' privacy policies and the permissions the apps request. They also used static code analysis (inspecting an app's code without running it) and dynamic code analysis (watching the app as it runs). They report that most of the apps collect personally identifiable, location and sensitive health data. By their count, 61% of the code vulnerabilities they found fall in the OWASP top ten, a standard list of the most critical security risks.",
+      "tags": [
+        "reproductive-health",
+        "data-flow-testing"
+      ],
+      "capabilities": [
+        "app-audits",
+        "static-analysis"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Privacy and Security of Women's Reproductive Health Apps in a Changing Legal Landscape (Saini and Saxena, arXiv preprint)",
+          "year": 2024,
+          "url": "https://arxiv.org/abs/2404.05876",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://spies.engr.tamu.edu/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "uiuc-sts-lab",
+      "name": "Secure & Transparent Systems Laboratory (STS Lab)",
+      "parent": "University of Illinois Urbana-Champaign",
+      "type": "university-lab",
+      "location": "Urbana, IL, USA",
+      "lead": null,
+      "summary": "A 2026 study by Jo and colleagues, with NC State, captured the network traffic (the data sent over the internet) of 20 Android fertility-tracking apps. The researchers used each app by following a script. They found that five of the apps explicitly leaked user health data to advertising services. The lab's work fed into Mozilla's 2026 period-tracker reviews, for which the University of Illinois provided Android testing.",
+      "tags": [
+        "reproductive-health",
+        "data-flow-testing",
+        "third-party-trackers"
+      ],
+      "capabilities": [
+        "traffic-interception",
+        "app-audits"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Expecting (Targeted Ads)? Network Analysis of User Health Data Leakage in Fertility Tracking Apps (Jo et al., arXiv preprint)",
+          "year": 2026,
+          "url": "https://arxiv.org/abs/2606.26276",
+          "url_status": "200"
+        },
+        {
+          "title": "Your Period Data Should Be Private! (STS Lab news)",
+          "year": 2026,
+          "url": "https://sts.cs.illinois.edu/news/YourPeriodDataShould20260716.html",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://sts.cs.illinois.edu/about.html",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "bidmc-digital-psychiatry",
+      "name": "Division of Digital Psychiatry",
+      "parent": "Beth Israel Deaconess Medical Center (Harvard Medical School affiliate)",
+      "type": "university-lab",
+      "location": "Boston, MA, USA",
+      "lead": "John Torous",
+      "summary": "The division maintains MIND (mindapps.org), a public database of mental health apps. Trained raters score each app in MIND, including on privacy, using the American Psychiatric Association's app evaluation framework. The division's 2022 review of 578 apps in MIND found that 77% had a privacy policy. The review also found that the apps' privacy scores were unrelated to their app store ratings. A 2018 study by the division found that mental health app privacy policies were written at a college reading level.",
+      "tags": [
+        "mental-health-apps",
+        "policy-readability"
+      ],
+      "capabilities": [
+        "app-audits",
+        "datasets"
+      ],
+      "panel_role": "technical",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "M-Health Index and Navigation Database (MIND), live database checked 2026",
+          "year": 2026,
+          "url": "https://mindapps.org/",
+          "url_status": "200"
+        },
+        {
+          "title": "Assessment of Mental Health Services Available Through Smartphone Apps (Camacho, Cohen and Torous, JAMA Network Open)",
+          "year": 2022,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9857226/",
+          "url_status": "200"
+        },
+        {
+          "title": "The Complexity of Mental Health App Privacy Policies: A Potential Barrier to Privacy (Powell, Singh and Torous, JMIR mHealth and uHealth)",
+          "year": 2018,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6090172/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.digitalpsych.org/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "consumer-reports",
+      "name": "Consumer Reports (Digital Lab)",
+      "parent": null,
+      "type": "nonprofit-watchdog",
+      "location": "Yonkers, NY, USA",
+      "lead": null,
+      "summary": "Consumer Reports evaluates the privacy of products and apps. Its 2020 investigation captured the data GoodRx sent over the internet and found medication searches going to Google, Facebook and the marketing firm Braze. The FTC's 2023 complaint against GoodRx said this investigation first brought the alleged violations to light. Consumer Reports' Digital Lab also examined the privacy practices of seven mental health apps in 2021.",
+      "tags": [
+        "data-flow-testing",
+        "third-party-trackers",
+        "mental-health-apps",
+        "policy-practice-mismatch"
+      ],
+      "capabilities": [
+        "investigative-reporting",
+        "traffic-interception",
+        "app-audits",
+        "product-reviews"
+      ],
+      "panel_role": "investigative",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "GoodRx Saves Money on Meds, It Also Shares Data With Google, Facebook, and Others",
+          "year": 2020,
+          "url": "https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/",
+          "url_status": "200"
+        },
+        {
+          "title": "GoodRx Fined $1.5M by FTC Following Consumer Reports Investigation",
+          "year": 2023,
+          "url": "https://advocacy.consumerreports.org/press_release/goodrx-fined-1-5m-by-ftc-following-consumer-reports-investigation/",
+          "url_status": "200"
+        },
+        {
+          "title": "CR's Digital Lab Investigates Privacy Practices of Mental Health Apps",
+          "year": 2021,
+          "url": "https://advocacy.consumerreports.org/research/crs-digital-lab-investigates-privacy-practices-of-mental-health-apps/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.consumerreports.org/media-room/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "the-markup",
+      "name": "The Markup (Pixel Hunt)",
+      "parent": "CalMatters",
+      "type": "newsroom",
+      "location": "United States",
+      "lead": null,
+      "summary": "The Markup is a nonprofit newsroom whose Pixel Hunt series examines tracking code on websites, including hospital and telehealth sites. In 2022 it found the Meta Pixel tracking code sending appointment-booking data to Facebook on 33 of Newsweek's top 100 US hospital websites. With the health news site STAT, it found 49 of 50 telehealth websites sharing health data through big tech tracking tools.",
+      "tags": [
+        "hospital-telehealth-tracking",
+        "third-party-trackers",
+        "reproductive-health"
+      ],
+      "capabilities": [
+        "investigative-reporting",
+        "traffic-interception",
+        "large-scale-scans",
+        "datasets"
+      ],
+      "panel_role": "investigative",
+      "agency_fit": [
+        "FTC",
+        "state-AG",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "Facebook Is Receiving Sensitive Medical Information from Hospital Websites",
+          "year": 2022,
+          "url": "https://themarkup.org/pixel-hunt/2022/06/16/facebook-is-receiving-sensitive-medical-information-from-hospital-websites",
+          "url_status": "200"
+        },
+        {
+          "title": "\"Out Of Control\": Dozens of Telehealth Startups Sent Sensitive Health Information to Big Tech Companies (with STAT)",
+          "year": 2022,
+          "url": "https://themarkup.org/pixel-hunt/2022/12/13/out-of-control-dozens-of-telehealth-startups-sent-sensitive-health-information-to-big-tech-companies",
+          "url_status": "200"
+        },
+        {
+          "title": "Facebook and Anti-Abortion Clinics Are Collecting Highly Sensitive Info on Would-Be Patients",
+          "year": 2022,
+          "url": "https://themarkup.org/pixel-hunt/2022/06/15/facebook-and-anti-abortion-clinics-are-collecting-highly-sensitive-info-on-would-be-patients",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://themarkup.org/about",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "mozilla-foundation",
+      "name": "Mozilla Foundation (product privacy reviews)",
+      "parent": null,
+      "type": "nonprofit-watchdog",
+      "location": "San Francisco, CA, USA",
+      "lead": null,
+      "summary": "The Mozilla Foundation publishes privacy reviews of consumer apps. It formerly published them as *Privacy Not Included and now publishes them as Nothing Personal product reviews. Its 2022 review gave 28 of 32 mental health and prayer apps a privacy warning label. In 2026 it tested six period trackers hands-on with Harvard's Transparency Hub and the University of Illinois. The review found data sharing with analytics companies.",
+      "tags": [
+        "mental-health-apps",
+        "reproductive-health",
+        "third-party-trackers",
+        "data-flow-testing"
+      ],
+      "capabilities": [
+        "product-reviews",
+        "traffic-interception"
+      ],
+      "panel_role": "investigative",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Your Period Data Should Be Private (privacy review of six period and ovulation trackers)",
+          "year": 2026,
+          "url": "https://www.mozillafoundation.org/en/nothing-personal/period-ovulation-trackers/",
+          "url_status": "200"
+        },
+        {
+          "title": "Top Mental Health and Prayer Apps Fail Spectacularly at Privacy, Security",
+          "year": 2022,
+          "url": "https://www.mozillafoundation.org/en/blog/top-mental-health-and-prayer-apps-fail-spectacularly-at-privacy-security/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.mozillafoundation.org/en/meet-mozilla/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "privacy-international",
+      "name": "Privacy International",
+      "parent": null,
+      "type": "nonprofit-watchdog",
+      "location": "London, UK",
+      "lead": null,
+      "summary": "Privacy International intercepts and analyzes the data that health apps and websites send, using its own setup. In 2019 it analyzed 136 mental health web pages in France, Germany and the UK. It used webXray, a tool that finds which outside companies collect data from a web page. The same year, it examined what period-tracking apps sent to Facebook. In 2025 it revisited period-tracking apps after Roe v. Wade was overturned.",
+      "tags": [
+        "mental-health-apps",
+        "reproductive-health",
+        "third-party-trackers",
+        "data-flow-testing"
+      ],
+      "capabilities": [
+        "traffic-interception",
+        "app-audits",
+        "investigative-reporting"
+      ],
+      "panel_role": "investigative",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Privacy International study shows your mental health is for sale",
+          "year": 2019,
+          "url": "https://privacyinternational.org/long-read/3194/privacy-international-investigation-your-mental-health-sale/",
+          "url_status": "200"
+        },
+        {
+          "title": "No Body's Business But Mine: How Menstruation Apps Are Sharing Your Data",
+          "year": 2019,
+          "url": "https://privacyinternational.org/long-read/3196/no-bodys-business-mine-how-menstruations-apps-are-sharing-your-data/",
+          "url_status": "200"
+        },
+        {
+          "title": "All Eyes on my Period? Period tracking apps and the future of privacy in a post-Roe world",
+          "year": 2025,
+          "url": "https://privacyinternational.org/long-read/5593/all-eyes-my-period-period-tracking-apps-and-future-privacy-post-roe-world/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://privacyinternational.org/about/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "duke-sanford-data-brokerage",
+      "name": "Data Brokerage Project, Tech Policy @ Sanford",
+      "parent": "Duke University, Sanford School of Public Policy",
+      "type": "university-lab",
+      "location": "Durham, NC, USA",
+      "lead": null,
+      "summary": "The project studies the US market for data brokers, which are companies that collect and sell personal data. Its 2023 report, by Joanne Kim, was written when Justin Sherman ran the project. Researchers contacted 37 data brokers about buying mental health data for the report. Of the 37, 26 responded and 11 were willing and able to sell the data, with little checking of the buyer.",
+      "tags": [
+        "data-brokers"
+      ],
+      "capabilities": [
+        "investigative-reporting",
+        "legal-analysis"
+      ],
+      "panel_role": "investigative",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Data Brokers and the Sale of Americans' Mental Health Data (Kim)",
+          "year": 2023,
+          "url": "https://techpolicy.sanford.duke.edu/data-brokers-and-the-sale-of-americans-mental-health-data/",
+          "url_status": "200"
+        },
+        {
+          "title": "Sanford report: data brokers selling health data (Sanford news)",
+          "year": 2023,
+          "url": "https://sanford.duke.edu/story/news-sanford-report-data-brokers-health-data/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://techpolicy.sanford.duke.edu/data-brokerage/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "stop-surveillance-technology-oversight-project",
+      "name": "Surveillance Technology Oversight Project (S.T.O.P.)",
+      "parent": null,
+      "type": "nonprofit-watchdog",
+      "location": "New York, NY, USA",
+      "lead": "Michelle Dahl",
+      "summary": "S.T.O.P. is a New York privacy and civil rights group. Its 2022 report, Pregnancy Panopticon, describes how search histories, location data and data brokers can be used against abortion seekers. Data brokers are companies that collect and sell personal data. Its 2024 Anti-Abortion Ad Tech report documented ad trackers on every page of major abortion providers' websites.",
+      "tags": [
+        "reproductive-health",
+        "third-party-trackers",
+        "data-brokers"
+      ],
+      "capabilities": [
+        "investigative-reporting",
+        "legal-analysis"
+      ],
+      "panel_role": "investigative",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Pregnancy Panopticon: Abortion Surveillance After Roe",
+          "year": 2022,
+          "url": "https://www.stopspying.org/pregnancy-panopticon",
+          "url_status": "200"
+        },
+        {
+          "title": "S.T.O.P. Documents Ubiquitous Ad Tech Surveillance Of Abortion Websites",
+          "year": 2024,
+          "url": "https://www.stopspying.org/latest-news/2024/2/21/stop-documents-ubiquitous-ad-tech-surveillance-of-abortion-websites",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.stopspying.org/contact-info",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "eff",
+      "name": "Electronic Frontier Foundation (EFF)",
+      "parent": null,
+      "type": "nonprofit-watchdog",
+      "location": "San Francisco, CA, USA",
+      "lead": null,
+      "summary": "EFF is a digital civil liberties group that takes legal action in court and writes on privacy law. In 2022, after the Dobbs decision (the Supreme Court ruling that overturned Roe v. Wade), it published digital security guidance for people seeking abortions. It also published an analysis of what period-tracking apps collect and how that data can be obtained.",
+      "tags": [
+        "reproductive-health",
+        "health-privacy-law"
+      ],
+      "capabilities": [
+        "legal-analysis"
+      ],
+      "panel_role": "legal-policy",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Should You Really Delete Your Period Tracking App?",
+          "year": 2022,
+          "url": "https://www.eff.org/deeplinks/2022/06/should-you-really-delete-your-period-tracking-app",
+          "url_status": "200"
+        },
+        {
+          "title": "Security and Privacy Tips for People Seeking an Abortion",
+          "year": 2022,
+          "url": "https://www.eff.org/deeplinks/2022/06/security-and-privacy-tips-people-seeking-abortion",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.eff.org/about/contact",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "epic",
+      "name": "Electronic Privacy Information Center (EPIC)",
+      "parent": null,
+      "type": "policy-institute",
+      "location": "Washington, DC, USA",
+      "lead": null,
+      "summary": "EPIC files comments, testimony and amicus briefs on health data. An amicus brief is a filing in which an outside group gives a court its views on a case. EPIC supported the FTC's 2023 proposal to cover health apps under the Health Breach Notification Rule. In 2026 it published Beyond HIPAA, about health data that falls outside HIPAA, the federal health privacy law. That year it filed an amicus brief in a case over a health system's use of the Meta Pixel tracking code on patient portal pages.",
+      "tags": [
+        "health-privacy-law",
+        "hospital-telehealth-tracking",
+        "third-party-trackers"
+      ],
+      "capabilities": [
+        "legal-analysis"
+      ],
+      "panel_role": "legal-policy",
+      "agency_fit": [
+        "FTC",
+        "state-AG",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "EPIC Comments to the FTC on Proposed Rulemaking to Amend the Health Breach Notification Rule",
+          "year": 2023,
+          "url": "https://epic.org/wp-content/uploads/2023/08/EPIC-FTC-HBNR-NPRM-comments-080823.pdf",
+          "url_status": "200"
+        },
+        {
+          "title": "Beyond HIPAA: Reimagining How Privacy Laws Apply to Health Data to Maximize Equity in the Digital Age",
+          "year": 2026,
+          "url": "https://epic.org/documents/beyond-hipaa-reimagining-how-privacy-laws-apply-to-health-data-to-maximize-equity-in-the-digital-age/",
+          "url_status": "200"
+        },
+        {
+          "title": "EPIC Urges 7th Circuit to Uphold Wiretap Act to Protect Private Communications Containing Sensitive Health Data",
+          "year": 2026,
+          "url": "https://epic.org/epic-urges-7th-circuit-to-uphold-wiretap-act-to-protect-private-communications-containing-sensitive-health-data/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://epic.org/about/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "cdt",
+      "name": "Center for Democracy & Technology (CDT)",
+      "parent": null,
+      "type": "policy-institute",
+      "location": "Washington, DC, USA",
+      "lead": null,
+      "summary": "CDT and the eHealth Initiative proposed a consumer privacy framework in 2021 for health data that falls outside HIPAA, the federal health privacy law. In 2023 CDT published Data After Dobbs, best practices for companies that hold reproductive health data.",
+      "tags": [
+        "health-privacy-law",
+        "reproductive-health"
+      ],
+      "capabilities": [
+        "legal-analysis"
+      ],
+      "panel_role": "legal-policy",
+      "agency_fit": [
+        "FTC",
+        "state-AG",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "Protecting Health Data: CDT and eHI Release Consumer Privacy Framework for Health Data",
+          "year": 2021,
+          "url": "https://cdt.org/insights/protecting-health-data-cdt-and-ehi-release-consumer-privacy-framework-for-health-data/",
+          "url_status": "200"
+        },
+        {
+          "title": "CDT Releases Best Practices for Companies to Protect Reproductive Health Data",
+          "year": 2023,
+          "url": "https://cdt.org/insights/cdt-releases-best-practices-for-companies-to-protect-reproductive-health-data/",
+          "url_status": "200"
+        },
+        {
+          "title": "Dobbs: A Two Year Retrospective",
+          "year": 2024,
+          "url": "https://cdt.org/insights/dobbs-a-two-year-retrospective/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://cdt.org/contact/",
+      "contact_status": "200",
+      "conflicts": "CDT's financials page lists 2025 supporters including Google, Amazon, Apple, Meta and Microsoft; corporations provided 22% of its 2025 income.",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "fpf",
+      "name": "Future of Privacy Forum (FPF)",
+      "parent": null,
+      "type": "policy-institute",
+      "location": "Washington, DC, USA",
+      "lead": null,
+      "summary": "FPF writes privacy best practices and comments to regulators. In 2016 it issued best practices for consumer wearables and wellness apps. FPF released them with a study of how many top health and fitness apps had an accessible privacy policy. It also commented on the FTC's 2023 Health Breach Notification Rule proposal.",
+      "tags": [
+        "health-privacy-law",
+        "policy-readability"
+      ],
+      "capabilities": [
+        "legal-analysis"
+      ],
+      "panel_role": "legal-policy",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Future of Privacy Forum Releases Best Practices for Consumer Wearables and Wellness Apps and Devices",
+          "year": 2016,
+          "url": "https://fpf.org/press-releases/future-privacy-forum-releases-best-practices-consumer-wearables-wellness-apps-devices/",
+          "url_status": "200"
+        },
+        {
+          "title": "FPF comments on the FTC Health Breach Notification Rule proposed rulemaking",
+          "year": 2023,
+          "url": "https://fpf.org/wp-content/uploads/2023/08/FINAL-SUBMISSION-FTC-HBNR-NPRM-Comments.pdf",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://fpf.org/contact/",
+      "contact_status": "200",
+      "conflicts": "FPF's member list includes Amazon, Apple, Meta and Microsoft, and health companies such as CVS Health, Hims & Hers and Pfizer. FPF says it welcomes company support and keeps control over its own work.",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "center-for-digital-democracy",
+      "name": "Center for Digital Democracy (CDD)",
+      "parent": null,
+      "type": "nonprofit-watchdog",
+      "location": "Washington, DC, USA",
+      "lead": "Jeff Chester",
+      "summary": "CDD tracks digital health and pharmaceutical marketing and makes filings with regulators. In 2022 it published Data-driven Health Marketing Surveillance in the U.S. In 2023 it urged the FTC to apply strong privacy and security rules for health data under the Health Breach Notification Rule.",
+      "tags": [
+        "health-privacy-law",
+        "data-brokers",
+        "third-party-trackers"
+      ],
+      "capabilities": [
+        "legal-analysis"
+      ],
+      "panel_role": "legal-policy",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Data-driven Health Marketing Surveillance in the U.S.",
+          "year": 2022,
+          "url": "https://democraticmedia.org/filings/data-driven-health-marketing-surveillance-in-the-u-s",
+          "url_status": "200"
+        },
+        {
+          "title": "CDD tells FTC to apply strong data privacy and security rules for health data",
+          "year": 2023,
+          "url": "https://democraticmedia.org/filings/cdd-tells-ftc-to-apply-strong-data-privacy-and-security-rules-for-health-data",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://democraticmedia.org/contact",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "world-privacy-forum",
+      "name": "World Privacy Forum (WPF)",
+      "parent": null,
+      "type": "research-institute",
+      "location": "San Diego, CA, USA",
+      "lead": "Pam Dixon",
+      "summary": "WPF is a public-interest research group that works on health data outside HIPAA, the federal health privacy law. A 2013 report by the Government Accountability Office, an agency that works for Congress, cited WPF's testimony. The testimony was about data brokers (companies that collect and sell personal data) selling lists of people with medical and mental health conditions. In 2021 WPF urged the FTC to re-examine breach notification requirements for health data in its proposed settlement with Flo Health. In 2024 it asked the FTC for guidance on privacy claims on health websites.",
+      "tags": [
+        "data-brokers",
+        "health-privacy-law",
+        "reproductive-health"
+      ],
+      "capabilities": [
+        "legal-analysis"
+      ],
+      "panel_role": "legal-policy",
+      "agency_fit": [
+        "FTC",
+        "state-AG",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "New GAO data broker report discusses key WPF work on sales of mental health lists",
+          "year": 2013,
+          "url": "https://worldprivacyforum.org/?p=6156",
+          "url_status": "200"
+        },
+        {
+          "title": "WPF urges US Federal Trade Commission to re-examine data breach notification requirements for health data in Flo Health proposal",
+          "year": 2021,
+          "url": "https://worldprivacyforum.org/posts/wpf-urges-us-federal-trade-commission-to-re-examine-data-breach-notification-requirements-for-health-data-in-flo-health-proposal/",
+          "url_status": "200"
+        },
+        {
+          "title": "Statement of Pam Dixon at the FTC Commission Meeting on privacy representations on health-related websites",
+          "year": 2024,
+          "url": "https://worldprivacyforum.org/posts/statement-of-pam-dixon-at-the-ftc-open-commission-meeting-requesting-clarification-re-health-privacy-statements-on-websites/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://worldprivacyforum.org/contact/",
+      "contact_status": "200",
+      "conflicts": "WPF's about page says its funding includes general support from corporations, as well as foundations, cy pres privacy settlements and individual donations. Cy pres funds are class action settlement money that a court sends to a related cause when the people covered cannot practically be paid.",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "annenberg-turow",
+      "name": "Annenberg School for Communication (Turow consent surveys)",
+      "parent": "University of Pennsylvania",
+      "type": "university-lab",
+      "location": "Philadelphia, PA, USA",
+      "lead": "Joseph Turow",
+      "summary": "The group runs national surveys on what Americans know about data practices and whether they can meaningfully consent. Its 2023 survey covered more than 2,000 US adults. It found that 82% believed HIPAA, the federal health privacy law, stops apps from selling data about users' health to marketers, or weren't sure.",
+      "tags": [
+        "consumer-surveys",
+        "consent-design",
+        "health-privacy-law"
+      ],
+      "capabilities": [
+        "surveys"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC",
+        "state-AG",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "Americans Don't Understand What Companies Can Do With Their Personal Data, and That's a Problem (on the report Americans Can't Consent to Companies' Use of Their Data)",
+          "year": 2023,
+          "url": "https://www.asc.upenn.edu/news-events/news/americans-dont-understand-what-companies-can-do-their-personal-data-and-thats-problem",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.asc.upenn.edu/contact-us",
+      "contact_status": "200",
+      "conflicts": "The school's release says funding for the 2023 survey came from an unrestricted grant from Facebook, which was not involved in the research.",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "pew-research-center",
+      "name": "Pew Research Center",
+      "parent": "The Pew Charitable Trusts",
+      "type": "research-institute",
+      "location": "Washington, DC, USA",
+      "lead": null,
+      "summary": "Pew Research Center is a nonpartisan survey organization. In a 2019 survey, 41% of Americans said it was acceptable for fitness tracker makers to share users' data with medical researchers for heart disease research. In a 2023 survey, 37% said AI would make the security of patients' health records worse and 22% said it would make it better.",
+      "tags": [
+        "consumer-surveys"
+      ],
+      "capabilities": [
+        "surveys",
+        "datasets"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "About one-in-five Americans use a smart watch or fitness tracker",
+          "year": 2020,
+          "url": "https://www.pewresearch.org/short-reads/2020/01/09/about-one-in-five-americans-use-a-smart-watch-or-fitness-tracker/",
+          "url_status": "200"
+        },
+        {
+          "title": "60% of Americans Would Be Uncomfortable With Provider Relying on AI in Their Own Health Care",
+          "year": 2023,
+          "url": "https://www.pewresearch.org/science/2023/02/22/60-of-americans-would-be-uncomfortable-with-provider-relying-on-ai-in-their-own-health-care/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.pewresearch.org/about/contact/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "cmu-cups",
+      "name": "CyLab Usable Privacy and Security Laboratory (CUPS)",
+      "parent": "Carnegie Mellon University",
+      "type": "university-lab",
+      "location": "Pittsburgh, PA, USA",
+      "lead": "Lorrie Cranor",
+      "summary": "The lab studies how people read and act on privacy notices, labels and consent forms. Its health work includes a 2022 case study in the journal PoPETs on redesigning an online HIPAA authorization form. Under HIPAA, the federal health privacy law, an authorization form asks patients for permission to use or share their health information. Users rarely read the form, even after the redesign. Lorrie Cranor, who directs the lab, also co-wrote a 2019 study in the journal JAMIA that spoke with 108 people, in interviews and focus groups, about disclosing data to emerging health technologies. Researchers at the University of California, San Diego led the study.",
+      "tags": [
+        "consent-design",
+        "policy-readability",
+        "health-privacy-law",
+        "consumer-surveys"
+      ],
+      "capabilities": [
+        "surveys"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC",
+        "HHS-OCR"
+      ],
+      "evidence": [
+        {
+          "title": "User-friendly yet rarely read: A case study on the redesign of an online HIPAA authorization (Pearman, Young and Cranor, PoPETs)",
+          "year": 2022,
+          "url": "https://www.petsymposium.org/popets/2022/popets-2022-0086.php",
+          "url_status": "200"
+        },
+        {
+          "title": "Disposition toward privacy and information disclosure in the context of emerging health technologies (Schairer et al., JAMIA)",
+          "year": 2019,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6562158/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://cups.cs.cmu.edu/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "tum-sunyaev",
+      "name": "Professorship of Information Infrastructures",
+      "parent": "Technical University of Munich",
+      "type": "university-lab",
+      "location": "Heilbronn, Germany",
+      "lead": "Ali Sunyaev",
+      "summary": "Ali Sunyaev's group, then at the University of Cologne, published a 2015 study in the journal JAMIA. The study found that only 183 of the 600 most-used iOS and Android health apps (30.5%) had a privacy policy. The policies were written, on average, at a reading grade level of 16. A companion study by Dehling and colleagues, also from 2015, grouped 24,405 health apps by potential privacy and security harm.",
+      "tags": [
+        "policy-readability"
+      ],
+      "capabilities": [
+        "large-scale-scans"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC"
+      ],
+      "evidence": [
+        {
+          "title": "Availability and quality of mobile health app privacy policies (Sunyaev, Dehling, Taylor and Mandl, JAMIA)",
+          "year": 2015,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11888337/",
+          "url_status": "200"
+        },
+        {
+          "title": "Exploring the Far Side of Mobile Health: Information Security and Privacy of Mobile Health Apps on iOS and Android (Dehling et al., JMIR mHealth and uHealth)",
+          "year": 2015,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4319144/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.professoren.tum.de/en/sunyaev-ali",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "isu-school-of-it",
+      "name": "School of Information Technology",
+      "parent": "Illinois State University",
+      "type": "university-lab",
+      "location": "Normal, IL, USA",
+      "lead": null,
+      "summary": "Yousra Javed and Saaketh Bhojanam published a 2025 study in the journal JAMIA. It used the same method as a 2015 study by Sunyaev and colleagues, this time on 2,231 AI-focused iOS health apps. Only 68% had a publicly accessible privacy policy, and only 11.2% of policies mentioned using users' health data to train AI systems.",
+      "tags": [
+        "policy-readability"
+      ],
+      "capabilities": [
+        "large-scale-scans",
+        "datasets"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC"
+      ],
+      "evidence": [
+        {
+          "title": "Evaluating privacy policies of AI-powered mHealth iOS applications (Javed and Bhojanam, JAMIA)",
+          "year": 2025,
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12451934/",
+          "url_status": "200"
+        },
+        {
+          "title": "Evaluating privacy policies of AI-powered mHealth iOS applications (dataset, Dryad)",
+          "year": 2025,
+          "url": "https://datadryad.org/dataset/doi:10.5061/dryad.4j0zpc8qj",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://it.illinoisstate.edu/",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "duke-inspire-lab",
+      "name": "Interdisciplinary Security, Privacy, and Interaction Lab (InSPIre)",
+      "parent": "Duke University",
+      "type": "university-lab",
+      "location": "Durham, NC, USA",
+      "lead": "Pardis Emami-Naeini",
+      "summary": "The lab surveys and interviews people about privacy risks in health and other technologies. Its survey of 183 women who use period-tracking apps appeared at CHI 2024, a human-computer interaction conference. It found that, after Roe v. Wade was overturned, most saw higher risk but fewer than 10% took steps to protect their data. A 2025 study looked at privacy concerns about using general-purpose chatbots for mental health. These chatbots run on large language models, a type of AI that generates text.",
+      "tags": [
+        "reproductive-health",
+        "mental-health-apps",
+        "consumer-surveys"
+      ],
+      "capabilities": [
+        "surveys"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Data privacy in the post-Roe era (Duke Today)",
+          "year": 2024,
+          "url": "https://today.duke.edu/2024/05/data-privacy-post-roe-era",
+          "url_status": "200"
+        },
+        {
+          "title": "\"I Deleted It After the Overturn of Roe v. Wade\": Understanding Women's Privacy Concerns Toward Period-Tracking Apps (CHI 2024), on the lab publications page",
+          "year": 2024,
+          "url": "https://users.cs.duke.edu/~pardis/publications.html",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://users.cs.duke.edu/~pardis/inspirelab.html",
+      "contact_status": "200",
+      "conflicts": null,
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "kcl-informatics-femtech",
+      "name": "Department of Informatics (female health app privacy research)",
+      "parent": "King's College London",
+      "type": "university-lab",
+      "location": "London, UK",
+      "lead": "Ruba Abu-Salma",
+      "summary": "Ruba Abu-Salma's team, with University College London (UCL), studied 20 popular female health apps in a paper presented at CHI 2024, a human-computer interaction conference. The team reviewed the apps' privacy policies and their Google Play Data Safety labels, the data summaries shown on the apps' store pages. About a third of the apps said they did not share personal data with third parties (other companies), but their policies described such sharing. Follow-up work interviews US users of these apps and studies how users can delete their data.",
+      "tags": [
+        "reproductive-health",
+        "policy-practice-mismatch",
+        "consent-design"
+      ],
+      "capabilities": [
+        "app-audits",
+        "surveys"
+      ],
+      "panel_role": "user-research",
+      "agency_fit": [
+        "FTC",
+        "state-AG"
+      ],
+      "evidence": [
+        {
+          "title": "Female health apps misuse highly sensitive data, study finds (King's College London news)",
+          "year": 2024,
+          "url": "https://www.kcl.ac.uk/news/female-health-apps-misuse-highly-sensitive-data-study-finds",
+          "url_status": "200"
+        },
+        {
+          "title": "Exploring Privacy Practices of Female mHealth Apps in a Post-Roe World (Malki et al., CHI 2024)",
+          "year": 2024,
+          "url": "https://discovery.ucl.ac.uk/10188933/1/chi24-626%20%281%29.pdf",
+          "url_status": "200"
+        },
+        {
+          "title": "Usable Privacy in Female Health Apps (UCL project page, 2023 to 2025)",
+          "year": 2025,
+          "url": "https://sec.cs.ucl.ac.uk/projects/MW-FEMTECH/",
+          "url_status": "200"
+        }
+      ],
+      "contact_url": "https://www.kcl.ac.uk/informatics/contact-us",
+      "contact_status": "200",
+      "conflicts": "UCL's page for the related Usable Privacy in Female Health Apps project lists a Google gift as funding and a Google researcher on the team.",
+      "checked": "2026-11-26"
+    }
+  ]
+}

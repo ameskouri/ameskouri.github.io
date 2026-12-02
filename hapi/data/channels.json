@@ -1,0 +1,662 @@
+{
+  "checked": "2026-11-26",
+  "crisis": [
+    {
+      "id": "988",
+      "name": "988 Suicide & Crisis Lifeline",
+      "contact": "Call or text 988, or chat at chat.988lifeline.org",
+      "url": "https://988lifeline.org/",
+      "use_when": "You are thinking about suicide, are in emotional distress, or are worried about someone else.",
+      "notes": "Free, confidential, and open 24/7. Press 2 for Spanish. Deaf and hard of hearing callers can reach 988 by videophone. The site says the LGBTQ+ youth option (press 3) has been restored."
+    },
+    {
+      "id": "crisis-text-line",
+      "name": "Crisis Text Line",
+      "contact": "Text HOME to 741741",
+      "url": "https://www.crisistextline.org/",
+      "use_when": "You are in crisis and would rather text than talk.",
+      "notes": "Free, confidential, and open 24/7. Web chat and WhatsApp are also offered on the site. Message and data rates may apply."
+    },
+    {
+      "id": "911",
+      "name": "911 Emergency",
+      "contact": "Call 911",
+      "url": "https://www.fcc.gov/consumers/guides/what-you-need-know-about-text-911",
+      "use_when": "Someone is in immediate danger or needs emergency medical help now.",
+      "notes": "Call if you can. Text to 911 works only in some areas. If it is not available, your carrier sends a message telling you to call."
+    },
+    {
+      "id": "anad-helpline",
+      "name": "ANAD Eating Disorders Helpline",
+      "contact": "Call 1-888-375-7767",
+      "url": "https://anad.org/get-support/eating-disorders-helpline/",
+      "use_when": "You want support or referrals for eating, food, or body image concerns, including after harmful diet or weight advice from an app or chatbot.",
+      "notes": "Free. Open Monday to Friday, 9am to 9pm Central. Messages left outside these hours are returned. Closed on some holidays. NEDA closed its helpline in 2023. In a crisis, call or text 988."
+    },
+    {
+      "id": "trevor-project",
+      "name": "The Trevor Project",
+      "contact": "Call 1-866-488-7386, text START to 678-678, or chat at thetrevorproject.org/get-help",
+      "url": "https://www.thetrevorproject.org/get-help/",
+      "use_when": "You are an LGBTQ+ young person in crisis or thinking about suicide.",
+      "notes": "Free, confidential, and open 24/7. TTY: 1-866-803-3699."
+    }
+  ],
+  "national": [
+    {
+      "id": "ftc",
+      "name": "ReportFraud.ftc.gov",
+      "agency": "Federal Trade Commission (FTC)",
+      "handles": [
+        "misleading-claims",
+        "privacy-misuse",
+        "data-breach",
+        "billing",
+        "impersonation",
+        "child-safety",
+        "harmful-health-advice"
+      ],
+      "url": "https://reportfraud.ftc.gov/",
+      "form_name": "ReportFraud.ftc.gov online report",
+      "who_can_report": "Anyone who experienced or saw fraud, a scam, or a bad business practice.",
+      "what_happens": "The FTC does not resolve individual reports. It adds them to Consumer Sentinel, a database for law enforcement, and uses them to investigate and bring cases.",
+      "source_url": "https://reportfraud.ftc.gov/faq",
+      "url_status": "200"
+    },
+    {
+      "id": "fda-medwatch",
+      "name": "FDA MedWatch",
+      "agency": "U.S. Food and Drug Administration (FDA)",
+      "handles": [
+        "device-malfunction",
+        "harmful-health-advice"
+      ],
+      "url": "https://www.accessdata.fda.gov/scripts/medwatch/index.cfm",
+      "form_name": "MedWatch consumer report form (FDA Form 3500B)",
+      "who_can_report": "Patients, consumers, and health professionals. Your health care provider does not have to file the report for you.",
+      "what_happens": "The FDA uses reports to monitor the safety of medical products, including medical devices. A report can lead to changes in how a product is used or designed.",
+      "source_url": "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program/reporting-serious-problems-fda",
+      "url_status": "200"
+    },
+    {
+      "id": "hhs-ocr",
+      "name": "HHS OCR HIPAA Complaint",
+      "agency": "U.S. Department of Health and Human Services, Office for Civil Rights (OCR)",
+      "handles": [
+        "privacy-misuse",
+        "data-breach"
+      ],
+      "url": "https://ocrportal.hhs.gov/ocr/cp/complaint_frontpage.jsf?lang=en",
+      "form_name": "Health Information Privacy, Security, and Breach Notification Complaint",
+      "who_can_report": "Anyone, for themselves or someone else. You can only complain about HIPAA covered entities (health plans, clearinghouses, and health care providers that bill electronically) and their business associates. That leaves out many consumer health apps. File within 180 days.",
+      "what_happens": "OCR reviews each complaint to see if it has authority to act. OCR may then give technical assistance, refer the complaint to another agency, investigate, or close it. Not every complaint is investigated.",
+      "source_url": "https://ocrportal.hhs.gov/ocr/cp/complaint_frontpage.jsf?lang=en",
+      "url_status": "200"
+    },
+    {
+      "id": "ncmec",
+      "name": "NCMEC CyberTipline",
+      "agency": "National Center for Missing & Exploited Children (NCMEC)",
+      "handles": [
+        "child-safety"
+      ],
+      "url": "https://report.cybertip.org/",
+      "form_name": "CyberTipline report form",
+      "who_can_report": "Anyone who sees online sexual exploitation of a child, including enticement or sexual images of a minor.",
+      "what_happens": "NCMEC staff review the reports they receive and try to find a likely location. That way they can make the report available to the right law enforcement agency, which may investigate.",
+      "source_url": "https://www.missingkids.org/gethelpnow/cybertipline",
+      "url_status": "200"
+    },
+    {
+      "id": "ic3",
+      "name": "FBI Internet Crime Complaint Center (IC3)",
+      "agency": "Federal Bureau of Investigation (FBI)",
+      "handles": [
+        "data-breach"
+      ],
+      "url": "https://www.ic3.gov/",
+      "form_name": "IC3 complaint form",
+      "who_can_report": "Victims of internet crime, such as stolen data, hacking, ransomware, or extortion. Someone else can also file for the victim.",
+      "what_happens": "An analyst reviews your complaint and forwards it to law enforcement and partner agencies when appropriate. IC3 does not investigate, and you will not hear back from IC3.",
+      "source_url": "https://www.ic3.gov/Home/FAQ",
+      "url_status": "200"
+    },
+    {
+      "id": "cfpb",
+      "name": "CFPB Complaint",
+      "agency": "Consumer Financial Protection Bureau (CFPB)",
+      "handles": [
+        "billing"
+      ],
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "form_name": "CFPB complaint form",
+      "who_can_report": "Consumers who have a problem with a financial product or service, such as a credit card charge, a money transfer, or debt collection.",
+      "what_happens": "The CFPB sends your complaint to the company, or to another agency if that agency can help more. Most companies respond within 15 days.",
+      "source_url": "https://www.consumerfinance.gov/complaint/",
+      "url_status": "200"
+    },
+    {
+      "id": "hhs-ocr-civil-rights",
+      "name": "HHS OCR Civil Rights Complaint",
+      "agency": "U.S. Department of Health and Human Services, Office for Civil Rights (OCR)",
+      "handles": [
+        "discrimination"
+      ],
+      "url": "https://ocrportal.hhs.gov/ocr/cp/complaint_frontpage.jsf?lang=en",
+      "form_name": "Civil Rights and Conscience Complaint",
+      "who_can_report": "Anyone who believes a program that gets HHS funding discriminated against someone because of race, color, national origin, disability, age, sex, or religion. Examples of these programs are hospitals, health plans, and providers that take Medicaid. File within 180 days.",
+      "what_happens": "OCR reviews each complaint to see if it has authority to act. OCR may then give technical assistance, refer the complaint to another agency, investigate, or close it. Not every complaint is investigated.",
+      "source_url": "https://ocrportal.hhs.gov/ocr/cp/complaint_frontpage.jsf?lang=en",
+      "url_status": "200"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "apple-app-store",
+      "name": "Apple App Store",
+      "handles": [
+        "misleading-claims",
+        "privacy-misuse",
+        "billing",
+        "impersonation",
+        "harmful-health-advice",
+        "child-safety"
+      ],
+      "url": "https://reportaproblem.apple.com/",
+      "how": "Sign in at reportaproblem.apple.com with your Apple Account, pick the app, and choose an option such as Report a scam or fraud. You can request a refund on the same site. Apple says it investigates and removes apps found to be malicious.",
+      "source_url": "https://support.apple.com/en-us/122712",
+      "url_status": "200"
+    },
+    {
+      "id": "google-play-flag",
+      "name": "Google Play (flag an app)",
+      "handles": [
+        "misleading-claims",
+        "privacy-misuse",
+        "impersonation",
+        "harmful-health-advice",
+        "child-safety"
+      ],
+      "url": "https://support.google.com/googleplay/answer/2853570?hl=en",
+      "how": "In the Google Play app, open the app's detail page, tap More, then Flag as inappropriate, choose a reason, and submit.",
+      "source_url": "https://support.google.com/googleplay/answer/2853570?hl=en",
+      "url_status": "200"
+    },
+    {
+      "id": "google-play-policy",
+      "name": "Google Play (policy violation form)",
+      "handles": [
+        "misleading-claims",
+        "privacy-misuse",
+        "impersonation",
+        "harmful-health-advice",
+        "child-safety"
+      ],
+      "url": "https://support.google.com/googleplay/android-developer/contact/policy_violation_report",
+      "how": "Fill in the Report a Policy Violation form and pick the Developer Program Policy you think the app breaks. For a refund, use the Google Play Help Center instead.",
+      "source_url": "https://support.google.com/googleplay/answer/2853570?hl=en",
+      "url_status": "200"
+    }
+  ],
+  "states": [
+    {
+      "code": "AL",
+      "name": "Alabama",
+      "office": "Office of the Attorney General, Consumer Interest Division",
+      "complaint_url": "https://www.alabamaag.gov/consumer-complaint/",
+      "phone": "1-800-392-5658 or 334-242-7335",
+      "source_url": "https://www.alabamaag.gov/consumer-complaint/",
+      "url_status": "200"
+    },
+    {
+      "code": "AK",
+      "name": "Alaska",
+      "office": "Department of Law, Consumer Protection Unit",
+      "complaint_url": "https://www.law.alaska.gov/consumer/cp_complaint.html",
+      "phone": "907-269-5200 or 1-888-576-2529",
+      "source_url": "https://www.law.alaska.gov/consumer/cp_complaint.html",
+      "url_status": "200"
+    },
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "office": "Office of the Attorney General, Consumer Protection",
+      "complaint_url": "https://www.azag.gov/complaints/consumer",
+      "phone": "602-542-5763 (Phoenix) or 520-628-6648 (Tucson)",
+      "source_url": "https://www.azag.gov/complaints/consumer",
+      "url_status": "200"
+    },
+    {
+      "code": "AR",
+      "name": "Arkansas",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://arkansasag.gov/file-a-complaint/",
+      "phone": "1-800-482-8982",
+      "source_url": "https://arkansasag.gov/file-a-complaint/",
+      "url_status": "200"
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "office": "Office of the Attorney General, Public Inquiry Unit",
+      "complaint_url": "https://oag.ca.gov/contact/consumer-complaint-against-business-or-company",
+      "phone": "1-800-952-5225 (in California) or 916-210-6276",
+      "source_url": "https://oag.ca.gov/contact",
+      "url_status": "200"
+    },
+    {
+      "code": "CO",
+      "name": "Colorado",
+      "office": "Office of the Attorney General, Consumer Protection Section",
+      "complaint_url": "https://coag.gov/file-complaint/",
+      "phone": "1-800-222-4444",
+      "source_url": "https://stopfraudcolorado.gov/",
+      "url_status": "200"
+    },
+    {
+      "code": "CT",
+      "name": "Connecticut",
+      "office": "Office of the Attorney General, Consumer Assistance Unit",
+      "complaint_url": "https://portal.ct.gov/ag/common/complaint-form-landing-page",
+      "phone": "860-808-5420",
+      "source_url": "https://portal.ct.gov/AG/Contact-the-Attorney-Generals-Office/Contact-the-Attorney-Generals-Office",
+      "url_status": "200"
+    },
+    {
+      "code": "DE",
+      "name": "Delaware",
+      "office": "Department of Justice, Consumer Protection Unit",
+      "complaint_url": "https://attorneygeneral.delaware.gov/fraud/cmu/complaint/",
+      "phone": "1-800-220-5424",
+      "source_url": "https://attorneygeneral.delaware.gov/fraud/cmu/complaint/",
+      "url_status": "200"
+    },
+    {
+      "code": "DC",
+      "name": "District of Columbia",
+      "office": "Office of the Attorney General, Office of Consumer Protection",
+      "complaint_url": "https://oag.dc.gov/consumer-protection/submit-consumer-complaint",
+      "phone": "202-442-9828",
+      "source_url": "https://oag.dc.gov/consumer-protection/submit-consumer-complaint",
+      "url_status": "200"
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "office": "Office of the Attorney General",
+      "complaint_url": "https://www.myfloridalegal.com/consumer-protection/consumer-complaint-form",
+      "phone": "1-866-966-7226 (in Florida) or 850-414-3990",
+      "source_url": "https://www.myfloridalegal.com/consumer-protection/consumer-complaint-form",
+      "url_status": "200"
+    },
+    {
+      "code": "GA",
+      "name": "Georgia",
+      "office": "Department of Law, Consumer Protection Division",
+      "complaint_url": "https://consumer.georgia.gov/form/consumer-complaint-form",
+      "phone": "404-651-8600 or 1-800-869-1123 (in Georgia)",
+      "source_url": "https://consumer.georgia.gov/form/consumer-complaint-form",
+      "url_status": "200"
+    },
+    {
+      "code": "HI",
+      "name": "Hawaii",
+      "office": "Department of Commerce and Consumer Affairs, Office of Consumer Protection",
+      "complaint_url": "https://web2.dcca.hawaii.gov/ocpcomplaint/",
+      "phone": "1-844-808-3222",
+      "source_url": "https://cca.hawaii.gov/ocp/",
+      "url_status": "200"
+    },
+    {
+      "code": "ID",
+      "name": "Idaho",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://www.ag.idaho.gov/office-resources/online-forms/",
+      "phone": "208-334-2424 or 1-800-432-3545",
+      "source_url": "https://www.ag.idaho.gov/consumer-protection/",
+      "url_status": "200"
+    },
+    {
+      "code": "IL",
+      "name": "Illinois",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://www.illinoisattorneygeneral.gov/File-A-Complaint/Consumer/",
+      "phone": "1-800-386-5438 (Chicago), 1-800-243-0618 (Springfield), 1-866-310-8398 (Spanish)",
+      "source_url": "https://www.illinoisattorneygeneral.gov/Consumer-Protection/",
+      "url_status": "200"
+    },
+    {
+      "code": "IN",
+      "name": "Indiana",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://www.in.gov/attorneygeneral/consumer-protection-division/file-a-complaint/",
+      "phone": "317-232-6330 or 1-800-382-5516",
+      "source_url": "https://www.in.gov/attorneygeneral/contact-us/",
+      "url_status": "200"
+    },
+    {
+      "code": "IA",
+      "name": "Iowa",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://www.iowaattorneygeneral.gov/for-consumers/file-a-consumer-complaint",
+      "phone": "515-281-5926 or 1-888-777-4590",
+      "source_url": "https://www.iowaattorneygeneral.gov/for-consumers/file-a-consumer-complaint",
+      "url_status": "200"
+    },
+    {
+      "code": "KS",
+      "name": "Kansas",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://www.ag.ks.gov/file-a-complaint",
+      "phone": "1-800-432-2310",
+      "source_url": "https://www.ag.ks.gov/file-a-complaint",
+      "url_status": "blocked-but-official"
+    },
+    {
+      "code": "KY",
+      "name": "Kentucky",
+      "office": "Office of the Attorney General, Office of Consumer Protection",
+      "complaint_url": "https://www.ag.ky.gov/Resources/Consumer-Resources/Consumers/Pages/Consumer-Complaints.aspx",
+      "phone": "502-696-5389",
+      "source_url": "https://www.ag.ky.gov/about/Office-Divisions/OCP/Pages/default.aspx",
+      "url_status": "200"
+    },
+    {
+      "code": "LA",
+      "name": "Louisiana",
+      "office": "Office of the Attorney General, Consumer Protection Section",
+      "complaint_url": "https://ag.louisiana.gov/ConsumerDispute",
+      "phone": "1-800-351-4889",
+      "source_url": "https://ag.louisiana.gov/ConsumerDispute",
+      "url_status": "200"
+    },
+    {
+      "code": "ME",
+      "name": "Maine",
+      "office": "Office of the Attorney General, Consumer Mediation Service",
+      "complaint_url": "https://www.maine.gov/ag/online-services/complaint-form",
+      "phone": "207-626-8849 or 1-800-436-2131 (in Maine)",
+      "source_url": "https://www.maine.gov/ag/consumer-protection/consumer-help-topics/consumer-complaints/consumer-mediation-service",
+      "url_status": "200"
+    },
+    {
+      "code": "MD",
+      "name": "Maryland",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://oag.maryland.gov/i-need-to/Pages/business-complaints.aspx",
+      "phone": "410-528-8662",
+      "source_url": "https://oag.maryland.gov/i-need-to/Pages/business-complaints.aspx",
+      "url_status": "200"
+    },
+    {
+      "code": "MA",
+      "name": "Massachusetts",
+      "office": "Office of the Attorney General, Consumer Advocacy and Response Division",
+      "complaint_url": "https://www.mass.gov/how-to/file-a-consumer-complaint",
+      "phone": "617-727-8400",
+      "source_url": "https://www.mass.gov/how-to/file-a-consumer-complaint",
+      "url_status": "blocked-but-official"
+    },
+    {
+      "code": "MI",
+      "name": "Michigan",
+      "office": "Department of Attorney General, Consumer Protection",
+      "complaint_url": "https://www.michigan.gov/ag/complaints",
+      "phone": "517-335-7599 or 1-877-765-8388 (in Michigan)",
+      "source_url": "https://www.michigan.gov/ag/complaints",
+      "url_status": "200"
+    },
+    {
+      "code": "MN",
+      "name": "Minnesota",
+      "office": "Office of the Attorney General",
+      "complaint_url": "https://www.ag.state.mn.us/Office/Complaint.asp",
+      "phone": "651-296-3353 or 1-800-657-3787",
+      "source_url": "https://www.ag.state.mn.us/Office/Complaint.asp",
+      "url_status": "200"
+    },
+    {
+      "code": "MS",
+      "name": "Mississippi",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://attorneygenerallynnfitch.com/divisions/consumer-protection/",
+      "phone": "601-359-3680",
+      "source_url": "https://attorneygenerallynnfitch.com/divisions/consumer-protection/",
+      "url_status": "200"
+    },
+    {
+      "code": "MO",
+      "name": "Missouri",
+      "office": "Office of the Attorney General, Consumer Protection",
+      "complaint_url": "https://ago.mo.gov/get-help/programs-services-from-a-z/consumer-complaints/",
+      "phone": "1-800-392-8222",
+      "source_url": "https://ago.mo.gov/get-help/programs-services-from-a-z/consumer-complaints/",
+      "url_status": "200"
+    },
+    {
+      "code": "MT",
+      "name": "Montana",
+      "office": "Department of Justice, Office of Consumer Protection",
+      "complaint_url": "https://dojmt.gov/office-of-consumer-protection/consumer-complaints/",
+      "phone": "1-800-481-6896 or 406-444-4500",
+      "source_url": "https://dojmt.gov/office-of-consumer-protection/consumer-complaints/",
+      "url_status": "blocked-but-official"
+    },
+    {
+      "code": "NE",
+      "name": "Nebraska",
+      "office": "Office of the Attorney General, Consumer Affairs Response Team",
+      "complaint_url": "https://www.nebraska.gov/apps-ago-complaints/?preSelect=CP_COMPLAINT",
+      "phone": "402-471-2785",
+      "source_url": "https://protectthegoodlife.nebraska.gov/contact-us",
+      "url_status": "200"
+    },
+    {
+      "code": "NV",
+      "name": "Nevada",
+      "office": "Office of the Attorney General, Bureau of Consumer Protection",
+      "complaint_url": "https://ag.nv.gov/Complaints/CSU_Complaints___FAQ/",
+      "phone": "702-486-3132",
+      "source_url": "https://ag.nv.gov/Contact/",
+      "url_status": "200"
+    },
+    {
+      "code": "NH",
+      "name": "New Hampshire",
+      "office": "Department of Justice, Consumer Protection and Antitrust Bureau",
+      "complaint_url": "https://www.doj.nh.gov/consumer/complaints",
+      "phone": "1-888-468-4454 or 603-271-3641",
+      "source_url": "https://www.doj.nh.gov/consumer/complaints",
+      "url_status": "blocked-but-official"
+    },
+    {
+      "code": "NJ",
+      "name": "New Jersey",
+      "office": "Division of Consumer Affairs, Office of Consumer Protection",
+      "complaint_url": "https://dca.njoag.gov/file-a-complaint/",
+      "phone": "973-504-6200",
+      "source_url": "https://dca.njoag.gov/ocp/",
+      "url_status": "200"
+    },
+    {
+      "code": "NM",
+      "name": "New Mexico",
+      "office": "Department of Justice",
+      "complaint_url": "https://secure.nmdoj.gov/ECS",
+      "phone": "505-490-4060",
+      "source_url": "https://secure.nmdoj.gov/ECS",
+      "url_status": "blocked-but-official"
+    },
+    {
+      "code": "NY",
+      "name": "New York",
+      "office": "Office of the Attorney General",
+      "complaint_url": "https://ag.ny.gov/file-complaint/consumer",
+      "phone": "1-800-771-7755",
+      "source_url": "https://ag.ny.gov/file-complaint/consumer",
+      "url_status": "200"
+    },
+    {
+      "code": "NC",
+      "name": "North Carolina",
+      "office": "Department of Justice, Consumer Protection Division",
+      "complaint_url": "https://ncdoj.gov/file-a-complaint/consumer-complaint/",
+      "phone": "1-877-566-7226 or 919-716-6000 (outside NC)",
+      "source_url": "https://ncdoj.gov/file-a-complaint/consumer-complaint/",
+      "url_status": "200"
+    },
+    {
+      "code": "ND",
+      "name": "North Dakota",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://attorneygeneral.nd.gov/consumer-resources/consumer-complaints/",
+      "phone": "701-328-3404 or 1-800-472-2600 (in ND)",
+      "source_url": "https://attorneygeneral.nd.gov/consumer-resources/consumer-complaints/",
+      "url_status": "200"
+    },
+    {
+      "code": "OH",
+      "name": "Ohio",
+      "office": "Office of the Attorney General, Consumer Protection Section",
+      "complaint_url": "https://www.ohioattorneygeneral.gov/Individuals-and-Families/Consumers/File-A-Complaint",
+      "phone": "1-800-282-0515",
+      "source_url": "https://www.ohioattorneygeneral.gov/SpecialPages/File-Complaints",
+      "url_status": "200"
+    },
+    {
+      "code": "OK",
+      "name": "Oklahoma",
+      "office": "Office of the Attorney General, Consumer Protection Unit",
+      "complaint_url": "https://oklahoma.gov/oag/complaints-tiplines/complaints/consumer.html",
+      "phone": "405-521-2029 or 1-833-681-1895",
+      "source_url": "https://oklahoma.gov/oag/about/divisions/cpu.html",
+      "url_status": "200"
+    },
+    {
+      "code": "OR",
+      "name": "Oregon",
+      "office": "Department of Justice, Consumer Protection",
+      "complaint_url": "https://www.doj.state.or.us/consumer-protection/sales-scams-fraud/report-scams-fraud/",
+      "phone": "1-877-877-9392",
+      "source_url": "https://www.doj.state.or.us/consumer-protection/sales-scams-fraud/report-scams-fraud/",
+      "url_status": "200"
+    },
+    {
+      "code": "PA",
+      "name": "Pennsylvania",
+      "office": "Office of Attorney General, Bureau of Consumer Protection",
+      "complaint_url": "https://www.attorneygeneral.gov/submit-a-complaint/consumer-en/",
+      "phone": "1-800-441-2555",
+      "source_url": "https://www.attorneygeneral.gov/contact/",
+      "url_status": "200"
+    },
+    {
+      "code": "RI",
+      "name": "Rhode Island",
+      "office": "Office of the Attorney General, Consumer Protection Unit",
+      "complaint_url": "https://riag.ri.gov/forms/consumer-complaint",
+      "phone": "401-274-4400 (prompt 1)",
+      "source_url": "https://riag.ri.gov/forms/consumer-complaint",
+      "url_status": "blocked-but-official"
+    },
+    {
+      "code": "SC",
+      "name": "South Carolina",
+      "office": "Department of Consumer Affairs",
+      "complaint_url": "https://consumer.sc.gov/consumer-resources/consumer-complaints",
+      "phone": "1-800-922-1594 (in SC) or 803-734-4200",
+      "source_url": "https://consumer.sc.gov/consumer-resources/consumer-complaints",
+      "url_status": "200"
+    },
+    {
+      "code": "SD",
+      "name": "South Dakota",
+      "office": "Office of the Attorney General, Division of Consumer Protection",
+      "complaint_url": "https://consumer.sd.gov/complaintform.aspx",
+      "phone": "1-800-300-1986 (in SD) or 605-773-4400",
+      "source_url": "https://consumer.sd.gov/complaintform.aspx",
+      "url_status": "200"
+    },
+    {
+      "code": "TN",
+      "name": "Tennessee",
+      "office": "Office of the Attorney General, Division of Consumer Affairs",
+      "complaint_url": "https://www.tn.gov/attorneygeneral/working-for-tennessee/consumer/file-a-complaint.html",
+      "phone": "615-741-4737",
+      "source_url": "https://www.tn.gov/attorneygeneral/working-for-tennessee/consumer/file-a-complaint.html",
+      "url_status": "200"
+    },
+    {
+      "code": "TX",
+      "name": "Texas",
+      "office": "Office of the Attorney General, Consumer Protection Division",
+      "complaint_url": "https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint",
+      "phone": "1-800-621-0508",
+      "source_url": "https://www.texasattorneygeneral.gov/contact-us",
+      "url_status": "200"
+    },
+    {
+      "code": "UT",
+      "name": "Utah",
+      "office": "Department of Commerce, Division of Consumer Protection",
+      "complaint_url": "https://commerce.utah.gov/dcp/complaint/",
+      "phone": "801-530-6601",
+      "source_url": "https://commerce.utah.gov/dcp/complaint/",
+      "url_status": "200"
+    },
+    {
+      "code": "VT",
+      "name": "Vermont",
+      "office": "Office of the Attorney General, Consumer Assistance Program",
+      "complaint_url": "https://ago.vermont.gov/consumer-assistance-program-complaint-form",
+      "phone": "1-800-649-2424",
+      "source_url": "https://ago.vermont.gov/consumer-assistance-program-complaint-form",
+      "url_status": "200"
+    },
+    {
+      "code": "VA",
+      "name": "Virginia",
+      "office": "Office of the Attorney General, Consumer Protection Section",
+      "complaint_url": "https://www.oag.state.va.us/consumer-protection/index.php/file-a-complaint",
+      "phone": "1-800-552-9963 (in Virginia) or 804-786-2042",
+      "source_url": "https://www.oag.state.va.us/consumer-protection/index.php/file-a-complaint",
+      "url_status": "200"
+    },
+    {
+      "code": "WA",
+      "name": "Washington",
+      "office": "Office of the Attorney General, Consumer Resource Center",
+      "complaint_url": "https://www.atg.wa.gov/file-complaint",
+      "phone": "1-800-551-4636 (in Washington) or 206-464-6684",
+      "source_url": "https://www.atg.wa.gov/file-complaint",
+      "url_status": "200"
+    },
+    {
+      "code": "WV",
+      "name": "West Virginia",
+      "office": "Office of the Attorney General, Consumer Protection and Antitrust Division",
+      "complaint_url": "https://ago.wv.gov/consumer-protection/file-complaint-consumer-protection-division",
+      "phone": "1-800-368-8808",
+      "source_url": "https://ago.wv.gov/consumer-protection/file-complaint-consumer-protection-division",
+      "url_status": "200"
+    },
+    {
+      "code": "WI",
+      "name": "Wisconsin",
+      "office": "Department of Agriculture, Trade and Consumer Protection, Bureau of Consumer Protection",
+      "complaint_url": "https://datcp.wi.gov/Pages/Programs_Services/FileConsumerComplaint.aspx",
+      "phone": "1-800-422-7128",
+      "source_url": "https://datcp.wi.gov/Pages/Programs_Services/ConsumerProtection.aspx",
+      "url_status": "200"
+    },
+    {
+      "code": "WY",
+      "name": "Wyoming",
+      "office": "Office of the Attorney General, Consumer Protection and Antitrust Unit",
+      "complaint_url": "https://ag.wyo.gov/law-office-division/consumer-protection-and-antitrust-unit/consumer-complaints",
+      "phone": "307-777-6397 or 307-777-8962",
+      "source_url": "https://ag.wyo.gov/law-office-division/consumer-protection-and-antitrust-unit",
+      "url_status": "200"
+    }
+  ]
+}

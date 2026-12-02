@@ -1,0 +1,2633 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style><title>HAPI: Health App Privacy Index</title>
+<meta name="description" content="Four tools for reading health app privacy policies that HIPAA doesn't cover, and for the FTC and state regulators who enforce them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap">
+<style>
+/* Layout: a white page under a black band of folder tabs. On it: a programme card, a ledger of what
+   patients want, the tools on a sheet, the back of a postcard. Each tool is its own paper: a receipt,
+   a statute page, report slips, index cards. One light palette for every viewer, at the user's request. */
+:root {
+  --band: #0a0a0a;
+  --band-ink: #f1f1ef;
+  --tab: #2e2b28;
+  --ground: #ffffff;
+  --surface: #e7e7e4;
+  --paper: #f1f1ef;
+  --ink: #0a0a0a;
+  --soft: #4f4b45;
+  --line: #a9a39a;
+  --accent: #256f82;
+  --accent-ink: #ffffff;
+  /* the state map: one teal ramp, light to dark */
+  --map-1: #8bbccb;
+  --map-2: #4d8ea2;
+  --map-3: #1c5566;
+  --ok: #276338;
+  --warn: #7a5600;
+  --alert: #a12a1e;
+  --slip: #f8e1dc;
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --text: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  /* five type steps */
+  --s-small: 1rem;
+  --s-body: 1.125rem;
+  --s-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --s-head: clamp(2.5rem, 4.6vw, 4.5rem);
+  --s-huge: clamp(4.5rem, 2rem + 6vw, 7.5rem);
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* shaped paper edges, drawn as SVG masks */
+  color-scheme: light;
+  --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpolygon points='0,10 8,0 16,10'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--s-body)/1.55 var(--text); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--band); }
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  max-width: 78rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---- Band and folder tabs ---- */
+.site { background: var(--band); color: var(--band-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.site .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 2rem; padding-block: 1.1rem 0; }
+/* The wordmark: HAPI over a smile, with the full name beside it. */
+.brand {
+  display: flex; align-items: center; gap: .75rem;
+  color: var(--band-ink); text-decoration: none; padding-bottom: .9rem;
+}
+.brand-mark {
+  display: grid;
+  font: 800 clamp(1.9rem, 1.55rem + 1vw, 2.4rem)/.85 var(--display); font-stretch: 62%; letter-spacing: .03em;
+}
+.smile {
+  display: block; width: 100%; height: .3em; margin-top: .1em; overflow: visible;
+  fill: none; stroke: var(--band-ink); stroke-width: .12em; stroke-linecap: round; vector-effect: non-scaling-stroke;
+}
+.brand-name { font: 700 var(--s-small)/1.1 var(--text); font-stretch: 85%; }
+.brand-name > span { display: block; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.tabs a {
+  flex: none; display: block; padding: .6rem .9rem .55rem; border-radius: 6px 6px 0 0;
+  background: var(--tab); color: var(--band-ink); text-decoration: none;
+  font: 700 var(--s-small)/1.1 var(--text); font-stretch: 85%;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.tabs a:hover { background: color-mix(in srgb, var(--tab) 70%, var(--ground)); transform: translateY(-2px); }
+.tabs a[aria-current="page"] { background: var(--ground); color: var(--ink); transform: none; }
+@media (max-width: 720px) {
+  .tabs { flex-wrap: wrap; overflow: visible; }
+  .tabs a { padding: .5rem .65rem .45rem; }
+  .brand { padding-bottom: .4rem; }
+}
+
+.view { min-width: 0; }
+.view:not(.home) { padding-block: 3rem 5rem; }
+
+/* ---- Type ---- */
+h1, h2, .display {
+  font-family: var(--display); font-stretch: 62%; font-weight: 800;
+  line-height: 1; letter-spacing: -.01em; text-wrap: balance; margin: 0;
+}
+h1 { font-size: var(--s-head); margin-bottom: 1.25rem; max-width: 16ch; overflow-wrap: break-word; }
+h2 { font-size: var(--s-head); margin: 5rem 0 1.25rem; }
+.view:not(.home) h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); }
+h3 { font: 700 var(--s-body)/1.3 var(--text); margin: 0 0 .3rem; text-wrap: balance; }
+h4 { font: 700 var(--s-body)/1.3 var(--text); margin: 1rem 0 .25rem; }
+p { margin: 0 0 1rem; max-width: 65ch; }
+a { color: var(--accent); text-underline-offset: .15em; text-decoration-thickness: 1px; transition: text-underline-offset .2s, color .2s; }
+a:hover { text-underline-offset: .3em; }
+.lede { font-size: var(--s-lead); line-height: 1.4; max-width: 40rem; }
+.hint { color: var(--soft); font-size: var(--s-small); }
+.small { font-size: var(--s-small); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1:focus, h2:focus { outline: none; }
+.foot-note { margin-top: 4rem; }
+.about { max-width: 46rem; margin-top: 2.5rem; }
+.about section { margin-bottom: 3rem; }
+.view:not(.home) .about h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); margin: 0 0 1rem; }
+.about li { margin-bottom: .6rem; }
+.refs { padding-left: 1.4rem; }
+.refs li { font-size: var(--s-small); }
+
+/* ---- Forms and buttons: square, flat, one fill each ---- */
+fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+legend { font-weight: 700; margin-bottom: .45rem; padding: 0; }
+.choice { display: flex; gap: .6rem; align-items: flex-start; margin: .35rem 0; }
+.choice input { margin-top: .35rem; flex: none; accent-color: var(--accent); }
+label.field { display: block; font-weight: 700; margin: 1rem 0 .3rem; }
+input[type=text], input[type=search], select, textarea {
+  font: inherit; width: 100%; max-width: 44rem; padding: .6rem .7rem;
+  border: 2px solid var(--line); border-radius: 0; background: var(--paper); color: var(--ink);
+  transition: border-color .2s;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible { border-color: var(--accent); }
+textarea { min-height: 6rem; resize: vertical; }
+button, .button {
+  display: inline-block; font: 700 var(--s-body)/1.2 var(--text); padding: .75rem 1.15rem; border-radius: 0; cursor: pointer;
+  border: 0; background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: background-color .2s, transform .15s var(--ease);
+}
+button:hover, .button:hover { background: color-mix(in srgb, var(--surface) 82%, var(--ink)); }
+button:active, .button:active { transform: translateY(2px) scale(.98); }
+button.primary, .button.primary { background: var(--accent); color: var(--accent-ink); }
+button.primary:hover, .button.primary:hover { background: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
+button.link { padding: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: .15em; font-weight: 600; }
+button.link:hover { background: none; text-underline-offset: .3em; }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1rem; align-items: center; }
+
+.busy { color: var(--soft); }
+.busy::before { content: ""; display: inline-block; width: .7em; height: .7em; margin-right: .5em; border: 3px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -.05em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { color: var(--alert); }
+.problem { border-left: 6px solid var(--alert); background: var(--paper); padding: .75rem 1rem; margin: 1rem 0; max-width: 44rem; }
+.problem p { margin: 0 0 .5rem; }
+.problem > :last-child { margin-bottom: 0; }
+blockquote { margin: .5rem 0; padding: .6rem .85rem; background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: var(--s-body); max-width: 42rem; }
+.out { margin-top: 1rem; }
+.out:empty { display: none; }
+
+table { border-collapse: collapse; width: 100%; font-size: var(--s-small); }
+th, td { text-align: left; vertical-align: top; padding: .6rem .5rem; border-bottom: 1px solid var(--line); }
+thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.receipt, .card, .routes > li, .regime, .problem, td, .found li { overflow-wrap: break-word; }
+
+/* ======================== HOME ======================== */
+
+/* ---- Front: what the site does, find your app, an example ---- */
+.front { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5rem); }
+.front .front-h { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1rem; }
+.front-lede { font-size: var(--s-lead); line-height: 1.4; max-width: 36rem; margin: 0 0 2rem; }
+.finder label { display: block; font-weight: 700; margin-bottom: .5rem; }
+.finder-row { display: flex; gap: .5rem; max-width: 36rem; }
+.finder-row input { flex: 1 1 auto; min-width: 0; font-size: var(--s-lead); }
+.finder-row button { flex: none; white-space: nowrap; }
+.finder-try { margin: .75rem 0 0; font-size: var(--s-small); color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; }
+.finder-try button.link { font-size: inherit; }
+.finder-out { margin-top: .75rem; }
+.finder-out:empty { display: none; }
+.finder-out p { margin: 0 0 .4rem; }
+.finder-hits { margin: 0; padding-left: 1.1rem; columns: 2; }
+.front-alt { margin: 1.75rem 0 0; }
+.sample { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; }
+.sample h2 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .3rem; }
+.sample-meta { margin: 0 0 1rem; font-size: var(--s-small); color: var(--soft); }
+.sample ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .35rem; }
+.sample li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .55rem .7rem; background: var(--ground); font-size: var(--s-small); line-height: 1.35; }
+.sample li .stamp { font-size: var(--s-small); border-width: 2px; padding: .25rem .4rem .2rem; white-space: nowrap; }
+
+/* ---- What apps can do, how to use the site ---- */
+.tasks { padding-block: clamp(3rem, 6vw, 4.5rem); }
+.tasks h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.75rem; }
+.examples { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem); }
+.examples h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.75rem); line-height: .95; max-width: 22ch; margin: 0 0 1.25rem; }
+.example-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 4vw, 3.5rem); }
+.example-list li { display: grid; gap: .5rem; align-content: start; }
+.example-list h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
+.example-list p { margin: 0; }
+.example-list a { justify-self: start; font-size: var(--s-small); font-weight: 600; }
+.examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
+.example-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.promises { padding-top: clamp(2.5rem, 4vw, 3rem); }
+.promises h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.25rem; }
+.promises .examples-intro { margin-bottom: 1.25rem; }
+.promises-lead { max-width: 44rem; margin: 0 0 2.25rem; }
+@media (max-width: 1100px) { .example-list.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .example-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .example-list, .example-list.four { grid-template-columns: minmax(0, 1fr); } }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(2rem, 4vw, 3.5rem); }
+/* Heading, text and button share rows across the three steps, so the buttons line up. */
+.steps li { border-top: 4px solid var(--ink); padding-top: 1rem; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .7rem; align-content: start; }
+.steps h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
+.steps li > p { margin: 0; }
+.steps .button { justify-self: start; }
+.next { font-size: var(--s-lead); margin: 3.5rem 0 0; padding-top: 1rem; border-top: 4px solid var(--ink); max-width: 46rem; }
+@media (max-width: 860px) {
+  .front { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .finder-row { flex-direction: column; }
+  .finder-hits { columns: 1; }
+}
+
+/* ---- Hero: the programme card ---- */
+.hero {
+  position: relative; overflow: hidden; background: var(--ground);
+  display: grid; place-items: center; padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0;
+}
+.hero-card {
+  position: relative; width: min(100%, 54rem); min-height: min(46svh, 440px);
+  background: var(--paper); color: var(--ink); padding: clamp(1.25rem, 3vw, 2.25rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 1.75rem 2.5rem;
+}
+.card-title { grid-column: 1 / -1; font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.25rem); line-height: .95; max-width: 16ch; margin: 0; text-wrap: balance; }
+.card-facts { margin: 0; display: grid; gap: .3rem; align-self: end; }
+.card-line { align-self: end; }
+.card-foot { grid-column: 1 / -1; }
+.card-facts { gap: .9rem; }
+.card-facts div { display: grid; grid-template-columns: 1.5em 1fr; gap: .75rem; align-items: baseline; }
+.card-facts dt { font: 800 var(--s-lead)/1 var(--display); font-stretch: 62%; font-variant-numeric: tabular-nums; }
+.card-facts dd { margin: 0; font-size: var(--s-body); line-height: 1.4; }
+.card-line { font-size: var(--s-lead); line-height: 1.3; max-width: 30ch; margin: 0; }
+.card-foot { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem 1.5rem; align-items: end; }
+.card-credit { font-size: var(--s-small); color: var(--soft); margin: 0; max-width: 32ch; }
+.card-link { justify-self: end; font-weight: 700; }
+@media (max-width: 760px) {
+  .hero { padding-block: 1.5rem 0; }
+  .hero-card { min-height: 0; grid-template-columns: minmax(0, 1fr); }
+  .card-title { font-size: clamp(2.4rem, 11vw, 3.25rem); }
+  .card-foot { grid-template-columns: 1fr; }
+  .card-foot .button { order: -1; text-align: center; }
+  .card-link { justify-self: start; }
+}
+
+/* ---- Intro: title, note, facts row ---- */
+.intro { padding-block: clamp(5rem, 10vw, 9rem) clamp(4rem, 8vw, 7.5rem); }
+.intro-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.5rem; align-items: end; }
+.intro-h { grid-column: 1 / span 7; font-weight: 300; font-size: var(--s-head); margin: 0; }
+.intro-note { grid-column: 9 / span 4; }
+.intro-note p { font-size: var(--s-body); margin: 0 0 .6rem; }
+.intro-note p:last-child { margin: 0; }
+.case-note { color: var(--soft); }
+.facts-row { display: flex; justify-content: space-between; gap: 2rem; margin-top: clamp(4rem, 8vw, 7.5rem); }
+.fact { flex: 1 1 0; min-width: 0; max-width: 20rem; }
+.fact-big { font: 300 var(--s-head)/.9 var(--display); font-stretch: 62%; margin: 0 0 .6rem; font-variant-numeric: tabular-nums; }
+.fact-small { font-size: var(--s-small); color: var(--soft); margin: 0; }
+.fact-small strong { color: var(--ink); }
+/* The brief's problems, one block each */
+.flaw { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.intro .flaw:first-child { margin-top: 0; }
+.flaw-h { font: 800 clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem)/1.05 var(--display); font-stretch: 62%; margin: 0 0 1rem; max-width: 30ch; }
+.flaw-lede { font-size: var(--s-body); max-width: 44rem; margin: 0; }
+.flaw .facts-row { margin-top: clamp(2rem, 4vw, 3rem); justify-content: flex-start; gap: 2rem clamp(2rem, 5vw, 4.5rem); }
+.flaw .cases { margin-top: clamp(3rem, 6vw, 4.5rem); }
+@media (max-width: 560px) { .flaw .facts-row { grid-template-columns: minmax(0, 1fr); } }
+/* The four FTC-case apps, as small receipts filled from the library */
+.cases { margin-top: clamp(4rem, 8vw, 6.5rem); }
+.cases-h { font: 800 var(--s-lead)/1.05 var(--display); font-stretch: 62%; margin: 0 0 1.5rem; max-width: 40ch; }
+.case-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.mini { position: relative; background: var(--paper); padding: 1.25rem 1.1rem 1.1rem; margin-top: 10px; display: grid; gap: .55rem; align-content: start; }
+.mini::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; background: var(--paper);
+  -webkit-mask: var(--zigzag) repeat-x 0 100% / 16px 10px; mask: var(--zigzag) repeat-x 0 100% / 16px 10px; }
+.mini h4 { font: 800 var(--s-lead)/1 var(--display); font-stretch: 62%; margin: 0; }
+.mini p { margin: 0; font-size: var(--s-small); }
+.mini .mini-total { font: 800 var(--s-lead)/1 var(--display); font-stretch: 62%; border-top: 4px solid var(--ink); padding-top: .5rem; }
+.mini .mini-grade { font-weight: 700; }
+.mini button.link { justify-self: start; font-size: var(--s-small); }
+figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; max-width: 40ch; }
+@media (max-width: 860px) {
+  .intro-top { grid-template-columns: 1fr; }
+  .intro-h, .intro-note { grid-column: 1; }
+  .intro-h { font-size: clamp(3rem, 14vw, 4.5rem); }
+  .facts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
+  .fact-big { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .case-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---- Tools based on the recommendations ---- */
+.sheet-band { position: relative; background: var(--surface); padding: clamp(4rem, 9vw, 8rem) var(--gutter); overflow: hidden; }
+.sheet {
+  position: relative; width: min(100%, 72rem); margin: 0 auto; background: var(--ground); color: var(--ink);
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 4vw, 4rem);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); align-items: start;
+}
+.sheet h2 { grid-column: 1 / -1; margin: 0; font-size: var(--s-head); max-width: 22ch; }
+.ledger-source { font-size: var(--s-small); color: var(--soft); margin: 0; max-width: 40ch; justify-self: end; }
+.grade { margin: .75rem 0 .5rem; padding: .6rem .8rem; background: var(--surface); max-width: 42rem; }
+.grade strong { font-weight: 800; }
+.grade.over strong { color: var(--alert); }
+.ftc { margin-top: 1rem; font-size: var(--s-small); }
+.ftc > p { font-weight: 700; margin: 0 0 .3rem; }
+.ftc ul { margin: 0; padding-left: 1.1rem; }
+.group { margin: 0; min-width: 0; }
+.group p { margin: 0; }
+.group h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .75rem; }
+.group h3 a { color: var(--ink); text-decoration: none; transition: color .2s; }
+.group h3 a:hover { color: var(--accent); }
+.try { margin-top: 1.25rem; background: var(--paper); padding: 1rem; }
+.tool-link { margin-top: 1.25rem; border-top: 4px solid var(--ink); padding-top: .75rem; }
+.tool-link h4 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .4rem; }
+.tool-link h4 a { color: var(--ink); }
+.tool-link h4 a:hover { color: var(--accent); }
+.try label { display: block; font-weight: 700; margin-bottom: .4rem; }
+.try select { max-width: 100%; }
+.try-out { margin: .75rem 0 0; }
+.try-out:empty { display: none; }
+@media (max-width: 760px) {
+  .sheet-band { padding-inline: 10px; }
+  .sheet { padding: 2.5rem 1.5rem; grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+}
+
+/* ---- Ledger: figures aligned in a column, heading held while they pass ---- */
+.ledger { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; align-items: start; padding-block: clamp(4rem, 7vw, 6rem); }
+.ledger-h { position: sticky; top: 24vh; margin: 0; font-size: var(--s-head); }
+.ledger-h span { display: block; }
+.ledger-h .soft { color: var(--soft); }
+.ledger-rows { display: grid; gap: 1.75rem; }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.5rem; align-items: baseline; }
+.fig { font: 300 var(--s-huge)/1 var(--display); font-stretch: 62%; font-variant-numeric: tabular-nums lining-nums; text-align: right; margin: 0; }
+.cap { font-size: var(--s-body); margin: 0; max-width: 24ch; }
+@media (max-width: 860px) {
+  .ledger { grid-template-columns: 1fr; }
+  .ledger-h { position: static; font-size: clamp(2.2rem, 10vw, 3rem); }
+  .row { grid-template-columns: 52% 1fr; }
+  .fig { font-size: 15vw; }
+  .cap { font-size: var(--s-small); }
+}
+
+/* ---- Footer: the back of the postcard ---- */
+.foot { background: var(--surface); color: var(--ink); padding-block: 4rem 3rem; }
+.postcard {
+  position: relative; background: var(--ground); margin-inline: 4%; padding: clamp(2rem, 4vw, 3.5rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem);
+}
+.pc-message .pc-sign { font: 800 clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem)/1 var(--display); font-stretch: 62%; margin: 0 0 1.25rem; }
+.pc-message p { font-size: var(--s-body); }
+.pc-address { align-content: start; }
+.pc-address ul { list-style: none; margin: 0; padding: 4.5rem 0 0; display: grid; gap: .75rem; font-size: var(--s-lead); }
+.pc-imprint { grid-column: 1 / -1; text-align: center; font-size: var(--s-small); color: var(--soft); margin: 1rem auto 0; max-width: 70ch; }
+@media (max-width: 760px) {
+  .postcard { grid-template-columns: 1fr; margin-inline: 0; }
+  .pc-address ul { padding-top: 0; font-size: var(--s-body); }
+}
+
+/* ======================== TOOLS ======================== */
+
+.tool-head { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) {
+}
+
+/* ---- Receipt (What did I agree to?) ---- */
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 4rem; max-width: 64rem; }
+.path { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; display: grid; grid-template-rows: auto 1fr auto; gap: .9rem; }
+.view:not(.home) .path h2 { margin: 0; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); }
+.path p { margin: 0; }
+.path button { justify-self: start; }
+@media (max-width: 720px) { .paths { grid-template-columns: minmax(0, 1fr); } }
+.lib-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, .9fr); gap: 0 1rem; align-items: end; max-width: 56rem; margin-bottom: 1.25rem; }
+.lib-tools .hint { margin: 0 0 .9rem; }
+@media (max-width: 640px) { .lib-tools { grid-template-columns: minmax(0, 1fr); } }
+.library { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+.library button { text-align: left; font-weight: 400; background: var(--paper); display: grid; align-content: start; gap: .15rem; padding: .9rem 1rem; transition: background-color .2s, transform .2s var(--ease); }
+.library button:hover { transform: translateY(-3px); background: var(--paper); }
+.library button strong { font: 800 var(--s-lead)/1 var(--display); font-stretch: 62%; }
+.library button span { font-size: var(--s-small); color: var(--soft); }
+.library button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.library button[aria-pressed="true"] span { color: color-mix(in srgb, var(--paper) 75%, transparent); }
+
+.receipt-wrap { margin: 2.5rem 0 1rem; }
+.receipt { position: relative; background: var(--paper); max-width: 36rem; padding: 1.75rem 1.5rem 1.5rem; margin: 12px 0; }
+.receipt::before, .receipt::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 10px; background: var(--paper);
+  -webkit-mask: var(--zigzag) repeat-x 0 100% / 16px 10px; mask: var(--zigzag) repeat-x 0 100% / 16px 10px;
+}
+.receipt::before { top: -10px; }
+.receipt::after { bottom: -10px; transform: rotate(180deg); }
+.receipt .meta { font-size: var(--s-small); color: var(--soft); margin-bottom: .4rem; }
+.item { border-top: 4px dotted color-mix(in srgb, var(--ink) 22%, transparent); padding: 1rem 0; }
+.item-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1rem; }
+.item-head h3 { flex: 1 1 14rem; margin: 0; }
+.leader { display: none; }
+.stamp {
+  flex: none; display: inline-block; font: 800 var(--s-body)/1 var(--display); font-stretch: 75%;
+  padding: .35rem .5rem .3rem; border: 3px solid currentColor;
+}
+.stamp.yes { color: var(--ok); }
+.stamp.some-states { color: var(--warn); }
+.stamp.no { color: var(--alert); }
+.stamp.unclear { color: var(--soft); }
+.item > p { margin: .5rem 0; }
+.how ol { margin: .25rem 0 .4rem; padding-left: 1.2rem; }
+.total { border-top: 4px solid var(--ink); padding-top: .85rem; margin: .25rem 0 0; font-size: var(--s-lead); line-height: 1.35; max-width: 42rem; }
+.total strong { font-weight: 800; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; max-width: 56rem; margin-bottom: 1rem; }
+.picks select { width: 100%; }
+.drop { border: 4px dotted var(--line); padding: 1.5rem 1rem; text-align: center; max-width: 44rem; background: var(--paper); transition: background-color .2s; }
+.drop.over { border-color: var(--accent); background: var(--surface); }
+.drop p { margin: 0 auto .5rem; }
+.drop input[type=file] { margin: .4rem auto 0; max-width: 100%; }
+.found h4 { margin-top: 1.25rem; }
+.found ul { margin: 0; padding-left: 1.2rem; max-width: 44rem; }
+
+/* ---- Statute page (Is this service regulated?) ---- */
+.verdict { margin-top: 3rem; }
+.verdict > h3 { font: 800 var(--s-head)/1 var(--display); font-stretch: 62%; margin-bottom: 1rem; }
+.regime { padding: 1.25rem 0 1.75rem; display: grid; gap: .5rem 2rem; grid-template-columns: minmax(0, 1fr); }
+.regime + .regime { margin-top: .5rem; }
+@media (min-width: 860px) { .regime { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } }
+.regime h4 { font-size: var(--s-lead); line-height: 1.2; margin: 0 0 .4rem; }
+.regime ul { margin: .2rem 0 .6rem; padding-left: 1.2rem; }
+.regime .margin { font-size: var(--s-small); background: var(--paper); padding: 1rem 1.1rem; align-self: start; }
+.regime .margin p { margin: 0 0 .6rem; }
+.regime .margin > :last-child { margin: 0; }
+.suggested { font-weight: 400; color: var(--accent); font-size: var(--s-small); margin-left: .4rem; }
+
+/* ---- Carbon copies (Report a harmful app) ---- */
+.slip {
+  background: var(--slip); padding: 1.25rem 1.35rem 1.35rem; margin: 2.5rem 0 3rem; max-width: 56rem;
+  border-bottom: 4px dotted color-mix(in srgb, var(--alert) 55%, transparent);
+}
+.slip h2 { margin: 0 0 .7rem; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); color: var(--alert); }
+.slip ul { margin: 0; padding-left: 1.1rem; }
+.slip li { margin: .35rem 0; }
+.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 56rem; }
+.routes > li { background: var(--paper); padding: 1.1rem 1.25rem 1.2rem; }
+.routes h3 { font-size: var(--s-lead); line-height: 1.2; }
+.routes p { margin: .4rem 0; }
+.routes ul { padding-left: 1.1rem; margin: .3rem 0; }
+.after { font-size: var(--s-small); color: var(--soft); }
+.packet {
+  white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 1.1rem 1.25rem; max-width: 56rem;
+  font: var(--s-body)/1.55 var(--text); border-left: 6px solid var(--ink); margin: 1.25rem 0 0;
+}
+
+/* ---- Card catalog (Expert network) ---- */
+.exp-layout { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 980px) { .exp-layout { grid-template-columns: minmax(0, 1fr) 20rem; align-items: start; } .panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1rem); } }
+.filter-row { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.tag-grid { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); font-size: var(--s-small); }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+.card { position: relative; background: var(--paper); padding: 1.25rem 1.2rem 1.4rem; min-width: 0; }
+.card h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: .25rem 0 .6rem; }
+.card .meta { font-size: var(--s-small); color: var(--soft); }
+.card ul { padding-left: 1.1rem; margin: .2rem 0 .6rem; font-size: var(--s-small); }
+.conflict { color: var(--warn); font-size: var(--s-small); }
+.panel { background: var(--surface); padding: 1.2rem 1.25rem; }
+.panel h2 { margin-top: 0; }
+.coverage { list-style: none; padding: 0; margin: .5rem 0 1rem; display: grid; gap: .35rem; }
+.coverage li.gap { color: var(--alert); font-weight: 700; }
+
+/* ======================== MOTION: feedback only ======================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (max-width: 520px) { .case-row { grid-template-columns: 1fr; } }
+
+/* ---- Tap targets: at least 24 px everywhere (WCAG 2.2), about 44 px on phones and touch screens ---- */
+button.link { padding-block: .2rem; }
+.choice { min-height: 24px; }
+@media (max-width: 760px), (pointer: coarse) {
+  .brand { display: inline-flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .tabs a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
+  .pc-address ul { gap: 0; }
+  .pc-address a, .tool-link h4 a, .receipt .meta a, .next a, .ftc a, .how a, .example-list a, .routes a { display: inline-flex; align-items: center; min-height: 44px; }
+  button.link { min-height: 44px; display: inline-flex; align-items: center; }
+  .finder-try { gap: 0 .6rem; }
+  .finder-try button.link { min-width: 44px; justify-content: flex-start; }
+  [data-view=experts] .actions a, [data-view=experts] li > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .choice { min-height: 44px; align-items: center; margin: 0; }
+  .choice input { margin-top: 0; width: 1.25rem; height: 1.25rem; }
+  .choice label { padding-block: .6rem; flex: 1; }
+  input[type=file] { min-height: 44px; }
+}
+
+/* ---- One app's page ---- */
+.back { margin: 0 0 1rem; font-weight: 600; }
+.todo { margin: 1rem 0 .5rem; padding: 1rem 1.1rem 1.1rem; background: var(--ground); }
+.todo h3 { font: 650 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .5rem; }
+.todo-item { margin-top: 1rem; }
+.todo-item h4 { margin: 0 0 .3rem; }
+.todo-item ol { margin: 0 0 .3rem; padding-left: 1.2rem; }
+.todo-note { margin: 1.25rem 0 0; font-size: var(--s-small); }
+.how-note { margin: .3rem 0; font-size: var(--s-small); }
+.law-status { margin: .5rem 0 0; }
+.app-next { margin-top: 2.5rem; max-width: 36rem; }
+.app-next h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); margin: 0 0 .75rem; }
+.app-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; font-size: var(--s-lead); }
+@media (max-width: 760px), (pointer: coarse) {
+  .back a, .app-next a, .todo a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+
+/* ---- Regulators: the library download ---- */
+.exp-data-text { max-width: 46rem; }
+.exp-data-go { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.exp-data-go .hint { margin: 0; }
+
+/* ---- Know your rights: laws by state ---- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.map-layout { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); gap: 2rem clamp(2rem, 4vw, 3.5rem); align-items: start; }
+.map-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 2px; margin-bottom: 1.5rem; }
+.map-grid > p { grid-column: 1 / -1; }
+button.tile { aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; display: grid; place-items: center; font: 700 clamp(.7rem, .45rem + .8vw, 1rem)/1 var(--text); letter-spacing: .02em; }
+.l0 { background: var(--surface); color: var(--ink); }
+.l1 { background: var(--map-1); color: var(--ink); }
+.l2 { background: var(--map-2); color: var(--ink); }
+.l3 { background: var(--map-3); color: var(--accent-ink); }
+button.tile.l0:hover { background: color-mix(in srgb, var(--surface) 80%, var(--ink)); }
+button.tile.l1:hover { background: color-mix(in srgb, var(--map-1) 80%, var(--ink)); }
+button.tile.l2:hover { background: color-mix(in srgb, var(--map-2) 80%, var(--ink)); }
+button.tile.l3:hover { background: color-mix(in srgb, var(--map-3) 80%, var(--ink)); }
+button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset: -4px; }
+.map-side select { width: 100%; max-width: 24rem; }
+.map-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.map-key li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .3rem .85rem; align-items: start; }
+.map-key .key-states { grid-column: 2; font-size: var(--s-small); color: var(--soft); }
+.swatch { display: inline-block; width: 1.75rem; height: 1.75rem; flex: none; }
+.map-key .swatch { grid-row: span 2; }
+#map-note { margin-top: 1.5rem; }
+.map-state { margin-top: 2.5rem; background: var(--paper); padding: clamp(1.25rem, 3vw, 2rem); max-width: 56rem; }
+.map-state h3 { font: 800 clamp(2rem, 1.4rem + 2vw, 3rem)/1 var(--display); font-stretch: 62%; margin: 0 0 .6rem; }
+.map-state h4 { font: 800 var(--s-lead)/1.15 var(--display); font-stretch: 62%; margin: 2rem 0 .5rem; }
+.map-level { display: flex; align-items: center; gap: .75rem; font-weight: 700; margin: 0 0 .5rem; }
+.map-level .swatch { width: 1.25rem; height: 1.25rem; }
+.map-law p, .map-state p { max-width: 46rem; }
+.map-law > h4:first-child { margin-top: 2rem; }
+.map-sub { font-weight: 700; margin-bottom: .3rem; }
+.map-law ul { margin-top: 0; }
+.map-links { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: .75rem; }
+.next + .page-end { margin-top: 1.5rem; }
+@media (max-width: 860px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px), (pointer: coarse) {
+  .map-links a, .map-state .cites a, .map-state li a, .map-complain a, .front-alt a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ---- Report: the laws under each problem ---- */
+#rep-categories .choice > div { min-width: 0; }
+.cat-laws { margin: .15rem 0 .4rem; font-size: var(--s-small); color: var(--soft); max-width: 44rem; }
+.cat-laws:empty { display: none; }
+@media (max-width: 760px), (pointer: coarse) { #rep-categories .choice { align-items: flex-start; } #rep-categories .choice input { margin-top: .75rem; } }
+.formula { font-weight: 700; max-width: 44rem; margin: 1rem 0; padding: .6rem .8rem; background: var(--paper); }
+
+/* An outside link the viewer blocked: its address, ready to copy. */
+.blocked-link { display: block; margin: .35rem 0 .5rem; font-size: var(--s-small); color: var(--ink); }
+.blocked-link .url { user-select: all; overflow-wrap: anywhere; font-weight: 600; }
+.blocked-link button { min-height: 44px; }
+
+/* Home: the headline and the app search read as one block, so the gap between them is small. */
+.home > .examples:first-child { padding-bottom: 0; }
+.home > .examples:first-child .examples-intro { margin-bottom: 0; }
+.home > .examples:first-child + .front { padding-top: clamp(1.75rem, 3vw, 2.5rem); }
+
+</style>
+</head><body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="brand-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span><span class="brand-name"><span>Health App</span> <span>Privacy Index</span></span></a>
+    <nav class="tabs" aria-label="Tools">
+      <a href="#policies" data-tab="policies">Privacy policies</a>
+      <a href="#regulated" data-tab="regulated">Laws</a>
+      <a href="#report" data-tab="report">File a complaint</a>
+      <a href="#experts" data-tab="experts">Data and research groups</a>
+      <a href="#about" data-tab="about">Methods and sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="view home" data-view="home" aria-labelledby="home-h">
+  <section class="examples wrap" aria-labelledby="home-h">
+    <h1 id="home-h" tabindex="-1">What health apps can do with your data</h1>
+    <p class="examples-intro">HIPAA doesn't cover most health apps you download yourself. What they can do with your data depends on their own privacy policy, state law and the FTC Act.</p>
+  </section>
+
+  <section class="front wrap" aria-labelledby="check-h">
+    <div class="front-main">
+      <h2 id="check-h" class="front-h">Find an app's privacy summary</h2>
+      <form class="finder" id="home-find-form" role="search" novalidate>
+        <label for="home-find">App name</label>
+        <div class="finder-row">
+          <input type="search" id="home-find" list="home-apps" autocomplete="off" placeholder="For example, Flo">
+          <button type="submit" class="primary">Look it up</button>
+        </div>
+        <datalist id="home-apps"></datalist>
+        <p class="finder-try" id="home-try"></p>
+        <div class="finder-out" id="home-find-out" aria-live="polite"></div>
+      </form>
+      <p class="front-alt">For an app not in the library, <a href="#policies" data-go="pol-live-h">check its policy</a> from a file or pasted text.</p>
+    </div>
+    <aside class="sample" id="home-sample" aria-labelledby="sample-h">
+      <h2 id="sample-h">Privacy options in Flo</h2>
+      <p class="sample-meta">Loading Flo's summary...</p>
+    </aside>
+  </section>
+
+  <section class="tasks wrap" aria-labelledby="tasks-h">
+    <h2 id="tasks-h">How to use this site</h2>
+    <ol class="steps">
+      <li>
+        <h3>1. Review our privacy policy library</h3>
+        <p>Our library summarizes the privacy policies of <span id="home-lib-n">100</span> health apps and shows where you can opt out. For any other app, you can upload or paste its policy to see its reading level and the sentences about personal data.</p>
+        <a class="button primary" href="#policies">Search policies</a>
+      </li>
+      <li>
+        <h3>2. Identify the laws that protect you</h3>
+        <p>Pick your state on our map to see its health privacy laws, your rights under them and where to complain.</p>
+        <a class="button" href="#regulated">See laws by state</a>
+      </li>
+      <li>
+        <h3>3. File a complaint with the right agency</h3>
+        <p>Answer a few questions about the app. We show which laws likely cover it, the agencies to contact, best fit first, and a draft you can paste into their forms.</p>
+        <a class="button" href="#report">File a complaint</a>
+      </li>
+    </ol>
+  </section>
+
+  <section class="examples wrap" aria-labelledby="allow-h">
+    <h2 id="allow-h">What some policies allow</h2>
+    <ul class="example-list four">
+      <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
+      <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
+      <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
+      <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
+    </ul>
+  </section>
+
+  <section class="examples promises wrap" aria-labelledby="promises-h">
+    <h2 id="promises-h">Apps accused of breaking their privacy promises</h2>
+    <p class="examples-intro">Apps do not always do what their privacy policies say. In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. Store labels miss things too: in a <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a>, 81% left data they collect or share off their Google Play "Data safety" label.</p>
+    <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
+    <ul class="example-list">
+      <li><h3>Flo</h3><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>GoodRx</h3><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>BetterHelp</h3><p>The FTC alleged in 2023 that BetterHelp promised during signup to use health data only for purposes such as counseling, then gave email addresses and health questionnaire answers to Facebook, Snapchat, Criteo and Pinterest for advertising. BetterHelp paid $7.8 million for partial refunds.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>Premom</h3><p>The FTC alleged in 2023 that Premom's privacy policies promised not to share health data without consent, then the app sent health data to AppsFlyer and Google and precise location data to two China-based firms. Its maker paid a $100,000 civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>Cerebral</h3><p>The FTC alleged in 2024 that Cerebral told users their data would be kept confidential, then gave data on nearly 3.2 million people, including medical histories, to LinkedIn, Snapchat, TikTok and others through tracking tools. The settlement bars Cerebral from using health data for most advertising.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>Monument</h3><p>The FTC alleged in 2024 that Monument, an online alcohol addiction treatment service, promised "100% confidential" care, then told Meta, Google and other ad platforms which users had signed up for treatment. A $2.5 million civil penalty was suspended because the company could not pay.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+    </ul>
+  </section>
+
+</section>
+
+<section class="view" data-view="policies" aria-labelledby="pol-h" hidden>
+  <div class="wrap">
+    <div class="tool-head">
+      <div class="tool-intro">
+        <h1 id="pol-h" tabindex="-1">Health app privacy policies</h1>
+      </div>
+    </div>
+
+    <div class="paths">
+      <div class="path">
+        <h2>Library</h2>
+        <p>Look up a popular health app to see what its privacy policy allows and how to opt out.</p>
+        <button type="button" class="primary" data-jump="pol-lib-h">Search the library</button>
+      </div>
+      <div class="path">
+        <h2>Other policies</h2>
+        <p>For an app that isn't in the library, upload or paste its privacy policy.</p>
+        <button type="button" data-jump="pol-live-h">Check another policy</button>
+      </div>
+    </div>
+
+    <section aria-labelledby="pol-lib-h">
+      <h2 id="pol-lib-h" tabindex="-1">Search the library</h2>
+      <div class="lib-tools">
+        <div><label class="field" for="pol-find">Find an app</label><input type="search" id="pol-find" autocomplete="off" placeholder="Name or company"></div>
+        <div><label class="field" for="pol-kind">Kind of app</label><select id="pol-kind"><option value="">All kinds</option></select></div>
+        <div><label class="field" for="pol-sort">Sort by</label><select id="pol-sort"><option value="popular">Most popular</option><option value="name">A to Z</option></select></div>
+        <p class="hint" id="pol-count" aria-live="polite"></p>
+      </div>
+      <div id="pol-library"><p class="hint">Loading the library...</p></div>
+    </section>
+
+    <section aria-labelledby="pol-live-h">
+      <h2 id="pol-live-h" tabindex="-1">Check another policy</h2>
+      <p>Upload or paste a privacy policy to see its reading level and the sentences about personal data.</p>
+
+      <div id="pol-drop" class="drop">
+        <p><strong>Drop a privacy policy here</strong> as a PDF, saved web page or text file.</p>
+        <label class="field" for="pol-file">Or choose a file</label>
+        <input type="file" id="pol-file" accept=".pdf,.html,.htm,.txt,.md,text/plain,text/html,application/pdf">
+      </div>
+      <label class="field" for="pol-paste">Or paste the policy text</label>
+      <textarea id="pol-paste" rows="6"></textarea>
+      <div class="actions">
+        <button type="button" class="link" id="pol-scan">Check this policy</button>
+      </div>
+      <div id="pol-out" class="out" aria-live="polite"></div>
+    </section>
+
+    <p class="next">You can also <a href="#regulated">see the laws in your state</a> or <a href="#report">file a complaint</a>.</p>
+    <p class="foot-note hint" id="pol-checked"></p>
+  </div>
+</section>
+
+<section class="view" data-view="app" aria-label="App summary" hidden>
+  <div class="wrap">
+    <p class="back"><a href="#policies">Back to the library</a></p>
+    <div id="app-page" class="receipt-wrap"></div>
+  </div>
+</section>
+
+<section class="view" data-view="regulated" aria-labelledby="reg-h" hidden>
+  <div class="wrap">
+    <div class="tool-head">
+      <div class="tool-intro">
+        <h1 id="reg-h" tabindex="-1">Laws that apply to health apps</h1>
+        <p class="lede">HIPAA doesn't cover most health apps you download yourself. The FTC Act covers most of them, and some states have their own laws.</p>
+      </div>
+    </div>
+
+    <section class="statemap" aria-labelledby="map-h">
+      <h2 id="map-h">Pick a state to see its laws</h2>
+      <div class="map-layout">
+        <div class="map-side">
+          <div id="map-grid" class="map-grid" role="group" aria-label="States, by the laws they add"><p class="hint">Loading the map...</p></div>
+          <label class="field" for="map-pick">Or choose from the list</label>
+          <select id="map-pick"><option value="">Choose a state</option></select>
+        </div>
+        <ul id="map-key" class="map-key" aria-label="What the colors mean"></ul>
+      </div>
+      <p class="hint" id="map-note"></p>
+      <div id="map-state" class="map-state" tabindex="-1" aria-live="polite" hidden></div>
+    </section>
+
+    <p class="next">To report a problem with an app, <a href="#report">file a complaint</a>.</p>
+    <p class="hint page-end">This page is general information. It is not legal advice.</p>
+  </div>
+</section>
+
+<section class="view" data-view="report" aria-labelledby="rep-h" hidden>
+  <div class="wrap">
+    <div class="tool-head">
+      <div class="tool-intro">
+        <h1 id="rep-h" tabindex="-1">File a complaint</h1>
+      </div>
+    </div>
+
+    <form id="rep-form" novalidate>
+      <label class="field" for="rep-state">Your state</label>
+      <select id="rep-state"><option value="">Choose a state</option></select>
+      <p class="hint">This determines which state laws may apply and which attorney general's office to file with.</p>
+
+      <div id="rep-after-state" hidden>
+      <h2 id="rep-what-h">What happened?</h2>
+      <fieldset>
+        <legend>Select all that apply.</legend>
+        <div id="rep-categories"></div>
+      </fieldset>
+
+      <h2>About the app</h2>
+      <label class="field" for="rep-service">Name of the app or service</label>
+      <input type="text" id="rep-service" autocomplete="off" placeholder="The app's name as it appears in the app store">
+      <div id="rep-questions"></div>
+
+      <div class="actions"><button type="submit" class="primary">Show where to file</button></div>
+      </div>
+    </form>
+
+    <section id="rep-results" hidden aria-live="polite">
+      <h2 tabindex="-1" id="rep-results-h">Where to file, best fit first</h2>
+      <ol class="routes" id="rep-routes"></ol>
+      <p>You can file with more than one of these.</p>
+      <h2 id="rep-laws-h">Laws that may apply</h2>
+      <div id="rep-laws"></div>
+    </section>
+
+    <section id="rep-packet-section" hidden>
+      <h2>Write your complaint</h2>
+      <form id="rep-packet-form" novalidate>
+        <label class="field" for="rep-p-dates">When did it happen?</label>
+        <input type="text" id="rep-p-dates" placeholder="For example, I signed up in March 2025 and noticed in May">
+        <label class="field" for="rep-p-what">What happened, step by step</label>
+        <p class="hint">Stick to facts, such as dates, what the app did and what its policy says.</p>
+        <textarea id="rep-p-what"></textarea>
+        <label class="field" for="rep-p-said">What the app's privacy policy says about it, in its exact words if you have them</label>
+        <textarea id="rep-p-said"></textarea>
+        <label class="field" for="rep-p-effect">How it affected you</label>
+        <textarea id="rep-p-effect"></textarea>
+        <label class="field" for="rep-p-done">What you have done so far</label>
+        <textarea id="rep-p-done" placeholder="For example, asked the company to delete my data on June 1 and got no reply"></textarea>
+        <fieldset>
+          <legend>Evidence you have</legend>
+          <div class="choice"><input type="checkbox" id="rep-e-policy" value="A copy of the privacy policy from when I signed up"><label for="rep-e-policy">A copy of the privacy policy</label></div>
+          <div class="choice"><input type="checkbox" id="rep-e-shots" value="Screenshots of the app's privacy settings or messages"><label for="rep-e-shots">Screenshots</label></div>
+          <div class="choice"><input type="checkbox" id="rep-e-request" value="My opt-out or deletion request and any reply"><label for="rep-e-request">My opt-out or deletion request and the reply</label></div>
+          <div class="choice"><input type="checkbox" id="rep-e-emails" value="Emails, ads or messages that show my data was shared"><label for="rep-e-emails">Emails or ads that show my data was shared</label></div>
+        </fieldset>
+      </form>
+      <pre class="packet" id="rep-packet" aria-label="Complaint text"></pre>
+      <div class="actions">
+        <button type="button" class="primary" id="rep-copy">Copy complaint text</button>
+        <button type="button" id="rep-download">Save as a text file</button>
+      </div>
+      <p>This text stays on this page until you copy or save it.</p>
+      <p class="hint" id="rep-copy-status" aria-live="polite"></p>
+    </section>
+
+    <p class="foot-note hint" id="rep-checked"></p>
+  </div>
+</section>
+
+<section class="view" data-view="experts" aria-labelledby="exp-h" hidden>
+  <div class="wrap">
+    <div class="tool-head">
+      <div class="tool-intro">
+        <h1 id="exp-h" tabindex="-1">Data and research groups</h1>
+      </div>
+    </div>
+
+    <section aria-labelledby="exp-data-h">
+      <h2 id="exp-data-h">Download the library</h2>
+      <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels and the supporting quotes.</p>
+      <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
+    </section>
+
+    <section aria-labelledby="pol-cmp-h">
+      <h2 id="pol-cmp-h" tabindex="-1">Compare apps side by side</h2>
+      <div id="pol-picks" class="picks">
+        <div><label class="field" for="pol-cmp-1">First app</label><select id="pol-cmp-1"></select></div>
+        <div><label class="field" for="pol-cmp-2">Second app</label><select id="pol-cmp-2"></select></div>
+        <div><label class="field" for="pol-cmp-3">Third app (optional)</label><select id="pol-cmp-3"></select></div>
+      </div>
+      <div class="table-scroll"><table id="pol-compare"></table></div>
+    </section>
+
+    <div class="exp-layout">
+      <section aria-labelledby="exp-dir-h">
+        <h2 id="exp-dir-h">Research groups</h2>
+        <p class="exp-data-text">Each group below has published research or investigations on health app privacy. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, reported in 2020 that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
+        <form id="exp-filters" novalidate>
+          <label class="field" for="exp-text">Search</label>
+          <input type="search" id="exp-text" placeholder="Name, place or topic">
+          <div class="filter-row">
+            <div><label class="field" for="exp-type">Type</label><select id="exp-type"><option value="">Any</option></select></div>
+          </div>
+          <fieldset><legend>What they study</legend><div id="exp-tags" class="tag-grid"></div></fieldset>
+        </form>
+        <p class="hint" id="exp-count" aria-live="polite"></p>
+        <div id="exp-orgs" class="cards"><p class="hint">Loading the directory...</p></div>
+      </section>
+
+      <aside class="panel" aria-labelledby="exp-panel-h">
+        <h2 id="exp-panel-h">Your panel</h2>
+        <p class="hint" id="exp-panel-empty">No groups yet. Choose "Add to your panel" on any group.</p>
+        <ul id="exp-coverage" class="coverage"></ul>
+        <ol id="exp-panel-list"></ol>
+        <div class="actions">
+          <button type="button" id="exp-export-panel" disabled>Save as a spreadsheet</button>
+          <button type="button" id="exp-export-all">Save the filtered list</button>
+        </div>
+        <p class="hint" id="exp-save-status" aria-live="polite"></p>
+      </aside>
+    </div>
+
+    <h2>Topics with few groups in this directory</h2>
+    <ul id="exp-gaps" class="gap-list"></ul>
+    <p>Few groups may work on these topics, or this directory may be missing some.</p>
+
+    <p class="foot-note hint" id="exp-checked"></p>
+  </div>
+</section>
+
+<section class="view" data-view="about" aria-labelledby="about-h" hidden>
+  <div class="wrap">
+    <div class="tool-head">
+      <div class="tool-intro">
+        <h1 id="about-h" tabindex="-1">Methods and sources</h1>
+      </div>
+    </div>
+
+    <div class="about">
+      <section aria-labelledby="ab-who">
+        <h2 id="ab-who">Author</h2>
+        <p><a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">Adam Meskouri</a> is a Master of Public Policy candidate at Duke University's Sanford School of Public Policy, with a BA in Political Science from the University of Michigan. At Duke's DeWitt Wallace Center for Media &amp; Democracy and Harvard's Local Politics Lab, Adam trains AI models to research American politics.</p>
+        <p>This site is not an official publication of Duke University or Harvard University. It is not affiliated with the FTC, any other government agency or any company it lists, and it is not legal advice.</p>
+        <p>To report a mistake, or for a listed group to ask to be corrected or removed, contact Adam through <a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">ameskouri.github.io</a>.</p>
+      </section>
+
+      <section aria-labelledby="ab-lib">
+        <h2 id="ab-lib">How the library summaries are made</h2>
+        <ul>
+          <li>Each summary answers the same seven questions from a copy of the app's privacy policy, saved on the date the summary shows. It gives the date of that policy and links to the current one, since policies change.</li>
+          <li>Each answer quotes the policy. A script checks that every quote appears word for word in the saved copy.</li>
+          <li>An AI model drafted the summaries, and a second AI review checked each answer against the saved policy. They describe what each policy says, not what each app does with data.</li>
+          <li>The count of choices near the top of each summary includes answers marked "You can opt out" or "You can delete it", out of the questions where a choice applies. Deleting what the app collects is counted once, under deletion.</li>
+          <li>Steps for opting out and deleting come from each company's help pages. They have not been tried on a real account.</li>
+          <li>FTC actions come from searching ftc.gov for each company's name.</li>
+          <li>The library lists the most popular apps first. Apps are grouped into three bands by estimated popularity, mainly from Google Play install counts and App Store rating counts. Within a band, apps are in A to Z order.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ab-reading">
+        <h2 id="ab-reading">How we measure reading level</h2>
+        <p>We use the Flesch-Kincaid grade level, the measure Javed and Bhojanam (2025) used in their study of health app privacy policies. It estimates the school grade a reader needs to follow a text, from two counts: how long its sentences are and how many syllables its words have.</p>
+        <p class="formula">Grade = 0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59</p>
+        <ul>
+          <li>For each app in the library, we measure the full text of the saved copy of its policy. For another policy, we measure the text you upload or paste.</li>
+          <li>A sentence ends at a period, question mark or exclamation point. A line with no end mark, such as a heading or a list item, also counts as a sentence if it has three or more words.</li>
+          <li>Syllables are counted by rule, not from a dictionary. A group of vowels counts as one syllable. A silent "e", "es" or "ed" at the end of a word does not count. Words of three letters or fewer count as one syllable.</li>
+          <li>We compare a policy's grade with grade 8, the level that Javed and Bhojanam (2025) and Sunyaev and others (2015) recommend.</li>
+          <li>Reading time assumes 238 words a minute, the average silent reading speed of adults reading nonfiction in English (Brysbaert, 2019).</li>
+          <li>The formula cannot tell when a short word is hard, as many legal terms are, so the grade is a rough guide.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ab-map">
+        <h2 id="ab-map">How the state map is colored</h2>
+        <p>Each state's color comes from the strongest kind of law it has. From strongest to weakest:</p>
+        <ol>
+          <li>a law for health data from apps;</li>
+          <li>a general privacy law that treats some health data as sensitive;</li>
+          <li>laws for some kinds of health data only, such as genetic or reproductive data;</li>
+          <li>none of the state laws on this list.</li>
+        </ol>
+        <p>A few laws count one level lower, such as a privacy law that covers only the largest companies. The colors leave out laws passed but not yet in force and laws that protect people in other states.</p>
+      </section>
+
+      <section aria-labelledby="ab-order">
+        <h2 id="ab-order">How complaint results are worked out</h2>
+        <ul>
+          <li>Each kind of problem has a fixed, ranked list of places to file. If you choose more than one problem, a place keeps its highest rank from any of them. Writing to the company comes last.</li>
+          <li>The laws that may apply come from fixed rules applied to your answers about the app and your state. Each law links to its text or to the agency's guidance.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ab-tools">
+        <h2 id="ab-tools">How the other tools are sourced</h2>
+        <ul>
+          <li>The complaint tool's links and state attorney general contacts come from official sites. The complaint text is assembled on this page from what you type and is not sent anywhere.</li>
+          <li>Groups in the directory are there for published work on health app privacy. An entry links to that work. It also notes possible conflicts of interest named on the group's own pages. Listing is not an endorsement.</li>
+          <li>The laws were last checked on November 29, 2026, and the links and directory on November 26, 2026.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ab-src">
+        <h2 id="ab-src">Sources</h2>
+        <ol class="refs">
+          <li>Arkalakis, I., Diamantaris, M., Moustakas, S., Ioannidis, S., Polakis, J., and Ilia, P. (2024). <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">Abandon all hope ye who enter here: A dynamic, longitudinal investigation of Android's Data Safety section</a>. 33rd USENIX Security Symposium, 5645 to 5662.</li>
+          <li>Brysbaert, M. (2019). <a href="https://doi.org/10.1016/j.jml.2019.104047" target="_blank" rel="noopener noreferrer">How many words do we read per minute? A review and meta-analysis of reading rate</a>. Journal of Memory and Language, 109, 104047.</li>
+          <li>Federal Trade Commission. (2021, January 13). <a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">Developer of popular women's fertility-tracking app settles FTC allegations that it misled consumers about the disclosure of their health data</a>.</li>
+          <li>Federal Trade Commission. (2023, February 1). <a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC enforcement action to bar GoodRx from sharing consumers' sensitive health info for advertising</a>.</li>
+          <li>Federal Trade Commission. (2023, March 2). <a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC to ban BetterHelp from revealing consumers' data, including sensitive mental health information, to Facebook and others for targeted advertising</a>.</li>
+          <li>Federal Trade Commission. (2023, May 17). <a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">Ovulation tracking app Premom will be barred from sharing health data for advertising under proposed FTC order</a>.</li>
+          <li>Federal Trade Commission. (2024, April 11). <a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">Alcohol addiction treatment firm will be banned from disclosing health data for advertising to settle FTC charges that it shared data without consent</a>.</li>
+          <li>Federal Trade Commission. (2024, April 15). <a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">Proposed FTC order will prohibit telehealth firm Cerebral from using or disclosing sensitive data for advertising purposes, and require it to pay $7 million</a>.</li>
+          <li>Germain, T. (2020, February 25). <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">GoodRx saves money on meds. It also shares data with Google, Facebook, and others</a>. Consumer Reports.</li>
+          <li>Javed, Y., and Bhojanam, S. (2025). <a href="https://doi.org/10.1093/jamia/ocaf130" target="_blank" rel="noopener noreferrer">Evaluating privacy policies of AI-powered mHealth iOS applications</a>. Journal of the American Medical Informatics Association, 32, 1581 to 1588.</li>
+          <li>Sunyaev, A., Dehling, T., Taylor, P. L., and Mandl, K. D. (2015). <a href="https://doi.org/10.1136/amiajnl-2013-002605" target="_blank" rel="noopener noreferrer">Availability and quality of mobile health app privacy policies</a>. Journal of the American Medical Informatics Association, 22(e1), e28 to e33.</li>
+          <li>Tangari, G., Ikram, M., Ijaz, K., Kaafar, M. A., and Berkovsky, S. (2021). <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">Mobile health and privacy: Cross sectional study</a>. BMJ, 373, n1248.</li>
+        </ol>
+        <p class="hint">Sources for the laws, report channels and listed groups are given where they appear in the tools.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="postcard">
+      <div class="pc-message">
+        <p class="pc-sign">About this site</p>
+        <p>HAPI is run by Adam Meskouri, an AI &amp; American politics researcher at Harvard University and Duke University. To report a mistake, contact Adam through <a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">ameskouri.github.io</a>.</p>
+        <p>The site is not affiliated with the FTC, any other government agency or any company it lists, and it is not legal advice.</p>
+      </div>
+      <div class="pc-address">
+        <ul>
+          <li><a href="#policies">Privacy policies</a></li>
+          <li><a href="#regulated">Laws</a></li>
+          <li><a href="#report">File a complaint</a></li>
+          <li><a href="#experts">Data and research groups</a></li>
+          <li><a href="#about">Methods and sources</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+const Core = (() => {
+// Pure helpers for the page: text matching, link checks, reading level, the
+// count of choices and error copy. No DOM and no network, so Node tests can
+// run every function.
+
+// ---- Text matching ----------------------------------------------------------
+
+function normalize(s) {
+  return String(s ?? "")
+    .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+    .replace(/[\u2010-\u2014\u2212]/g, "-")
+    .replace(/[\u00A0\u2007\u202F]/g, " ")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/\*\*|__/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// ---- Small utilities -------------------------------------------------------
+
+function isHttps(url) {
+  try { return new URL(String(url)).protocol === "https:"; } catch { return false; }
+}
+
+// ---- Reading level ----------------------------------------------------------
+// Flesch-Kincaid grade level, the measure Javed and Bhojanam (2025) use: health
+// privacy policies average grade 13.5, and grade 8 is the recommended level.
+
+function syllables(word) {
+  let w = String(word).toLowerCase().replace(/[^a-z]/g, "");
+  if (!w) return 0;
+  if (w.length <= 3) return 1;
+  w = w.replace(/(?:[^laeiouy]es|[^laeiouy]ed|[^laeiouy]e)$/, "").replace(/^y/, "");
+  const groups = w.match(/[aeiouy]{1,2}/g);
+  return Math.max(1, groups ? groups.length : 1);
+}
+
+function readability(text) {
+  // An exclamation mark inside a product name ("Lose It!") is not the end of a sentence.
+  const raw = String(text ?? "").replace(/\bLose It!/g, "Lose It");
+  const words = raw.match(/[A-Za-z][A-Za-z'-]*/g) || [];
+  if (words.length < 30) return null;
+  // List items and headings often have no full stop, so a line that ends without
+  // one also ends a sentence.
+  let sentences = 0;
+  for (const line of raw.split(/\n+/).map((l) => l.trim()).filter(Boolean)) {
+    sentences += (line.match(/[.!?]+(?=\s|$)/g) || []).length;
+    if (!/[.!?:;]["')\]]*$/.test(line) && line.split(/\s+/).length >= 3) sentences++;
+  }
+  sentences = Math.max(1, sentences);
+  const syl = words.reduce((n, w) => n + syllables(w), 0);
+  const grade = 0.39 * (words.length / sentences) + 11.8 * (syl / words.length) - 15.59;
+  return { words: words.length, sentences, grade: Math.round(grade * 10) / 10, minutes: Math.max(1, Math.round(words.length / 238)) };
+}
+
+const GRADE_TARGET = 8;
+
+// ---- Counting choices --------------------------------------------------------
+
+// "You can take back N of M": counts confirmed answers that apply.
+// Deleting what an app collects is the same choice as deletion, so it counts once.
+function takeBackCount(answers, isConfirmed = () => true) {
+  const live = answers.filter((a) => a.q !== "collect" && a.returnable !== "n/a" && isConfirmed(a));
+  return { yes: live.filter((a) => a.returnable === "yes").length, of: live.length };
+}
+
+// ---- Error copy --------------------------------------------------------------
+
+// Copy for a failure on the page.
+function explain(e) {
+  if (e?.userMessage) return e.userMessage;
+  if (e?.code === "fda_error") return `${e.message}. Try again later.`;
+  return "Something went wrong on this page. Try again.";
+}
+
+return { normalize, isHttps, syllables, readability, GRADE_TARGET, takeBackCount, explain };
+})();
+
+const Engine = (() => {
+// Rules engine for "Does HIPAA cover this app?". Pure functions shared by the
+// page and the Node tests. Rules live in data/regimes.json, each with citations.
+// The rules cover health privacy only: HIPAA, the FTC Act, the Health Breach
+// Notification Rule, COPPA and state health data and privacy laws.
+
+const QUESTIONS = [
+  { id: "service_type", text: "What kind of app or service is it?", options: [
+    ["tracker", "A tracker (period, fertility, fitness, sleep, food or mood)"],
+    ["therapy-app", "A therapy, coaching, meditation or mental health app"],
+    ["rx-savings", "A prescription discount or online pharmacy app"],
+    ["symptom-checker", "A symptom checker"],
+    ["telehealth", "Telehealth with clinicians"],
+    ["wearable", "A wearable device"],
+    ["ai-chatbot", "An AI chatbot you ask health questions"],
+    ["genetic-test", "A DNA or genetic testing service"],
+    ["other", "Something else"],
+  ] },
+  { id: "claim", text: "What does it say it does?", options: [
+    ["diagnose", "Diagnoses a condition"],
+    ["treat", "Treats or manages a condition"],
+    ["prevent", "Prevents a condition"],
+    ["wellness", "Supports general wellness, mood or fitness"],
+    ["info", "Gives general health information"],
+  ] },
+  { id: "provider_link", text: "Is it offered through your doctor, hospital, clinic or health plan?", options: [["yes", "Yes"], ["no", "No, I found it myself"], ["unsure", "Not sure"]] },
+  { id: "health_data", text: "Does it collect health information, such as symptoms, cycles, mood, weight, medications or prescriptions?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
+  { id: "under13", text: "Is it aimed at, or used by, children under 13?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
+  { id: "clinicians", text: "Do licensed clinicians, such as therapists or doctors, provide care through it?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
+];
+
+// What a law is about. The state map ranks states by these.
+const KINDS = ["federal", "health-data", "medical-confidentiality", "general-privacy", "reproductive", "health-location", "genetic", "biometric", "ai-mental-health", "data-broker"];
+
+// A law's rights for one state. A right can be plain text (true in every state the law
+// covers) or {text, states} when it holds only in some of them. No state: all rights.
+// A law with reach "company" depends on where the company is based, not where you live,
+// so every reader sees all of its rights (each one names its state).
+function rightsFor(r, state) {
+  return (r.rights || [])
+    .filter((x) => typeof x === "string" || !state || r.reach === "company" || x.states?.includes(state))
+    .map((x) => (typeof x === "string" ? x : x.text));
+}
+
+const STATES = [
+  ["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],
+  ["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],
+  ["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],
+  ["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],
+  ["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],
+  ["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],
+  ["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],
+  ["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],
+  ["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"],
+];
+
+function test(cond, a) {
+  if (!cond) return true;
+  if (cond.all) return cond.all.every((c) => test(c, a));
+  if (cond.any) return cond.any.some((c) => test(c, a));
+  if (cond.not) return !test(cond.not, a);
+  if (cond.q) return cond.in.includes(a[cond.q]);
+  throw new Error(`Unknown condition: ${JSON.stringify(cond)}`);
+}
+
+// Returns one result per regime that applies to the answers' state.
+// State regimes are skipped unless the chosen state is in their list, except a law with
+// reach "company", which protects anyone whose records a company in that state holds.
+function evaluate(regimes, answers) {
+  const out = [];
+  for (const r of regimes) {
+    if (r.in_force === false) continue;
+    if (r.level === "state" && r.reach !== "company" && !(r.states || []).includes(answers.state)) continue;
+    const hit = (r.outcomes || []).find((o) => test(o.when, answers)) || r.default;
+    out.push({ regime: r, result: hit.result, why: hit.why });
+  }
+  const rank = { likely: 0, possible: 1, unlikely: 2 };
+  return out.sort((x, y) => rank[x.result] - rank[y.result]);
+}
+
+// Checks a rules file for mistakes a human edit could introduce.
+function lint(regimes) {
+  const problems = [];
+  const valid = Object.fromEntries(QUESTIONS.map((q) => [q.id, new Set(q.options.map((o) => o[0]))]));
+  valid.state = new Set(STATES.map((s) => s[0]));
+  const results = new Set(["likely", "possible", "unlikely"]);
+  const walk = (c, where) => {
+    if (!c) return;
+    if (c.all || c.any) return (c.all || c.any).forEach((x) => walk(x, where));
+    if (c.not) return walk(c.not, where);
+    if (!valid[c.q]) problems.push(`${where}: unknown question "${c.q}"`);
+    else for (const v of c.in || []) if (!valid[c.q].has(v)) problems.push(`${where}: "${v}" isn't an answer to ${c.q}`);
+  };
+  const kinds = new Set(KINDS);
+  const ids = new Set();
+  const names = Object.fromEntries(STATES);
+  for (const r of regimes) {
+    if (ids.has(r.id)) problems.push(`${r.id}: duplicate id`);
+    ids.add(r.id);
+    if (!kinds.has(r.kind)) problems.push(`${r.id}: unknown kind "${r.kind}"`);
+    if (r.level === "state" && !r.short) problems.push(`${r.id}: no short name`);
+    if (typeof r.in_force !== "boolean") problems.push(`${r.id}: in_force must be true or false`);
+    if (r.reach !== undefined && r.reach !== "company") problems.push(`${r.id}: reach must be "company" or left out`);
+    // A law shared by several states needs a source for each one.
+    if (r.level === "state" && r.states?.length > 1) for (const s of r.states) {
+      if (!r.citations.some((c) => c.label.includes(names[s]))) problems.push(`${r.id}: no citation names ${names[s]}`);
+    }
+    for (const x of r.rights || []) if (typeof x !== "string" && !(x.text && x.states?.length && x.states.every((s) => r.states?.includes(s)))) problems.push(`${r.id}: a right names states the law doesn't cover`);
+    if (!r.citations?.length) problems.push(`${r.id}: no citations`);
+    if (!r.default || !results.has(r.default.result)) problems.push(`${r.id}: missing or bad default`);
+    (r.outcomes || []).forEach((o, i) => {
+      if (!results.has(o.result)) problems.push(`${r.id} outcome ${i}: bad result "${o.result}"`);
+      walk(o.when, `${r.id} outcome ${i}`);
+    });
+    if (r.level === "state") for (const s of r.states || []) if (!valid.state.has(s)) problems.push(`${r.id}: unknown state ${s}`);
+  }
+  return problems;
+}
+
+return { QUESTIONS, KINDS, rightsFor, STATES, test, evaluate, lint };
+})();
+
+const Routes = (() => {
+// Routing logic for "Report a privacy problem". Pure functions, no DOM, so the
+// tests can run them in Node. The categories follow the policy brief: apps that
+// don't do what their privacy policies say, and users who can't say no.
+
+const CATEGORIES = [
+  { id: "shared-health-data", label: "It shared my health data with advertisers, data brokers or other companies" },
+  { id: "broke-promise", label: "It did something with my data that its privacy policy says it won't do" },
+  { id: "no-opt-out", label: "I couldn't say no to a use of my data, or saying no cost me features or money" },
+  { id: "no-delete", label: "I asked it to delete my data, and it didn't" },
+  { id: "hidden-terms", label: "Its privacy terms were hidden, confusing or changed without telling me" },
+  { id: "data-breach", label: "My data was leaked, stolen or exposed" },
+  { id: "child-data", label: "It collected data from a child under 13" },
+];
+
+const label = (id) => (CATEGORIES.find((c) => c.id === id) || {}).label || id;
+
+// Laws that may back each problem. A state law counts when one of the rights it lists
+// matches; the federal laws and the laws every state has are fixed.
+const RIGHTS_FOR = {
+  "shared-health-data": /shar|sell|sale|disclos/i,
+  "no-opt-out": /opt[- ]out|consent|limit|authoriz/i,
+  "no-delete": /delet/i,
+};
+const FEDERAL_FOR = {
+  "shared-health-data": ["the FTC Act", "the FTC's Health Breach Notification Rule"],
+  "broke-promise": ["the FTC Act"],
+  "no-opt-out": ["the FTC Act"],
+  "no-delete": ["the FTC Act"],
+  "hidden-terms": ["the FTC Act"],
+  "data-breach": ["the FTC's Health Breach Notification Rule"],
+  "child-data": ["COPPA"],
+};
+// Narrow laws say what they cover, so a reader can tell whether they fit.
+const SCOPE = { "genetic": "for DNA tests", "biometric": "for face, fingerprint and voice scans", "ai-mental-health": "for AI used in mental health care", "health-location": "for location near health care sites", "data-broker": "for data brokers" };
+const SCOPE_NAMED = { "genetic": /\bDNA\b/ };
+const EVERY_STATE_FOR = {
+  "broke-promise": (n) => `${n}'s consumer protection law`,
+  "hidden-terms": (n) => `${n}'s consumer protection law`,
+  "data-breach": (n) => `${n}'s data breach law`,
+};
+
+// {state: [names], federal: [names], none: true when the state adds no law of its own for this}.
+// `stateName` is null when the person didn't give a state; `regimes` is the full list.
+function lawsFor(category, stateCode, stateName, regimes) {
+  const out = { state: [], federal: FEDERAL_FOR[category] || [], none: false };
+  if (!stateCode || !stateName) return out;
+  for (const r of regimes || []) {
+    if (r.level !== "state" || r.in_force === false || !r.states?.includes(stateCode) || !RIGHTS_FOR[category]) continue;
+    // Only the rights that hold in this state.
+    const rights = (r.rights || []).filter((x) => typeof x === "string" || x.states?.includes(stateCode)).map((x) => (typeof x === "string" ? x : x.text));
+    const label = (r.short || r.name).replace("{state}", stateName);
+    // A name that already says what the law covers ("...for DNA testing companies") gets no second scope.
+    const scope = SCOPE[r.kind] && !SCOPE_NAMED[r.kind]?.test(label) ? `, ${SCOPE[r.kind]}` : "";
+    // A law can list the problems it backs; otherwise its rights are matched by their words.
+    const backs = r.backs ? r.backs.includes(category) : rights.some((x) => RIGHTS_FOR[category].test(x));
+    if (backs) out.state.push(`${label}${scope}`);
+  }
+  if (EVERY_STATE_FOR[category]) out.state.push(EVERY_STATE_FOR[category](stateName));
+  out.none = !!RIGHTS_FOR[category] && !out.state.length;
+  return out;
+}
+
+// Each rule adds a channel with a priority (lower comes first) and a reason
+// written for the person reporting.
+function rulesFor(category, a) {
+  const providerYes = a.provider === "yes";
+  const providerMaybe = a.provider === "unsure";
+  const out = [];
+  const add = (id, priority, why) => out.push({ id, priority, why });
+  const hipaa = () => {
+    if (providerYes) add("hhs-ocr", 1, "Apps offered through your doctor, hospital or health plan are usually covered by HIPAA, which HHS enforces.");
+    if (providerMaybe) add("hhs-ocr", 4, "If the app turns out to be offered through a doctor, hospital or health plan, HIPAA may cover it, and HHS takes those complaints.");
+  };
+
+  switch (category) {
+    case "shared-health-data":
+      hipaa();
+      add("ftc", providerYes ? 2 : 1, "The FTC has brought cases alleging that health apps such as GoodRx, BetterHelp and Premom shared health data for advertising.");
+      add("state-ag", 2, "Your state attorney general enforces state privacy and health data laws.");
+      add("watchdogs", 5, "Consumer Reports reported GoodRx's data sharing in 2020, three years before the FTC's case. Contact pages for research groups are in the directory.");
+      break;
+    case "broke-promise":
+      add("ftc", 1, "Breaking a promise made in a privacy policy can be a deceptive practice under the FTC Act.");
+      add("state-ag", 2, "Your state attorney general enforces state consumer protection law, which covers broken promises.");
+      add("watchdogs", 5, "Outside researchers and watchdogs test whether apps do what their policies say. Their contact pages are in the directory.");
+      break;
+    case "no-opt-out":
+      add("state-ag", 1, "Some states give you a legal right to opt out, which the attorney general enforces (in California, so does the California Privacy Protection Agency). The Laws page shows whether your state does.");
+      add("ftc", 2, "The FTC can act on data practices that cause harm people can't reasonably avoid.");
+      break;
+    case "no-delete":
+      add("state-ag", 1, "Some states give you a legal right to have your data deleted, which the attorney general enforces (in California, so does the California Privacy Protection Agency). The Laws page shows whether your state does.");
+      add("ftc", 2, "If the app promised to delete your data and didn't, that can be a deceptive practice under the FTC Act.");
+      break;
+    case "hidden-terms":
+      add("ftc", 1, "The FTC has charged that burying how data is used in long, dense terms can be deceptive (its 2009 case against Sears Holdings).");
+      add("state-ag", 2, "Your state attorney general also acts on misleading terms.");
+      add("app-store", 4, "App stores require apps to explain their data practices and can review ones that mislead users.");
+      break;
+    case "data-breach":
+      hipaa();
+      add("ftc", providerYes ? 2 : 1, providerYes
+        ? "If HIPAA turns out not to cover the app, the FTC's Health Breach Notification Rule requires many health apps to tell users and the FTC about breaches."
+        : "The FTC's Health Breach Notification Rule requires many health apps outside HIPAA to tell users and the FTC about breaches.");
+      add("state-ag", 2, "State breach notification laws are enforced by the attorney general.");
+      add("ic3", 4, "If your data was stolen or used to threaten or scam you, the FBI's IC3 takes reports of cybercrime.");
+      break;
+    case "child-data":
+      add("ftc", 1, "The FTC enforces COPPA, the federal law on collecting data from children under 13.");
+      add("state-ag", 2, "Your state attorney general enforces state laws protecting children online.");
+      add("app-store", 3, "App stores have rules for apps used by children and can act on ones that break them.");
+      break;
+  }
+  return out;
+}
+
+// Returns an ordered list of {id, priority, reasons[], categories[]}.
+// Channels missing from the data are dropped, except "state-ag", "app-store" and
+// "watchdogs", which the page resolves from the state list, the platform list and
+// the expert network.
+function route(answers, data) {
+  const known = new Set([
+    ...(data.national || []).map((c) => c.id),
+    "state-ag",
+    "app-store",
+    "watchdogs",
+  ]);
+  const merged = new Map();
+  for (const category of answers.categories || []) {
+    for (const r of rulesFor(category, answers)) {
+      if (!known.has(r.id)) continue;
+      const cur = merged.get(r.id);
+      if (!cur) {
+        merged.set(r.id, { id: r.id, priority: r.priority, reasons: [r.why], categories: [category] });
+      } else {
+        cur.priority = Math.min(cur.priority, r.priority);
+        if (!cur.reasons.includes(r.why)) cur.reasons.push(r.why);
+        if (!cur.categories.includes(category)) cur.categories.push(category);
+      }
+    }
+  }
+  if (merged.size) {
+    merged.set("company", {
+      id: "company",
+      priority: 6,
+      reasons: ["Before you file, consider writing to the company, and keep a copy. Many state complaint forms ask whether you've contacted it."],
+      categories: [],
+    });
+  }
+  return [...merged.values()].sort((x, y) => x.priority - y.priority || x.id.localeCompare(y.id));
+}
+
+// Plain-text report the person pastes into an official form.
+function buildPacket(p, today) {
+  const lines = [];
+  const section = (title, body) => {
+    if (body && body.trim()) lines.push(`${title}\n${body.trim()}\n`);
+  };
+  lines.push(`Complaint about: ${p.service?.trim() || "(name of the app or service)"}`);
+  lines.push(`Prepared: ${today}\n`);
+  if (p.categories?.length) {
+    lines.push("Type of problem:\n" + p.categories.map((c) => `- ${label(c)}`).join("\n") + "\n");
+  }
+  section("When it happened:", p.dates);
+  section("What happened:", p.what);
+  section("What the app's privacy policy says:", p.said);
+  section("How it affected me:", p.effect);
+  section("What I have done so far:", p.done);
+  if (p.evidence?.length) {
+    lines.push("Evidence I can provide:\n" + p.evidence.map((e) => `- ${e}`).join("\n") + "\n");
+  }
+  return lines.join("\n").trim() + "\n";
+}
+
+return { CATEGORIES, lawsFor, route, buildPacket };
+})();
+
+const Policy = (() => {
+// The seven questions, keyword hints for the no-AI highlighter, and the
+// extraction request used for live answers. Pure module, no DOM.
+// The questions follow the policy brief's first two recommendations: a short
+// plain summary of what is collected, how it is used and what control users
+// have, and a separate opt-out for each non-essential use at the same price.
+
+const QUESTIONS = [
+  { id: "collect", text: "What health data does it collect about me?",
+    keys: [/\bcollect/i, /health (?:data|information)/i, /\b(?:symptoms?|periods?|cycles?|ovulation|fertility|pregnan|mood|weight|medications?|prescriptions?|diagnos)/i, /sensitive/i] },
+  { id: "ad_sharing", text: "Is my health data shared with advertisers or sold to data brokers?",
+    keys: [/advertis/i, /\bmarketing\b/i, /\bsell\b|\bsale of (?:your|personal)/i, /data brokers?/i, /third[- ]part(?:y|ies)/i, /\bshare\b|\bsharing\b|\bdisclos/i, /targeted/i] },
+  { id: "training", text: "Is my data used to train AI or for research?",
+    keys: [/\btrain(?:ing|ed|s)?\b/i, /machine learning|artificial intelligence|\bAI\b/i, /\bresearch/i, /improv(?:e|ing) (?:our|the) (?:models?|services?|products?)/i] },
+  { id: "hipaa", text: "Does HIPAA protect my data here?",
+    keys: [/\bHIPAA\b/, /protected health information/i, /covered entit/i, /business associate/i] },
+  { id: "keep_access", text: "If I say no to uses the app doesn't need, like ads or research, do I keep the same features and price?",
+    keys: [/opt[- ]?out/i, /withdraw (?:your )?consent/i, /\bdecline\b|\brefuse\b|choose not to/i, /not (?:be able|able) to (?:use|access)|may not work|limit(?:ed)? (?:functionality|features)/i, /discriminat/i, /\bprice\b|\bcharge\b/i] },
+  { id: "deletion", text: "Can I delete my data, and what stays after I do?",
+    keys: [/\bdelet/i, /\bretain|\bretention\b/i, /\bbackups?\b/i, /\berase|\berasure\b/i, /de-?identified|anonymi[sz]ed|aggregated/i] },
+  { id: "sale_transfer", text: "What happens to my data if the company is sold?",
+    keys: [/\bmergers?\b|\bacquisitions?\b|\bacquired\b/i, /bankruptcy|insolvency/i, /sale of (?:all|some|substantially)|sale or transfer|reorganization|corporate transaction/i] },
+];
+
+const OPT_OUT_KEYS = [/opt[- ]?out/i, /Global Privacy Control|\bGPC\b/i, /do not sell|do not share/i, /withdraw (?:your )?consent/i, /\bsettings\b/i];
+
+const RETURNABLE = {
+  "yes": "You can opt out",
+  "some-states": "Opt-out in some states only",
+  "no": "No opt-out",
+  "unclear": "The policy isn't clear",
+};
+
+// The deletion question gets its own words, since you delete data rather than opt out of it.
+const RETURNABLE_DELETE = {
+  "yes": "You can delete it",
+  "some-states": "Deletion in some states only",
+  "no": "You can't delete it",
+  "unclear": "The policy isn't clear",
+};
+
+function sentences(text) {
+  return text.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9"(])/).map((s) => s.trim()).filter((s) => s.length > 30 && s.length < 1500);
+}
+
+// Returns {questionId: [sentence, ...]} using keyword matches, best first.
+function highlight(text, perQuestion = 4) {
+  const all = sentences(text);
+  const out = {};
+  for (const q of QUESTIONS) {
+    const scored = all
+      .map((s) => ({ s, n: q.keys.reduce((k, re) => k + (re.test(s) ? 1 : 0), 0) }))
+      .filter((x) => x.n > 0)
+      .sort((a, b) => b.n - a.n);
+    out[q.id] = scored.slice(0, perQuestion).map((x) => x.s);
+  }
+  out.opt_out = all.filter((s) => OPT_OUT_KEYS.some((re) => re.test(s))).slice(0, 6);
+  return out;
+}
+
+const EXTRACT_SYSTEM = "You read privacy policies and answer plain questions about them for ordinary readers, many of whom use health or mental health apps. Answer only from the policy text provided. For every answer, copy one short supporting excerpt exactly as written in the policy, under 60 words, with no changes. If the policy doesn't address a question, answer \"The policy doesn't say.\" and leave the quote empty. Write each answer as one plain, neutral sentence without legal jargon. For returnable: yes means anyone can opt out or delete it; some-states means only residents of certain states or countries can; no means there is no way to opt out; unclear means the policy is vague; n/a means it doesn't apply. For how: the steps or contact the policy gives for opting out or deleting, or an empty string.";
+
+const EXTRACT_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["answers", "gpc"],
+  properties: {
+    answers: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["q", "answer", "quote", "returnable", "how"],
+        properties: {
+          q: { type: "string", enum: QUESTIONS.map((q) => q.id) },
+          answer: { type: "string" },
+          quote: { type: "string" },
+          returnable: { type: "string", enum: ["yes", "some-states", "no", "unclear", "n/a"] },
+          how: { type: "string" },
+        },
+      },
+    },
+    gpc: {
+      type: "object",
+      additionalProperties: false,
+      required: ["value", "quote"],
+      properties: {
+        value: { type: "string", enum: ["honored", "not-mentioned", "not-honored"] },
+        quote: { type: "string" },
+      },
+    },
+  },
+};
+
+function extractPrompt(policyText, name) {
+  return `Privacy policy${name ? ` for ${name}` : ""}:
+<policy>
+${policyText}
+</policy>
+
+Answer each of these questions from the policy above, one entry per question:
+${QUESTIONS.map((q) => `- ${q.id}: ${q.text}`).join("\n")}
+
+Also say whether the policy says it honors Global Privacy Control (GPC) browser signals, with the exact supporting text.`;
+}
+
+return { QUESTIONS, OPT_OUT_KEYS, RETURNABLE, RETURNABLE_DELETE, sentences, highlight, EXTRACT_SYSTEM, EXTRACT_SCHEMA, extractPrompt };
+})();
+
+// Page code for the artifact. Built into one inline module by build.mjs, after
+// Core (core.js), Engine (regulated/engine.js), Routes (report/routes.js) and
+// Policy (policies/questions.js), which arrive as namespace objects.
+
+// ---- DOM helpers -------------------------------------------------------------
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+function el(tag, attrs = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "text") n.textContent = v;
+    else if (k === "on") for (const [ev, fn] of Object.entries(v)) n.addEventListener(ev, fn);
+    else n.setAttribute(k, v === true ? "" : String(v));
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) n.append(k);
+  return n;
+}
+
+function link(url, text) {
+  if (!Core.isHttps(url)) return el("span", { text: text ?? "" });
+  return el("a", { href: url, rel: "noopener noreferrer", target: "_blank", text: text ?? url });
+}
+
+// Some viewers, such as an app's side panel, block new tabs, so a plain click on an outside link
+// does nothing. The page opens outside links itself, and when the viewer blocks the new tab,
+// it shows the address beside the link so the reader can copy it into a browser.
+function blockedLink(a, url) {
+  if (a.nextElementSibling?.classList.contains("blocked-link")) return;
+  const copy = el("button", { type: "button", class: "link", text: "Copy the address" });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Select the address to copy it"; }
+  });
+  a.after(el("span", { class: "blocked-link", role: "status" }, " This viewer didn't open the link. Open it in your browser: ", el("span", { class: "url", text: url }), " ", copy));
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest?.('a[target="_blank"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const url = a.href;
+  if (!Core.isHttps(url)) return;
+  e.preventDefault();
+  let w = null;
+  try { w = window.open(url, "_blank"); } catch { w = null; }
+  if (w) { try { w.opener = null; } catch { /* another origin */ } return; }
+  blockedLink(a, url);
+});
+
+function problem(e) {
+  return el("div", { class: "problem", role: "alert" }, el("p", { text: Core.explain(e) }));
+}
+
+// ---- Published data files ------------------------------------------------------
+
+const loaded = new Map();
+function getFile(path, as) {
+  const key = `${as}:${path}`;
+  if (!loaded.has(key)) {
+    const p = fetch(path).then((r) => {
+      if (!r.ok) throw new Error(`${path} returned ${r.status}`);
+      return as === "json" ? r.json() : r.text();
+    });
+    p.catch(() => loaded.delete(key));
+    loaded.set(key, p);
+  }
+  return loaded.get(key);
+}
+const getJSON = (p) => getFile(p, "json");
+const getText = (p) => getFile(p, "text");
+
+// Library entries ship in one file per first character of the id (digits share "0"),
+// so the library can grow without one file per app. The build writes these files.
+const shardOf = (id) => (/^[a-z]/.test(id) ? id[0] : "0");
+async function libraryEntry(id) {
+  const shard = await getJSON(`data/library/${shardOf(id)}.json`);
+  if (!Object.hasOwn(shard, id)) throw new Error(`${id} is not in the library`);
+  return shard[id];
+}
+
+// ---- Saving a file, dates, law status and reading level -------------------------------
+
+// Files save through the browser's own download.
+function browserDownload(filename, data) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([data], { type: filename.endsWith(".csv") ? "text/csv" : "text/plain" }));
+  a.download = filename;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// "2026-11-26" -> "November 26, 2026"; "2026-07" (a policy that gives only the month) -> "July 2026".
+// Anything else is shown as it is.
+function day(iso) {
+  const ym = /^(\d{4})-(\d{2})$/.exec(String(iso ?? ""));
+  if (ym) return new Date(Date.UTC(+ym[1], +ym[2] - 1, 1)).toLocaleDateString("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso ?? ""));
+  if (!m) return String(iso ?? "");
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+}
+
+// A law's status with its dates in words, as a sentence.
+function statusText(s) {
+  const t = String(s || "").replace(/\b\d{4}-\d{2}-\d{2}\b/g, (d) => day(d));
+  return t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}${/[.!?]$/.test(t) ? "" : "."}` : "";
+}
+
+// A law shared by several states gives only this state's start date, when its status names one.
+// With no state, or a state the law does not cover, the whole status is shown.
+function lawStatus(r, code) {
+  if (!(r.states?.length > 1 && r.states.includes(code))) return statusText(r.status);
+  const name = Object.fromEntries(Engine.STATES)[code];
+  const own = new RegExp(`${name}[^,;()]*? since (\\d{4}-\\d{2}-\\d{2})`).exec(r.status || "");
+  return own ? `This law has been in force in ${name} since ${day(own[1])}.` : "This law is in force.";
+}
+
+// The reading level of a policy, against the recommended grade 8.
+function gradeLine(r) {
+  if (!r) return null;
+  const over = r.grade > Core.GRADE_TARGET;
+  return el("p", { class: `grade${over ? " over" : ""}` },
+    "This policy reads at ", el("strong", { text: `grade ${r.grade}` }),
+    `, ${over ? "above" : "at or below"} the grade ${Core.GRADE_TARGET} level recommended for the public. It is ${r.words.toLocaleString()} words long, about ${r.minutes} minute${r.minutes === 1 ? "" : "s"} of reading. `,
+    el("a", { href: "#about", "data-section": "ab-reading", text: "How reading level is measured" }));
+}
+
+// ---- Router --------------------------------------------------------------------------
+
+const VIEWS = ["home", "policies", "app", "regulated", "report", "experts", "about"];
+const inits = {};
+let firstShow = true;
+
+function show() {
+  const name = decodeURIComponent(location.hash.slice(1));
+  const appId = /^app\/([a-z0-9-]+)$/.exec(name)?.[1];
+  const v = appId ? "app" : VIEWS.includes(name) && name !== "app" ? name : "home";
+  for (const sec of $$(".view")) sec.hidden = sec.dataset.view !== v;
+  const tab = v === "app" ? "policies" : v;
+  for (const a of $$(".tabs a")) {
+    if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (appId) AppPage.show(appId); else inits[v]?.();
+  if (!firstShow) {
+    window.scrollTo(0, 0);
+    $(`[data-view="${v}"] h1`)?.focus({ preventScroll: true });
+  }
+  firstShow = false;
+}
+
+// ---- What did I agree to? ----------------------------------------------------------
+
+// Kinds of app in the library, in the order the library lists them: [id, one, many].
+const KINDS = [
+  ["period-tracker", "Period tracker", "Period trackers"],
+  ["fertility-tracker", "Fertility tracker", "Fertility trackers"],
+  ["pregnancy-app", "Pregnancy app", "Pregnancy apps"],
+  ["baby-app", "Baby and parenting app", "Baby and parenting apps"],
+  ["mental-health-app", "Mental health app", "Mental health apps"],
+  ["therapy-platform", "Therapy platform", "Therapy platforms"],
+  ["mood-tracker", "Mood tracker", "Mood trackers"],
+  ["ai-companion", "AI companion", "AI companions"],
+  ["meditation-app", "Meditation app", "Meditation apps"],
+  ["sleep-app", "Sleep app", "Sleep apps"],
+  ["fitness-app", "Fitness app", "Fitness apps"],
+  ["wearable", "Wearable", "Wearables"],
+  ["glucose-monitor", "Glucose and diabetes app", "Glucose and diabetes apps"],
+  ["heart-monitor", "Heart and blood pressure app", "Heart and blood pressure apps"],
+  ["diet-app", "Diet and weight app", "Diet and weight apps"],
+  ["telehealth", "Telehealth service", "Telehealth services"],
+  ["symptom-checker", "Symptom checker", "Symptom checkers"],
+  ["rx-savings", "Prescription savings", "Prescription savings"],
+  ["genetic-testing", "DNA testing", "DNA testing"],
+  ["health-info", "Health information", "Health information"],
+  ["medication-tracker", "Medication tracker", "Medication trackers"],
+];
+const KIND = Object.fromEntries(KINDS.map(([id, one]) => [id, one]));
+// Other names people search for an app by. Google is moving Google Fit users into Google Health,
+// the app the "fitbit" entry covers, as that entry's notes say.
+const ALSO_KNOWN_AS = { fitbit: "Google Fit" };
+// The lowercase text a library search is matched against.
+const searchText = (p) => `${p.name} ${p.company} ${KIND[p.kind] || ""} ${ALSO_KNOWN_AS[p.id] || ""}`.toLowerCase();
+// [[kindId, heading, apps]] for the kinds present, in KINDS order, apps by name.
+function byKind(apps) {
+  const order = KINDS.map(([id]) => id);
+  const groups = new Map();
+  for (const p of apps) {
+    const k = order.includes(p.kind) ? p.kind : "other";
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(p);
+  }
+  const heading = (k) => KINDS.find(([id]) => id === k)?.[2] || "Other apps";
+  return [...groups.entries()]
+    .sort(([a], [b]) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))
+    .map(([k, list]) => [k, heading(k), list.sort((x, y) => x.name.localeCompare(y.name))]);
+}
+// A <select> body: a blank choice, then the apps under one optgroup per kind.
+function appOptions(apps, blank) {
+  return [el("option", { value: "", text: blank }),
+    ...[...apps].sort((a, b) => a.name.localeCompare(b.name)).map((p) => el("option", { value: p.id, text: p.name }))];
+}
+
+const Policies = (() => {
+  const QS = Policy.QUESTIONS;
+  const RET = Policy.RETURNABLE;
+  // For what an app collects, and for deletion, the choice is deleting the data, not opting out.
+  const stampText = (qid, r) => (qid === "deletion" || qid === "collect" ? Policy.RETURNABLE_DELETE : RET)[r];
+  const GPC = { honored: "Yes, the policy says it honors it.", "not-honored": "The policy says it doesn't.", "not-mentioned": "The policy doesn't mention it.", unclear: "The policy doesn't name it, but describes a related browser setting." };
+  let index = [];
+  const out = () => $("#pol-out");
+  const platform = (id) => libraryEntry(id);
+
+  function quoteLink(url, quote) {
+    const words = Core.normalize(quote).split(" ").slice(0, 6).join(" ");
+    return `${url}#:~:text=${encodeURIComponent(words)}`;
+  }
+
+  // The steps for each choice, in one checklist. Deleting what's collected and deleting
+  // your data usually share their steps, so a repeated set shows once.
+  const ACTION = { ad_sharing: "Stop sharing for ads", training: "Opt out of AI training or research", keep_access: "Limit uses the app does not need", deletion: "Delete your data", collect: "Delete what it collected" };
+  function todo(p, evidence) {
+    const box = el("section", { class: "todo", "aria-label": "How to opt out or delete your data" }, el("h3", { text: "How to opt out or delete your data" }));
+    const seen = new Set();
+    let n = 0;
+    for (const qid of ["ad_sharing", "training", "keep_access", "deletion", "collect"]) {
+      const a = (p.answers || []).find((x) => x.q === qid);
+      if (!a || !evidence(a) || !["yes", "some-states"].includes(a.returnable)) continue;
+      const how = typeof a.how === "string" ? (a.how ? { steps: [a.how] } : null) : a.how;
+      if (!how?.steps?.length) continue;
+      const key = JSON.stringify(how.steps);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      n++;
+      box.append(el("div", { class: "todo-item" },
+        el("h4", { text: ACTION[qid] + (a.returnable === "some-states" ? ", in some states" : "") }),
+        el("ol", {}, how.steps.map((t) => el("li", { text: t }))),
+        how.note ? el("p", { class: "how-note", text: how.note }) : null,
+        how.url ? link(how.url, `${p.name}'s help page`) : null));
+    }
+    if (!n) box.append(el("p", { text: "The policy gives no steps for opting out or deleting." }));
+    else box.append(el("p", { class: "todo-note" }, "These steps come from the company's help pages. We have not tried them on a real account. ", el("a", { href: "#about", text: "Methods and sources" })));
+    return box;
+  }
+
+  function receipt(p) {
+    const evidence = (a) => Boolean(a.quote) || a.returnable === "n/a";
+    const box = el("article", { class: "receipt", "aria-label": `Privacy summary for ${p.name}` });
+    box.append(el("h1", { class: "r-title", tabindex: "-1", text: p.name }));
+    const company = String(p.company || "").replace(/\s*\([^()]*\)/g, "").trim();
+    const dated = p.policy_updated ? ` dated ${day(p.policy_updated)}` : "";
+    const saved = p.fetched ? `, as saved on ${day(p.fetched)}` : "";
+    if (company || dated || saved) box.append(el("p", { class: "meta", text: `This summary is based on ${company ? `${company}'s privacy policy` : "the privacy policy"}${dated}${saved}.` }));
+    if (p.policy_url) box.append(el("p", { class: "meta" }, link(p.policy_url, "Read the full policy")));
+    const grade = gradeLine(p.readability);
+    if (grade) box.append(grade);
+    // The bottom line first: how many of the answers leave you a choice.
+    const count = Core.takeBackCount(p.answers || [], evidence);
+    if (count.of) box.append(el("p", { class: "total" }, "The policy lets you opt out or delete on ", el("strong", { text: `${count.yes} of the ${count.of}` }), ` question${count.of === 1 ? "" : "s"} below where a choice applies.`));
+    box.append(todo(p, evidence));
+
+    for (const q of QS) {
+      const a = (p.answers || []).find((x) => x.q === q.id);
+      const item = el("section", { class: "item" });
+      const head = el("div", { class: "item-head" }, el("h3", { text: q.text }));
+      item.append(head);
+      if (!a) { item.append(el("p", { class: "hint", text: "Not answered." })); box.append(item); continue; }
+      const ok = evidence(a);
+      if (ok && RET[a.returnable]) head.append(el("span", { class: "leader", "aria-hidden": "true" }), el("span", { class: `stamp ${a.returnable}`, text: stampText(q.id, a.returnable) }));
+      item.append(el("p", { text: a.answer }));
+      if (a.quote && ok) {
+        // A quote in Chinese (some policies are only fully current in Chinese) gets its language, for screen readers.
+        item.append(el("blockquote", /[\u3400-\u9fff]/.test(a.quote) ? { text: a.quote, lang: "zh" } : { text: a.quote }));
+        const row = el("p", { class: "meta" });
+        // A quote from a second saved document links to that document's page, never to the main policy,
+        // where the quote isn't. With no page recorded for it, say where the quote is from instead.
+        if (a.quote_source) row.append(/^https:\/\//.test(a.quote_url || "") ? link(quoteLink(a.quote_url, a.quote), "See it in the source") : "This quote is from a separate document, not the main policy.");
+        else if (p.policy_url) row.append(link(quoteLink(p.policy_url, a.quote), "See it in the policy"));
+        if (row.childNodes.length) item.append(row);
+      }
+      box.append(item);
+    }
+
+    if (p.gpc) {
+      const g = el("section", { class: "item" }, el("div", { class: "item-head" }, el("h3", { text: "Does it honor Global Privacy Control, a browser setting that asks sites not to sell or share your data?" })));
+      g.append(el("p", { text: GPC[p.gpc.value] || p.gpc.value }));
+      if (p.gpc.quote) g.append(el("blockquote", { text: p.gpc.quote }));
+      box.append(g);
+    }
+
+    if (p.notes) box.append(el("p", { class: "meta", text: p.notes }));
+    if (p.ftc?.length) {
+      box.append(el("div", { class: "ftc" }, el("p", { text: `The FTC has announced ${p.ftc.length === 1 ? "this action" : "these actions"} against the company:` }),
+        el("ul", {}, p.ftc.map((f) => el("li", {}, link(f.url, f.title), `, ${day(f.date)}`)))));
+    } else if (Array.isArray(p.ftc)) {
+      box.append(el("p", { class: "meta", text: "A search of ftc.gov found no FTC action against this company." }));
+    }
+    return box;
+  }
+
+  // Only the latest choice of apps draws the table, even if an earlier one finishes loading later.
+  let compareTurn = 0;
+  async function renderCompare() {
+    const turn = ++compareTurn;
+    const ids = [...new Set($$("#pol-picks select").map((x) => x.value).filter(Boolean))];
+    const picked = ids.map((value) => ({ value }));
+    const table = $("#pol-compare");
+    if (!picked.length) { table.replaceChildren(); return; }
+    let rows;
+    try { rows = await Promise.all(picked.map((i) => platform(i.value))); }
+    catch { if (turn === compareTurn) table.replaceChildren(el("caption", { class: "error", text: "One of those entries didn't load. Try again." })); return; }
+    if (turn !== compareTurn) return;
+    const body = el("tbody");
+    for (const q of QS) {
+      const tr = el("tr", {}, el("th", { scope: "row", text: q.text }));
+      for (const p of rows) {
+        const a = (p.answers || []).find((x) => x.q === q.id);
+        tr.append(el("td", {}, a?.answer || "Not answered", a && RET[a.returnable] ? el("div", {}, el("span", { class: `stamp ${a.returnable}`, text: stampText(q.id, a.returnable) })) : null));
+      }
+      body.append(tr);
+    }
+    body.append(el("tr", {}, el("th", { scope: "row", text: "Reading level of the policy (school grade)" }),
+      rows.map((p) => el("td", { text: p.readability ? `${p.readability.grade} (${p.readability.words.toLocaleString()} words)` : "Not measured" }))));
+    body.append(el("tr", {}, el("th", { scope: "row", text: "FTC action" }),
+      rows.map((p) => el("td", {}, p.ftc?.length ? p.ftc.map((f) => el("div", {}, link(f.url, day(f.date)))) : "None found"))));
+    table.replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Question" }), rows.map((p) => el("th", { text: p.name })))), body);
+  }
+
+  // Every library entry as one spreadsheet row, for regulators.
+  async function libraryCsv() {
+    if (!index.length) index = (await getJSON("data/platforms/index.json")).platforms || [];
+    const entries = await Promise.all([...index].sort((x, y) => x.name.localeCompare(y.name)).map((i) => platform(i.id)));
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["App", "Company", "Kind", "Policy link", "Policy last updated", "Policy saved", "Reading grade", "Words",
+      ...QS.flatMap((q) => [`${q.text} (answer)`, `${q.text} (label)`, `${q.text} (quote)`]),
+      "Global Privacy Control", "FTC actions", "Notes"];
+    const rows = entries.map((p) => [p.name, p.company, KIND[p.kind] || p.kind, p.policy_url, p.policy_updated, p.fetched,
+      p.readability?.grade, p.readability?.words,
+      ...QS.flatMap((q) => {
+        const x = (p.answers || []).find((y) => y.q === q.id);
+        return [x?.answer, x ? stampText(q.id, x.returnable) || "" : "", x?.quote];
+      }),
+      p.gpc?.value, (p.ftc || []).map((f) => `${f.date} ${f.url}`).join("; "), p.notes]);
+    return "\ufeff" + [head, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+  }
+
+  async function saveLibrary(btn) {
+    const status = $("#exp-data-status");
+    btn.disabled = true;
+    status.textContent = "Preparing the file...";
+    let text;
+    try { text = await libraryCsv(); }
+    catch { status.textContent = "Some entries didn't load. Try again."; btn.disabled = false; return; }
+    try {
+      browserDownload("health-app-privacy-library.csv", text);
+      status.textContent = "Saved.";
+    } catch {
+      const area = el("textarea", { rows: 6, readonly: true, "aria-label": "Spreadsheet text" });
+      area.value = text;
+      status.replaceChildren("Saving isn't available here. Copy this text into a file ending in .csv.", area);
+      area.select();
+    } finally { btn.disabled = false; }
+  }
+
+  // ---- Policies that aren't listed
+
+  let pdfReady = null;
+  const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174";
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = res;
+      s.onerror = () => rej(new Error("the PDF reader didn't load"));
+      document.head.append(s);
+    });
+  }
+  function pdfjs() {
+    pdfReady ??= (async () => {
+      await loadScript(`${PDFJS}/pdf.min.js`);
+      await loadScript(`${PDFJS}/pdf.worker.min.js`); // runs on the page, since workers from other sites are blocked
+      const lib = window.pdfjsLib;
+      if (!lib) throw new Error("the PDF reader didn't start");
+      lib.GlobalWorkerOptions.workerSrc = `${PDFJS}/pdf.worker.min.js`;
+      return lib;
+    })().catch((e) => { pdfReady = null; throw e; });
+    return pdfReady;
+  }
+
+  async function readFile(file) {
+    const name = file.name.toLowerCase();
+    if (name.endsWith(".pdf") || file.type === "application/pdf") {
+      const lib = await pdfjs();
+      const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
+      const pages = [];
+      for (let i = 1; i <= Math.min(doc.numPages, 200); i++) {
+        const content = await (await doc.getPage(i)).getTextContent();
+        pages.push(content.items.map((it) => it.str + (it.hasEOL ? "\n" : " ")).join(""));
+      }
+      return pages.join("\n\n");
+    }
+    const raw = await file.text();
+    if (/\.html?$/.test(name) || file.type === "text/html") {
+      const marked = raw.replace(/<(\/?(?:p|div|li|h[1-6]|br|tr|section|article|ul|ol|table))\b[^>]*>/gi, "\n<$1>");
+      const doc = new DOMParser().parseFromString(marked, "text/html");
+      doc.querySelectorAll("script, style, noscript, nav, header, footer, svg").forEach((n) => n.remove());
+      return (doc.body?.textContent || "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
+    }
+    return raw;
+  }
+
+  async function takeFile(file) {
+    if (file.size > 25 * 1024 * 1024) { out().replaceChildren(problem({ userMessage: "That file is over 25 MB. Try the policy's own page or a text copy." })); return; }
+    out().replaceChildren(el("p", { class: "busy", text: `Reading ${file.name}...` }));
+    try {
+      const text = (await readFile(file)).trim();
+      if (text.length < 200) throw new Error("no readable text was found in it");
+      $("#pol-paste").value = text;
+      scan();
+    } catch (err) {
+      out().replaceChildren(problem({ userMessage: `Couldn't read that file: ${err.message}. Try pasting the text instead.` }));
+    }
+  }
+
+  function currentText() {
+    return $("#pol-paste").value.trim();
+  }
+
+  function scan() {
+    const text = currentText();
+    if (asLink(text)) { out().replaceChildren(problem({ userMessage: "This check can't open a link. Open the policy yourself, copy its text and paste it above." })); return; }
+    if (text.length < 200) { out().replaceChildren(problem({ userMessage: "Add a policy first. Drop a file or paste the text." })); return; }
+    const found = Policy.highlight(text);
+    const wrap = el("div", { class: "found" }, gradeLine(Core.readability(text)),
+      el("p", { class: "hint", text: "These sentences were matched by keyword. A match can't show what a sentence allows, so read each one." }));
+    const list = (items, none) => items.length ? el("ul", {}, items.map((s) => el("li", { text: s }))) : el("p", { class: "hint", text: none });
+    for (const q of QS) wrap.append(el("h4", { text: q.text }), list(found[q.id], "No sentences mention this topic."));
+    wrap.append(el("h4", { text: "Opt-out and control options" }), list(found.opt_out, "No sentences mention opting out."));
+    out().replaceChildren(wrap);
+  }
+
+  // A link typed or pasted on its own: "https://..." or "www...." or "example.com/privacy".
+  function asLink(value) {
+    const v = String(value ?? "").trim();
+    if (!v || /\s/.test(v)) return null;
+    const withScheme = /^https?:\/\//i.test(v) ? v : /^(www\.|[a-z0-9-]+(\.[a-z0-9-]+)+\/)/i.test(v) ? `https://${v}` : null;
+    try { return withScheme ? new URL(withScheme).href : null; } catch { return null; }
+  }
+
+  let started = false;
+  async function init() {
+    if (started) return;
+    started = true;
+    const drop = $("#pol-drop");
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer?.files?.[0]; if (f) takeFile(f); });
+    $("#pol-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (f) takeFile(f); });
+    $("#pol-scan").addEventListener("click", scan);
+    $("#pol-picks").addEventListener("change", renderCompare);
+    $("#exp-data-csv").addEventListener("click", (e) => saveLibrary(e.currentTarget));
+    for (const b of $$("[data-jump]")) b.addEventListener("click", () => {
+      const target = $(`#${b.dataset.jump}`);
+      target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      target.focus({ preventScroll: true });
+    });
+    $("#pol-find").addEventListener("input", filterLibrary);
+    $("#pol-kind").addEventListener("change", filterLibrary);
+    try {
+      const data = await getJSON("data/platforms/index.json");
+      index = data.platforms || [];
+      $("#pol-checked").textContent = `The summaries use copies of each policy saved by ${day(data.checked)}.`;
+    } catch {
+      $("#pol-library").replaceChildren(problem({ userMessage: "The library didn't load. Reload the page to try again." }));
+      started = false;
+      return;
+    }
+    const groups = byKind(index);
+    $("#pol-kind").replaceChildren(el("option", { value: "", text: "All kinds" }), ...groups.map(([k, heading, list]) => el("option", { value: k, text: `${heading} (${list.length})` })));
+    $("#pol-sort").addEventListener("change", sortLibrary);
+    $("#pol-library").replaceChildren(
+      el("div", { class: "library" }, [...index].sort(libraryOrder()).map((p) => {
+        const b = el("button", { type: "button", "data-id": p.id, "data-kind": p.kind }, el("strong", { text: p.name }), el("span", { text: KIND[p.kind] || shortCompany(p) }));
+        b.addEventListener("click", () => { location.hash = `app/${p.id}`; });
+        return b;
+      })),
+      el("p", { class: "hint", id: "pol-none", hidden: true, text: "No app in the library matches. Check the spelling, or check its policy further down this page." }));
+    for (const sel of $$("#pol-picks select")) sel.replaceChildren(...appOptions(index, "Choose an app"));
+    $("#exp-data-n").textContent = index.length;
+    filterLibrary();
+  }
+
+  // The company's plain name for a library button: no clauses in brackets, and nothing if it repeats the app's name.
+  function shortCompany(p) {
+    const c = String(p.company || "").split(/\s*[(;]/)[0].replace(/,?\s*doing business as.*$/i, "").trim();
+    return c && c.toLowerCase() !== p.name.toLowerCase() ? c : "";
+  }
+
+  // The library's order. "Most popular" uses each app's popularity band from the index
+  // (1 is the most popular; an app with no band counts as 3), then the name. "A to Z" uses the name.
+  function libraryOrder() {
+    const byName = (a, b) => a.name.localeCompare(b.name);
+    return $("#pol-sort").value === "name" ? byName : (a, b) => (a.pop ?? 3) - (b.pop ?? 3) || byName(a, b);
+  }
+
+  // Puts the library's buttons in the chosen order. The search and kind filter stay as they are.
+  function sortLibrary() {
+    const lib = $("#pol-library .library");
+    if (!lib) return;
+    const entry = Object.fromEntries(index.map((p) => [p.id, p]));
+    const order = libraryOrder();
+    lib.append(...[...lib.children].sort((x, y) => order(entry[x.dataset.id], entry[y.dataset.id])));
+  }
+
+  // Shows only the apps that match the search box and the kind filter.
+  function filterLibrary() {
+    const q = Core.normalize($("#pol-find").value).toLowerCase();
+    const kind = $("#pol-kind").value;
+    let shown = 0;
+    for (const b of $$("#pol-library button")) {
+      const p = index.find((x) => x.id === b.dataset.id);
+      const hit = (!kind || b.dataset.kind === kind) && (!q || searchText(p).includes(q));
+      b.hidden = !hit;
+      if (hit) shown++;
+    }
+    $("#pol-none").hidden = shown > 0;
+    $("#pol-count").textContent = q || kind ? `${shown} of ${index.length} apps` : `${index.length} apps`;
+  }
+
+  return { init, receipt };
+})();
+
+// ---- One app's page: its summary, then the next steps with the app filled in ----------
+
+const AppPage = (() => {
+  // The complaint page's "What kind of app" answer for each library kind.
+  const LAW_KIND = { "period-tracker": "tracker", "fertility-tracker": "tracker", "pregnancy-app": "tracker", "baby-app": "tracker", "mood-tracker": "tracker", "sleep-app": "tracker", "fitness-app": "tracker", "diet-app": "tracker", "medication-tracker": "tracker", "therapy-platform": "therapy-app", "mental-health-app": "therapy-app", "meditation-app": "therapy-app", "ai-companion": "ai-chatbot", "rx-savings": "rx-savings", "symptom-checker": "symptom-checker", "telehealth": "telehealth", "wearable": "wearable", "glucose-monitor": "wearable", "heart-monitor": "wearable", "genetic-testing": "genetic-test", "health-info": "other" };
+
+  function nextSteps(p) {
+    const laws = el("a", { href: "#regulated", text: "Laws in your state" });
+    const report = el("a", { href: "#report", text: `File a complaint about ${p.name}` });
+    report.addEventListener("click", (e) => { e.preventDefault(); goTo("report", "rep-h", () => Report.prefill(p.name, null, LAW_KIND[p.kind])); });
+    return el("section", { class: "app-next", "aria-labelledby": "app-next-h" },
+      el("h2", { id: "app-next-h", text: "Next steps" }),
+      el("ul", {}, el("li", {}, report), el("li", {}, laws)));
+  }
+
+  let turn = 0;
+  async function show(id) {
+    const mine = ++turn;
+    const box = $("#app-page");
+    box.replaceChildren(el("p", { class: "busy", text: "Opening the summary..." }));
+    let p;
+    try { p = await libraryEntry(id); }
+    catch {
+      if (mine !== turn) return;
+      box.replaceChildren(problem({ userMessage: "That app isn't in the library. Search the library, or check its policy from a file or pasted text." }), el("p", {}, el("a", { href: "#policies", text: "Go to the library" })));
+      return;
+    }
+    if (mine !== turn) return;
+    box.replaceChildren(Policies.receipt(p), nextSteps(p));
+    $("#app-page .r-title")?.focus({ preventScroll: true });
+  }
+  return { show };
+})();
+
+// ---- About the app (on the complaint page): six questions and the laws they point to
+
+const AppCheck = (() => {
+  const QS = Engine.QUESTIONS;
+  const HINT = { provider_link: "If yes, HIPAA, the federal health privacy law, is likely to apply." };
+
+  function render() {
+    $("#rep-questions").replaceChildren(...QS.map((q) => el("fieldset", { id: `rep-q-${q.id}` }, el("legend", { text: q.text }),
+      HINT[q.id] ? el("p", { class: "hint", text: HINT[q.id] }) : null,
+      q.options.map(([value, label]) => el("div", { class: "choice" }, el("input", { type: "radio", name: `rep-${q.id}`, id: `rep-${q.id}-${value}`, value }), el("label", { for: `rep-${q.id}-${value}`, text: label }))))));
+  }
+
+  function answers() {
+    const a = {};
+    for (const q of QS) a[q.id] = $(`input[name="rep-${q.id}"]:checked`)?.value;
+    return a;
+  }
+
+  function setAnswer(qid, value, note) {
+    const input = document.getElementById(`rep-${qid}-${value}`);
+    if (!input) return false;
+    input.checked = true;
+    const legend = $(`#rep-q-${qid} legend`);
+    legend.querySelector(".suggested")?.remove();
+    if (note) legend.append(el("span", { class: "suggested", text: note }));
+    return true;
+  }
+
+  // The laws for these answers, grouped by how likely each one is to apply.
+  function laws(results, state) {
+    const titles = { likely: "Likely applies", possible: "Might apply", unlikely: "Unlikely to apply" };
+    const groups = [];
+    for (const key of ["likely", "possible", "unlikely"]) {
+      const items = results.filter((r) => r.result === key);
+      if (!items.length) continue;
+      const section = el("section", { class: `verdict ${key}` }, el("h3", { text: titles[key] }));
+      for (const { regime, why } of items) {
+        const main = el("div", {}, el("h4", { text: regime.name }), el("p", { text: why }));
+        const rights = Engine.rightsFor(regime, state);
+        if (key !== "unlikely" && rights.length) {
+          main.append(el("p", { text: "Your rights under this law:" }), el("ul", {}, rights.map((r) => el("li", { text: r }))));
+        }
+        const margin = el("div", { class: "margin" });
+        const cites = el("p", { class: "cites" }, "Sources: ");
+        regime.citations.forEach((c, i) => { if (i) cites.append("; "); cites.append(link(c.url, c.label)); });
+        cites.append(".");
+        if (regime.status) margin.append(el("p", { class: "law-status", text: lawStatus(regime, state) }));
+        margin.append(cites);
+        section.append(el("article", { class: "regime" }, main, margin));
+      }
+      groups.push(section);
+    }
+    return groups;
+  }
+
+  return { QS, render, answers, setAnswer, laws };
+})();
+
+// ---- Laws by state ---------------------------------------------------------------------
+
+const Regulated = (() => {
+  let regimes = [];
+
+  // ---- Laws by state: a tile map, a key that lists every state, and one state's summary
+
+  // Where each tile sits on an 11 by 8 grid: [column, row], roughly where the state is.
+  const TILES = { AK: [0, 0], ME: [10, 0], VT: [9, 1], NH: [10, 1],
+    WA: [0, 2], ID: [1, 2], MT: [2, 2], ND: [3, 2], MN: [4, 2], IL: [5, 2], WI: [6, 2], MI: [7, 2], NY: [8, 2], RI: [9, 2], MA: [10, 2],
+    OR: [0, 3], NV: [1, 3], WY: [2, 3], SD: [3, 3], IA: [4, 3], IN: [5, 3], OH: [6, 3], PA: [7, 3], NJ: [8, 3], CT: [9, 3],
+    CA: [0, 4], UT: [1, 4], CO: [2, 4], NE: [3, 4], MO: [4, 4], KY: [5, 4], WV: [6, 4], VA: [7, 4], MD: [8, 4], DE: [9, 4],
+    AZ: [1, 5], NM: [2, 5], KS: [3, 5], AR: [4, 5], TN: [5, 5], NC: [6, 5], SC: [7, 5], DC: [8, 5],
+    OK: [3, 6], LA: [4, 6], MS: [5, 6], AL: [6, 6], GA: [7, 6],
+    HI: [0, 7], TX: [3, 7], FL: [8, 7] };
+  // How much a state adds, from the strongest kind of law it has. A law can set its own `map_level`
+  // (for example, a privacy law that covers only the very largest companies).
+  const LEVEL_OF_KIND = { "health-data": 3, "medical-confidentiality": 3, "general-privacy": 2, "reproductive": 1, "health-location": 1, "genetic": 1, "biometric": 1, "ai-mental-health": 1, "data-broker": 1 };
+  const LEVELS = ["None of the state laws on this list", "Laws for some kinds of health data only", "A general privacy law that treats some health data as sensitive", "A law for health data from apps"];
+  const lawLevel = (r) => r.map_level ?? LEVEL_OF_KIND[r.kind] ?? 1;
+  const STATE_NAME = Object.fromEntries(Engine.STATES);
+  let channels = null;
+
+  const forState = (code) => regimes.filter((r) => r.level === "state" && r.states?.includes(code));
+  const stateLaws = (code) => forState(code).filter((r) => r.in_force !== false).sort((x, y) => lawLevel(y) - lawLevel(x));
+  const comingLaws = (code) => forState(code).filter((r) => r.in_force === false);
+  // Laws that follow the company, not the reader (shield laws): listed for every other state, never counted on the map.
+  const otherStatesLaws = (code) => regimes.filter((r) => r.reach === "company" && r.in_force !== false && !r.states?.includes(code));
+  const levelOf = (code) => Math.max(0, ...stateLaws(code).map(lawLevel));
+
+  function drawMap(checked) {
+    const grid = $("#map-grid");
+    grid.replaceChildren(...Object.entries(TILES).map(([code, [col, row]]) => {
+      const level = levelOf(code);
+      const b = el("button", { type: "button", class: `tile l${level}`, "data-state": code, "aria-pressed": "false", title: `${STATE_NAME[code]}: ${LEVELS[level].toLowerCase()}`, style: `grid-column: ${col + 1}; grid-row: ${row + 1}` },
+        code, el("span", { class: "vh", text: `, ${STATE_NAME[code]}: ${LEVELS[level].toLowerCase()}` }));
+      b.addEventListener("click", () => showState(code));
+      return b;
+    }));
+    const byLevel = [3, 2, 1, 0].map((level) => [level, Object.keys(TILES).filter((c) => levelOf(c) === level).map((c) => STATE_NAME[c]).sort()]);
+    $("#map-key").replaceChildren(...byLevel.map(([level, names]) => el("li", {},
+      el("span", { class: `swatch l${level}`, "aria-hidden": "true" }),
+      el("strong", { text: `${LEVELS[level]} (${names.length})` }),
+      el("span", { class: "key-states", text: names.join(", ") }))));
+    for (const [code, name] of Engine.STATES) $("#map-pick").append(el("option", { value: code, text: name }));
+    $("#map-pick").addEventListener("change", (e) => { if (e.target.value) showState(e.target.value); });
+    $("#map-note").textContent = `The map shows laws in force on ${day(checked)}. Laws passed but not yet in force are listed in each state's summary. Data breach laws and other state laws may also apply.`;
+  }
+
+  function lawCard(r, code) {
+    const name = STATE_NAME[code];
+    const shared = r.states.length > 1;
+    // A law shared by several states: this state's own statute, and no notes about other states.
+    const cites = shared ? r.citations.filter((c) => c.label.includes(name)) : r.citations;
+    const rights = Engine.rightsFor(r, code);
+    const src = el("p", { class: "cites" }, cites.length > 1 ? "Sources: " : "Source: ");
+    cites.forEach((c, i) => { if (i) src.append("; "); src.append(link(c.url, c.label)); });
+    src.append(".");
+    const when = lawStatus(r, code);
+    const title = shared ? (r.short || r.name).replace("{state}", name) : r.name;
+    return el("article", { class: "map-law" },
+      el("h4", { text: title.charAt(0).toUpperCase() + title.slice(1) }),
+      el("p", { text: r.summary }),
+      rights.length ? [el("p", { class: "map-sub", text: "Your rights under this law:" }), el("ul", {}, rights.map((x) => el("li", { text: x })))] : null,
+      when ? el("p", { class: "law-status", text: when }) : null,
+      src);
+  }
+
+  function showState(code) {
+    const name = STATE_NAME[code];
+    const level = levelOf(code);
+    const laws = stateLaws(code);
+    for (const t of $$("#map-grid .tile")) t.setAttribute("aria-pressed", String(t.dataset.state === code));
+    $("#map-pick").value = code;
+    const ag = channels?.states?.find((s) => s.code === code);
+    const check = el("button", { type: "button", class: "primary", text: `File a complaint in ${name}` });
+    check.addEventListener("click", () => goTo("report", "rep-h", () => Report.prefill(null, code)));
+    const again = el("a", { href: "#map-h", text: "Choose another state" });
+    again.addEventListener("click", (e) => { e.preventDefault(); $("#map-h").scrollIntoView({ block: "start" }); $(`#map-grid .tile[data-state="${code}"]`).focus({ preventScroll: true }); });
+    const box = $("#map-state");
+    box.replaceChildren(
+      el("h3", { text: name }),
+      el("p", { class: "map-level" }, el("span", { class: `swatch l${level}`, "aria-hidden": "true" }), LEVELS[level]),
+      ...(laws.length
+        ? laws.map((r) => lawCard(r, code))
+        : [el("p", { text: `None of the state privacy laws this site tracks apply in ${name}. Federal laws still apply, and ${name}'s attorney general can act against unfair or deceptive business practices.` })]),
+      ...(comingLaws(code).length ? [el("h4", { text: "Passed, not yet in force" }), el("ul", {}, comingLaws(code).map((r) => {
+        const law = (r.short || r.name).replace("{state}", name).replace(/^the /, "The ").replace(/^./, (c) => c.toUpperCase());
+        const st = statusText(r.status);
+        return el("li", {}, `${/^This law\b/.test(st) ? st.replace(/^This law/, law) : `${law}. ${st}`} `, ...r.citations.filter((c) => r.states.length < 2 || c.label.includes(name)).slice(0, 1).map((c) => link(c.url, "Source")));
+      }))] : []),
+      ...(otherStatesLaws(code).length ? [el("h4", { text: "Other states' laws that can protect you" }), ...otherStatesLaws(code).map((r) => el("p", {}, `${r.summary} `, ...r.citations.slice(0, 1).map((c) => link(c.url, "Source"))))] : []),
+      el("h4", { text: "Federal laws in every state" }),
+      el("ul", {},
+        el("li", { text: "The FTC Act, which bans unfair or deceptive business practices, covers most health apps." }),
+        el("li", { text: "The FTC's Health Breach Notification Rule also covers most health apps. It makes them tell you when your health data is breached." }),
+        el("li", { text: "COPPA, the federal children's privacy law, covers apps for children under 13." }),
+        el("li", { text: "HIPAA covers an app only when it works for your doctor, hospital or health plan." }),
+        el("li", { text: "Federal rules also stop companies from selling Americans' health data to certain foreign countries, such as China and Russia." })),
+      el("h4", { text: "Where to file a complaint" }),
+      ...(ag ? [el("p", { class: "map-complain" }, `${name}'s complaint office is the ${ag.office.replace(/^the /i, "")}. File `, link(ag.complaint_url, "online"), ag.phone ? ` or call ${ag.phone}.` : ".")]
+        : [el("p", { text: `In ${name}, file with the attorney general.` })]),
+      el("div", { class: "actions" }, check),
+      el("p", { class: "map-links" }, again));
+    box.hidden = false;
+    box.scrollIntoView({ block: "start" });
+    box.focus({ preventScroll: true });
+  }
+
+  let started = false;
+  async function init() {
+    if (started) return;
+    started = true;
+    getJSON("data/channels.json").then((c) => { channels = c; }, () => {});
+    try {
+      const data = await getJSON("data/regimes.json");
+      regimes = data.regimes || [];
+      drawMap(data.checked);
+    } catch {
+      $("#map-grid").replaceChildren(problem({ userMessage: "The map didn't load. Reload the page to try again." }));
+      started = false;
+    }
+  }
+
+  return { init };
+})();
+
+// ---- Report a harmful app --------------------------------------------------------------
+
+const Report = (() => {
+  let data = null;
+  let regimes = [];
+  const stateSel = () => $("#rep-state");
+
+  const answers = () => ({
+    categories: $$("#rep-categories input:checked").map((i) => i.value),
+    provider: AppCheck.answers().provider_link || "unsure",
+    state: stateSel().value,
+    service: $("#rep-service").value,
+  });
+
+  function card(r, a) {
+    const li = el("li");
+    const why = r.reasons.map((w) => el("p", { text: w }));
+    const national = (data.national || []).find((c) => c.id === r.id);
+    if (national) {
+      li.append(el("h3", { text: national.agency || national.name }), ...why);
+      if (national.what_happens) li.append(el("p", { class: "after", text: national.what_happens }));
+      li.append(el("p", {}, link(national.url, national.form_name ? `Open the ${national.form_name}` : "Open the complaint page")));
+      return li;
+    }
+    if (r.id === "state-ag") {
+      const s = (data.states || []).find((x) => x.code === a.state);
+      li.append(el("h3", { text: s ? `${s.name} attorney general` : "Your state attorney general" }), ...why);
+      if (s) {
+        li.append(el("p", {}, `${s.name}'s complaint office is the ${s.office.replace(/^the /i, "")}. File `, link(s.complaint_url, "online"), s.phone ? ` or call ${s.phone}.` : "."));
+      } else {
+        li.append(el("p", { class: "after", text: "Choose your state above to get the right office and link." }));
+      }
+      return li;
+    }
+    if (r.id === "app-store") {
+      li.append(el("h3", { text: "The app store you downloaded it from" }), ...why);
+      li.append(el("ul", {}, (data.platforms || []).map((p) => el("li", {}, el("p", {}, link(p.url, p.name)), p.how ? el("p", { text: p.how }) : null))));
+      return li;
+    }
+    if (r.id === "watchdogs") {
+      li.append(el("h3", { text: "Researchers and watchdogs who test health apps" }), ...why);
+      li.append(el("p", {}, el("a", { href: "#experts", text: "Research group directory" })));
+      return li;
+    }
+    if (r.id === "company") {
+      li.append(el("h3", { text: a.service.trim() ? `${a.service.trim()} itself` : "The company itself" }), ...why);
+      li.append(el("p", { class: "after", text: "Look for a privacy contact near the end of the app's privacy policy." }));
+      return li;
+    }
+    return null;
+  }
+
+  function showRoutes() {
+    const a = answers();
+    const routes = Routes.route(a, data);
+    $("#rep-routes").replaceChildren(...(routes.length ? routes.map((r) => card(r, a)).filter(Boolean) : [el("li", { text: "Choose at least one thing that happened, then try again." })]));
+    const app = AppCheck.answers();
+    const unanswered = AppCheck.QS.some((q) => !app[q.id]);
+    $("#rep-laws").replaceChildren(...(!regimes.length ? [el("p", { text: "The list of laws didn't load. Reload the page to try again." })]
+      : unanswered ? [el("p", { text: "Answer the questions about the app above to see which laws may apply." })]
+        : AppCheck.laws(Engine.evaluate(regimes, { ...app, state: a.state }), a.state)));
+    $("#rep-results").hidden = false;
+    $("#rep-packet-section").hidden = !routes.length;
+    renderPacket();
+    return routes.length;
+  }
+
+  function packetFields() {
+    const a = answers();
+    return {
+      service: a.service, categories: a.categories,
+      dates: $("#rep-p-dates").value, what: $("#rep-p-what").value, said: $("#rep-p-said").value,
+      effect: $("#rep-p-effect").value, done: $("#rep-p-done").value,
+      evidence: $$("#rep-packet-form input[type=checkbox]:checked").map((i) => i.value),
+    };
+  }
+  const today = () => new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const renderPacket = () => { $("#rep-packet").textContent = Routes.buildPacket(packetFields(), today()); };
+
+  // From an app's page: its name and kind. From the map: the state.
+  // After a state is chosen: show the problems, each with the laws there that may back it.
+  function showForState() {
+    const code = stateSel().value;
+    $("#rep-after-state").hidden = !code;
+    if (!code) return;
+    const s = (data?.states || []).find((x) => x.code === code);
+    const name = s?.name || null;
+    for (const c of Routes.CATEGORIES) {
+      const box = $(`#rep-cat-${c.id}-laws`);
+      const l = Routes.lawsFor(c.id, s ? code : "", name, regimes);
+      const all = [...l.state, ...l.federal];
+      const list = all.length < 2 ? all.join("") : `${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}`;
+      box.textContent = `${all.length ? `This may fall under ${list}.` : ""}${l.none ? ` No ${name} law on this list gives you this right.` : ""}`.trim();
+    }
+  }
+
+  function prefill(name, state, kind) {
+    if (kind) AppCheck.setAnswer("service_type", kind, "(filled in from the app's summary)");
+    if (name) {
+      $("#rep-service").value = name;
+      $("#rep-service").dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    if (state) {
+      if (![...stateSel().options].some((o) => o.value === state)) { pendingState = state; return; }
+      stateSel().value = state;
+      stateSel().dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  }
+  let pendingState = null;
+
+  let started = false;
+  async function init() {
+    if (started) return;
+    started = true;
+    AppCheck.render();
+    $("#rep-categories").replaceChildren(...Routes.CATEGORIES.map((c) => el("div", { class: "choice" },
+      el("input", { type: "checkbox", id: `rep-cat-${c.id}`, value: c.id, "aria-describedby": `rep-cat-${c.id}-laws` }),
+      el("div", {}, el("label", { for: `rep-cat-${c.id}`, text: c.label }), el("p", { class: "cat-laws", id: `rep-cat-${c.id}-laws` })))));
+    stateSel().addEventListener("change", showForState);
+    $("#rep-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!data) return;
+      showRoutes();
+      $("#rep-results").scrollIntoView({ block: "start" });
+      $("#rep-results-h").focus({ preventScroll: true });
+    });
+    $("#rep-packet-form").addEventListener("input", renderPacket);
+    $("#rep-form").addEventListener("input", () => { if (!$("#rep-packet-section").hidden) renderPacket(); });
+    $("#rep-copy").addEventListener("click", async () => {
+      const text = $("#rep-packet").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        $("#rep-copy-status").textContent = "Copied. Paste it into the form's description box.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($("#rep-packet"));
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        $("#rep-copy-status").textContent = "Copying isn't allowed here, so the text is selected. Press Ctrl+C or Cmd+C to copy it.";
+      }
+    });
+    $("#rep-download").addEventListener("click", () => {
+      try {
+        browserDownload("health-app-complaint.txt", $("#rep-packet").textContent);
+        $("#rep-copy-status").textContent = "Saved.";
+      } catch {
+        $("#rep-copy-status").textContent = "Saving isn't available here. Copy the text instead.";
+      }
+    });
+    getJSON("data/regimes.json").then((d) => { regimes = d.regimes || []; if (stateSel().value) showForState(); }, () => {});
+    try {
+      data = await getJSON("data/channels.json");
+    } catch {
+      $("#rep-form").prepend(problem({ userMessage: "The list of reporting channels didn't load. Reload the page to try again." }));
+      started = false;
+      return;
+    }
+    $("#rep-checked").textContent = `These links were last checked on ${day(data.checked)}.`;
+    for (const s of [...(data.states || [])].sort((x, y) => x.name.localeCompare(y.name))) stateSel().append(el("option", { value: s.code, text: s.name }));
+    stateSel().append(el("option", { value: "other", text: "Somewhere else, or I'd rather not say" }));
+    if (pendingState) { stateSel().value = pendingState; pendingState = null; }
+    if (stateSel().value) showForState();
+  }
+
+  return { init, prefill };
+})();
+
+// ---- Expert network -------------------------------------------------------------------
+
+const Experts = (() => {
+  const TAGS = {
+    "data-flow-testing": "Analysis of app data flows", "policy-practice-mismatch": "Gaps between policies and practice",
+    "third-party-trackers": "Trackers and ad code in apps", "childrens-apps": "Children's apps",
+    "reproductive-health": "Period, fertility and pregnancy data", "mental-health-apps": "Mental health apps",
+    "data-brokers": "Data brokers", "hospital-telehealth-tracking": "Tracking on hospital and telehealth sites",
+    "policy-readability": "How readable policies are", "consent-design": "Consent and opt-out design",
+    "consumer-surveys": "What people expect", "health-privacy-law": "Health privacy law",
+  };
+  const TYPES = {
+    "university-lab": "University lab", "nonprofit-watchdog": "Nonprofit watchdog", "newsroom": "Newsroom",
+    "research-institute": "Research institute", "policy-institute": "Policy institute",
+  };
+  let orgs = [];
+  const panel = new Set();
+
+  function filtered() {
+    const text = $("#exp-text").value.trim().toLowerCase();
+    const type = $("#exp-type").value;
+    const tags = $$("#exp-tags input:checked").map((i) => i.value);
+    return orgs.filter((o) => {
+      if (type && o.type !== type) return false;
+      if (tags.length && !tags.every((t) => o.tags.includes(t))) return false;
+      if (text) {
+        const hay = [o.name, o.parent, o.location, o.summary, o.lead, ...o.tags.map((t) => TAGS[t] || t)].join(" ").toLowerCase();
+        if (!hay.includes(text)) return false;
+      }
+      return true;
+    });
+  }
+
+  function orgCard(o) {
+    const inPanel = panel.has(o.id);
+    const btn = el("button", { type: "button", class: inPanel ? "primary" : null, "aria-pressed": String(inPanel), text: inPanel ? "Remove from your panel" : "Add to your panel" });
+    btn.addEventListener("click", () => { inPanel ? panel.delete(o.id) : panel.add(o.id); renderAll(); $(`#exp-org-${o.id} button`)?.focus(); });
+    return el("article", { class: "card", id: `exp-org-${o.id}` },
+      el("h3", { text: o.name }),
+      el("p", { class: "meta", text: [o.parent, TYPES[o.type] || o.type, o.location, o.lead ? `led by ${o.lead}` : null].filter(Boolean).join(", ") }),
+      el("p", { text: o.summary }),
+      el("p", { class: "meta", text: `Studies ${o.tags.map((t) => (TAGS[t] || t).toLowerCase()).join(", ")}` }),
+      el("p", { class: "small", text: "Evidence of their work" }),
+      el("ul", {}, (o.evidence || []).map((e) => el("li", {}, link(e.url, e.title), e.year ? ` (${e.year})` : ""))),
+      ...(o.conflicts ? [el("p", { class: "small", text: "Possible conflict of interest" }), el("p", { class: "conflict", text: o.conflicts })] : []),
+      el("div", { class: "actions" }, link(o.contact_url, "Contact page"), btn));
+  }
+
+  function renderList() {
+    const rows = filtered();
+    $("#exp-count").textContent = `${rows.length} of ${orgs.length} groups`;
+    $("#exp-orgs").replaceChildren(...(rows.length ? rows.map(orgCard) : [el("p", { class: "hint", text: "No groups match. Clear a filter." })]));
+  }
+
+  function renderPanel() {
+    const chosen = orgs.filter((o) => panel.has(o.id));
+    const cov = [];
+    const conflicts = chosen.filter((o) => o.conflicts).length;
+    if (conflicts) cov.push(el("li", { class: "gap", text: `${conflicts} with a possible conflict of interest` }));
+    $("#exp-coverage").replaceChildren(...cov);
+    $("#exp-panel-list").replaceChildren(...chosen.map((o) => el("li", { text: o.name })));
+    $("#exp-panel-empty").hidden = chosen.length > 0;
+    $("#exp-export-panel").disabled = !chosen.length;
+  }
+
+  // Topics that one group or none in the directory studies.
+  function renderGaps() {
+    const few = Object.entries(TAGS).map(([t, label]) => [label, orgs.filter((o) => o.tags.includes(t)).length]).filter(([, n]) => n <= 1);
+    $("#exp-gaps").replaceChildren(...(few.length
+      ? few.map(([label, n]) => el("li", { text: `${label}: ${n ? "one group" : "no groups"}` }))
+      : [el("li", { text: "Every topic has at least two groups." })]));
+  }
+
+  function renderAll() { renderList(); renderPanel(); }
+
+  function csv(rows) {
+    const cols = ["name", "parent", "type", "location", "lead", "tags", "contact_url", "evidence", "conflicts", "checked"];
+    const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    return [cols.join(","), ...rows.map((o) => [o.name, o.parent, TYPES[o.type] || o.type, o.location, o.lead,
+      o.tags.map((t) => TAGS[t] || t).join("; "), o.contact_url,
+      (o.evidence || []).map((e) => e.url).join(" "), o.conflicts, o.checked].map(cell).join(","))].join("\n");
+  }
+
+  function saveCsv(filename, rows) {
+    const status = $("#exp-save-status");
+    const text = csv(rows);
+    try {
+      browserDownload(filename, text);
+      status.replaceChildren("Saved.");
+    } catch {
+      const area = el("textarea", { rows: 6, readonly: true, "aria-label": "Spreadsheet text" });
+      area.value = text;
+      status.replaceChildren("Saving isn't available here. Copy this text into a file ending in .csv.", area);
+      area.select();
+    }
+  }
+
+  let started = false;
+  async function init() {
+    if (started) return;
+    started = true;
+    for (const [v, t] of Object.entries(TYPES)) $("#exp-type").append(el("option", { value: v, text: t }));
+    $("#exp-tags").replaceChildren(...Object.entries(TAGS).map(([v, t]) => el("div", { class: "choice" }, el("input", { type: "checkbox", id: `exp-t-${v}`, value: v }), el("label", { for: `exp-t-${v}`, text: t }))));
+    $("#exp-filters").addEventListener("input", renderList);
+    $("#exp-filters").addEventListener("submit", (e) => e.preventDefault());
+    $("#exp-export-panel").addEventListener("click", () => saveCsv("expert-panel.csv", orgs.filter((o) => panel.has(o.id))));
+    $("#exp-export-all").addEventListener("click", () => saveCsv("expert-directory.csv", filtered()));
+    try {
+      const data = await getJSON("data/orgs.json");
+      orgs = (data.orgs || []).sort((a, b) => a.name.localeCompare(b.name));
+      $("#exp-checked").replaceChildren(`The directory was last checked on ${day(data.checked)}. Listed groups can ask to be corrected or removed through the contact on `, el("a", { href: "#about", text: "Methods and sources" }), ".");
+    } catch {
+      $("#exp-orgs").replaceChildren(problem({ userMessage: "The directory didn't load. Reload the page to try again." }));
+      started = false;
+      return;
+    }
+    renderAll();
+    renderGaps();
+  }
+
+  return { init };
+})();
+
+// ---- Home: find your app, and Flo at a glance -----------------------------------
+
+// Goes to another view, then scrolls to one element in it.
+function goTo(view, targetId, after) {
+  location.hash = view;
+  setTimeout(() => {
+    after?.();
+    const t = targetId && document.getElementById(targetId);
+    if (!t) return;
+    t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    t.focus({ preventScroll: true });
+  }, 80);
+}
+for (const a of $$("a[data-go]")) a.addEventListener("click", (e) => { e.preventDefault(); goTo(a.getAttribute("href").slice(1), a.dataset.go); });
+
+const Home = (() => {
+  const POPULAR = ["flo", "myfitnesspal", "betterhelp", "oura"];
+  const SAMPLE = "flo";
+  let started = false;
+  let index = [];
+  const open = (id) => { location.hash = `app/${id}`; };
+  const stamp = (q, r) => (q === "deletion" || q === "collect" ? Policy.RETURNABLE_DELETE : Policy.RETURNABLE)[r];
+
+  function matches(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    const exact = index.filter((p) => p.name.toLowerCase() === q);
+    if (exact.length) return exact;
+    return index.filter((p) => searchText(p).includes(q));
+  }
+
+  function find(e) {
+    e.preventDefault();
+    const out = $("#home-find-out");
+    const query = $("#home-find").value.trim();
+    if (!query) { out.replaceChildren(el("p", { text: "Type an app's name first." })); return; }
+    const hits = matches(query);
+    if (hits.length === 1) { out.replaceChildren(); open(hits[0].id); return; }
+    if (hits.length > 1) {
+      out.replaceChildren(el("p", { text: `${hits.length} apps match. Pick one:` }),
+        el("ul", { class: "finder-hits" }, hits.slice(0, 12).map((p) => {
+          const b = el("button", { type: "button", class: "link", text: p.name });
+          b.addEventListener("click", () => open(p.id));
+          return el("li", {}, b, el("span", { class: "hint", text: ` ${KIND[p.kind] || ""}` }));
+        })));
+      return;
+    }
+    const check = el("button", { type: "button", class: "link", text: "Upload or paste its policy instead" });
+    check.addEventListener("click", () => goTo("policies", "pol-live-h"));
+    out.replaceChildren(el("p", {}, `${query} is not in the library. `, check));
+  }
+
+  async function sample() {
+    const box = $("#home-sample");
+    try {
+      const p = await libraryEntry(SAMPLE);
+      const items = Policy.QUESTIONS.map((q) => [q, (p.answers || []).find((a) => a.q === q.id)])
+        .filter(([, a]) => a && a.returnable !== "n/a" && stamp(a.q, a.returnable));
+      const more = el("button", { type: "button", text: `Read ${p.name}'s full summary` });
+      more.addEventListener("click", () => open(SAMPLE));
+      box.replaceChildren($("#sample-h"),
+        el("ul", {}, items.map(([q, a]) => el("li", {}, el("span", { text: q.text }), el("span", { class: `stamp ${a.returnable}`, text: stamp(a.q, a.returnable) })))),
+        more);
+    } catch {
+      box.replaceChildren($("#sample-h"), el("p", { class: "sample-meta", text: "This example didn't load. Reload the page to try again." }));
+    }
+  }
+
+  async function init() {
+    if (started) return;
+    started = true;
+    try { index = (await getJSON("data/platforms/index.json")).platforms || []; }
+    catch { $("#home-find-out").textContent = "The library didn't load. Reload the page to try again."; started = false; return; }
+    $("#home-lib-n").textContent = index.length;
+    $("#home-apps").replaceChildren(...[...index].sort((a, b) => a.name.localeCompare(b.name)).map((p) => el("option", { value: p.name })));
+    const popular = POPULAR.map((id) => index.find((p) => p.id === id)).filter(Boolean);
+    // A row of example apps. No commas between them: each is its own tap target, and loose
+    // punctuation drifted away from the names once the row wrapped on a phone.
+    $("#home-try").replaceChildren(el("span", { text: "Try" }), ...popular.map((p) => {
+      const b = el("button", { type: "button", class: "link", text: p.name });
+      b.addEventListener("click", () => open(p.id));
+      return b;
+    }));
+    $("#home-find-form").addEventListener("submit", find);
+    for (const a of $$("a[data-open]")) a.addEventListener("click", (e) => { e.preventDefault(); open(a.dataset.open); });
+    sample();
+  }
+  return { init };
+})();
+
+// ---- Start ----------------------------------------------------------------------
+
+inits.home = Home.init;
+inits.policies = Policies.init;
+inits.regulated = Regulated.init;
+inits.report = Report.init;
+inits.experts = () => { Experts.init(); Policies.init(); };
+addEventListener("hashchange", show);
+show();
+
+</script>
+</body></html>
