@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style><title>HAPI: Health App Privacy Index</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style><title>HAPI: The Health App Privacy Index</title>
 <meta name="description" content="Four tools for reading health app privacy policies that HIPAA doesn't cover, and for the FTC and state regulators who enforce them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .brand-name { font: 700 var(--s-small)/1.1 var(--text); font-stretch: 85%; }
 .brand-name > span { display: block; }
+.brand-name > .the, .title-name > .the { font-size: .62em; font-weight: 500; letter-spacing: .01em; line-height: 1.25; }
 .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
 .tabs a {
   flex: none; display: block; padding: .6rem .9rem .55rem; border-radius: 6px 6px 0 0;
@@ -106,7 +107,7 @@ h4 { font: 700 var(--s-body)/1.3 var(--text); margin: 1rem 0 .25rem; }
 p { margin: 0 0 1rem; max-width: 65ch; }
 a { color: var(--accent); text-underline-offset: .15em; text-decoration-thickness: 1px; transition: text-underline-offset .2s, color .2s; }
 a:hover { text-underline-offset: .3em; }
-.lede { font-size: var(--s-lead); line-height: 1.4; max-width: 40rem; }
+.lede { font-size: var(--s-lead); line-height: 1.4; max-width: 56rem; }
 .hint { color: var(--soft); font-size: var(--s-small); }
 .small { font-size: var(--s-small); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -175,11 +176,12 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .finder-hits { margin: 0; padding-left: 1.1rem; columns: 2; }
 .front-alt { margin: 1.1rem 0 0; }
 .sample { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; }
-.sample h2 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .3rem; }
+.sample h2 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .9rem; }
 .sample-meta { margin: 0 0 1rem; font-size: var(--s-small); color: var(--soft); }
-.sample ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .35rem; }
-.sample li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .55rem .7rem; background: var(--ground); font-size: var(--s-small); line-height: 1.35; }
+.sample ul { list-style: none; margin: 0 0 1.25rem; padding: 0; display: grid; gap: .45rem; }
+.sample li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .7rem .8rem; background: var(--ground); font-size: var(--s-small); line-height: 1.35; }
 .sample li .stamp { font-size: var(--s-small); border-width: 2px; padding: .25rem .4rem .2rem; white-space: nowrap; }
+@media (max-width: 560px) { .sample li { grid-template-columns: minmax(0, 1fr); gap: .45rem; justify-items: start; } }
 
 /* ---- What apps can do, how to use the site ---- */
 .tasks { padding-block: clamp(2rem, 4vw, 3rem); }
@@ -200,7 +202,7 @@ h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items
 .front-top + .tasks { padding-top: clamp(1.25rem, 2.5vw, 2rem); }
 .title-name { font-size: clamp(1.5rem, 1rem + 2.4vw, 3rem); line-height: 1; }
 .title-name > span { display: block; }
-.examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
+.examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 56rem; margin: 0 0 2.25rem; }
 .example-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .examples > h2 { margin: 0 0 1rem; }
 .view:not(.home) .examples { padding-block: 0; }
@@ -217,7 +219,7 @@ h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items
 .steps h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
 .steps li > p { margin: 0; }
 .steps .button { justify-self: start; }
-.next { font-size: var(--s-lead); margin: 2.25rem 0 0; padding-top: 1rem; border-top: 4px solid var(--ink); max-width: 46rem; }
+.next { font-size: var(--s-lead); margin: 2.25rem 0 0; padding-top: 1rem; border-top: 4px solid var(--ink); }
 @media (max-width: 860px) {
   .front { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
@@ -377,16 +379,22 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 }
 
 /* ---- Receipt (What did I agree to?) ---- */
-.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; max-width: 64rem; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; }
 .path { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; display: grid; grid-template-rows: auto 1fr auto; gap: .9rem; }
 .view:not(.home) .path h2 { margin: 0; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); }
 .path p { margin: 0; }
 .path button { justify-self: start; }
 @media (max-width: 720px) { .paths { grid-template-columns: minmax(0, 1fr); } }
-.lib-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, .9fr); gap: 0 1rem; align-items: end; max-width: 56rem; margin-bottom: 1.25rem; }
+.lib-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(0, .8fr); gap: 0 1rem; align-items: end; margin-bottom: 1.25rem; }
 .lib-tools .hint { margin: 0 0 .9rem; }
 .lib-tools label.field { margin-top: 0; }
 .lib-tools input, .lib-tools select { height: 3rem; }
+/* One arrow for every dropdown, set in from the edge. */
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 2.5rem; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230a0a0a' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .85rem center; background-size: .75rem auto;
+}
 @media (max-width: 640px) { .lib-tools { grid-template-columns: minmax(0, 1fr); } }
 .library { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
 .library button { text-align: left; font-weight: 400; background: var(--paper); display: grid; align-content: start; gap: .15rem; padding: .9rem 1rem; transition: background-color .2s, transform .2s var(--ease); }
@@ -424,9 +432,9 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 .how ol { margin: .25rem 0 .4rem; padding-left: 1.2rem; }
 .total { border-top: 4px solid var(--ink); padding-top: .85rem; margin: .25rem 0 0; font-size: var(--s-lead); line-height: 1.35; max-width: 42rem; }
 .total strong { font-weight: 800; }
-.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; max-width: 56rem; margin-bottom: 1rem; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0 1rem; margin-bottom: 1rem; }
 .picks select { width: 100%; }
-.drop { border: 4px dotted var(--line); padding: 1.5rem 1rem; text-align: center; max-width: 44rem; background: var(--paper); transition: background-color .2s; }
+.drop { border: 4px dotted var(--line); padding: 1.5rem 1rem; text-align: center; background: var(--paper); transition: background-color .2s; }
 .drop.over { border-color: var(--accent); background: var(--surface); }
 .drop p { margin: 0 auto .5rem; }
 .drop input[type=file] { margin: .4rem auto 0; max-width: 100%; }
@@ -448,20 +456,20 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 
 /* ---- Carbon copies (Report a harmful app) ---- */
 .slip {
-  background: var(--slip); padding: 1.25rem 1.35rem 1.35rem; margin: 2.5rem 0 3rem; max-width: 56rem;
+  background: var(--slip); padding: 1.25rem 1.35rem 1.35rem; margin: 2.5rem 0 3rem;
   border-bottom: 4px dotted color-mix(in srgb, var(--alert) 55%, transparent);
 }
 .slip h2 { margin: 0 0 .7rem; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem); color: var(--alert); }
 .slip ul { margin: 0; padding-left: 1.1rem; }
 .slip li { margin: .35rem 0; }
-.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 56rem; }
+.routes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
 .routes > li { background: var(--paper); padding: 1.1rem 1.25rem 1.2rem; }
 .routes h3 { font-size: var(--s-lead); line-height: 1.2; }
 .routes p { margin: .4rem 0; }
 .routes ul { padding-left: 1.1rem; margin: .3rem 0; }
 .after { font-size: var(--s-small); color: var(--soft); }
 .packet {
-  white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 1.1rem 1.25rem; max-width: 56rem;
+  white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); padding: 1.1rem 1.25rem;
   font: var(--s-body)/1.55 var(--text); border-left: 6px solid var(--ink); margin: 1.25rem 0 0;
 }
 
@@ -557,7 +565,10 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 .swatch { display: inline-block; width: 1.75rem; height: 1.75rem; flex: none; }
 .map-key .swatch { grid-row: span 2; }
 #map-note { margin-top: 1.5rem; }
-.map-state { margin-top: 2.5rem; background: var(--paper); padding: clamp(1.25rem, 3vw, 2rem); max-width: 56rem; }
+.statemap { margin-top: 2rem; }
+.map-hint { margin: .6rem 0 0; }
+#pol-paste, .lib-tools input, .lib-tools select, .picks select { max-width: none; }
+.map-state { margin-top: 2.5rem; background: var(--paper); padding: clamp(1.25rem, 3vw, 2rem); }
 .map-state h3 { font: 800 clamp(2rem, 1.4rem + 2vw, 3rem)/1 var(--display); font-stretch: 62%; margin: 0 0 .6rem; }
 .map-state h4 { font: 800 var(--s-lead)/1.15 var(--display); font-stretch: 62%; margin: 2rem 0 .5rem; }
 .map-level { display: flex; align-items: center; gap: .75rem; font-weight: 700; margin: 0 0 .5rem; }
@@ -595,7 +606,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 </head><body>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="#home"><span class="brand-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span><span class="brand-name"><span>Health App</span> <span>Privacy Index</span></span></a>
+    <a class="brand" href="#home"><span class="brand-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span><span class="brand-name"><span class="the">The</span> <span>Health App</span> <span>Privacy Index</span></span></a>
     <nav class="tabs" aria-label="Tools">
       <a href="#policies" data-tab="policies">The Library</a>
       <a href="#regulated" data-tab="regulated">Laws</a>
@@ -610,9 +621,9 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 <section class="view home" data-view="home" aria-labelledby="home-h">
   <section class="front front-top wrap" aria-labelledby="check-h">
     <div class="front-main">
-      <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span>Health App</span> <span>Privacy Index</span></span></h1>
+      <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span class="the">The</span> <span>Health App</span> <span>Privacy Index</span></span></h1>
       <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law, and the FTC Act.</p>
-      <h2 id="check-h" class="front-h">Find an app's privacy summary</h2>
+      <h2 id="check-h" class="front-h">App privacy summaries</h2>
       <form class="finder" id="home-find-form" role="search" novalidate>
         <label for="home-find">App name</label>
         <div class="finder-row">
@@ -635,12 +646,12 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <h2 id="tasks-h">How to use this site</h2>
     <ol class="steps">
       <li>
-        <h3>1. Review our privacy policy library</h3>
+        <h3>1. Search the library</h3>
         <p>Our library summarizes the privacy policies of <span id="home-lib-n">100</span> consumer health platforms and shows where you can opt out. For any other app, you can upload or paste its policy to see its reading level and the sentences about personal data.</p>
         <a class="button primary" href="#policies">Search policies</a>
       </li>
       <li>
-        <h3>2. Identify the laws that protect you</h3>
+        <h3>2. Check your state's laws</h3>
         <p>Pick your state on our map to see its health privacy laws, your rights under them, and where to complain.</p>
         <a class="button" href="#regulated">See laws by state</a>
       </li>
@@ -659,12 +670,12 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="tool-head">
       <div class="tool-intro">
         <h1 id="pol-h" tabindex="-1">The Library</h1>
-        <p class="lede">A privacy policy sets out what a consumer health platform may do with the data you give it. Most are long and written at a college reading level. This page summarizes more than 500 of them in plain language and shows where each one lets you opt out.</p>
+        <p class="lede">A privacy policy sets out what a consumer health platform may do with the data you give it. Most are long and written at a college reading level. The library's entries summarize more than 500 of them in plain language and show where each one lets you opt out.</p>
       </div>
     </div>
 
     <section class="examples" aria-labelledby="allow-h">
-      <h2 id="allow-h">What some policies allow</h2>
+      <h2 id="allow-h">Common data practices</h2>
       <ul class="example-list four">
         <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
         <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
@@ -675,7 +686,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
     <div class="paths">
       <div class="path">
-        <h2>In the library</h2>
+        <h2>Library entries</h2>
         <p>See what a consumer health platform's privacy policy allows, and how to opt out.</p>
         <button type="button" class="primary" data-jump="pol-lib-h">Search the library</button>
       </div>
@@ -687,7 +698,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </div>
 
     <section aria-labelledby="pol-lib-h">
-      <h2 id="pol-lib-h" tabindex="-1">Search the library</h2>
+      <h2 id="pol-lib-h" tabindex="-1">Library search</h2>
       <div class="lib-tools">
         <div><label class="field" for="pol-find">Find an app</label><input type="search" id="pol-find" autocomplete="off" placeholder="Name or company"></div>
         <div><label class="field" for="pol-kind">Kind of app</label><select id="pol-kind"><option value="">All kinds</option></select></div>
@@ -698,7 +709,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </section>
 
     <section aria-labelledby="pol-cmp-h">
-      <h2 id="pol-cmp-h" tabindex="-1">Compare apps side by side</h2>
+      <h2 id="pol-cmp-h" tabindex="-1">App comparison</h2>
       <div id="pol-picks" class="picks">
         <div><label class="field" for="pol-cmp-1">First app</label><select id="pol-cmp-1"></select></div>
         <div><label class="field" for="pol-cmp-2">Second app</label><select id="pol-cmp-2"></select></div>
@@ -707,14 +718,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <div class="table-scroll"><table id="pol-compare"></table></div>
     </section>
 
-    <section aria-labelledby="exp-data-h">
-      <h2 id="exp-data-h">Download the library</h2>
-      <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels, and the supporting quotes.</p>
-      <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
-    </section>
-
     <section aria-labelledby="pol-live-h">
-      <h2 id="pol-live-h" tabindex="-1">Check another policy</h2>
+      <h2 id="pol-live-h" tabindex="-1">Policy check</h2>
       <p>Upload or paste a privacy policy to see its reading level and the sentences about personal data.</p>
 
       <div id="pol-drop" class="drop">
@@ -728,6 +733,11 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
         <button type="button" class="primary" id="pol-scan">Check this policy</button>
       </div>
       <div id="pol-out" class="out" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="exp-data-h">
+      <h2 id="exp-data-h">Library data</h2>
+      <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
     </section>
 
     <p class="next">You can also <a href="#regulated">see the laws in your state</a> or <a href="#report">file a complaint</a>.</p>
@@ -745,16 +755,16 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="reg-h" tabindex="-1">Laws for consumer health platforms</h1>
+        <h1 id="reg-h" tabindex="-1">Health privacy laws</h1>
         <p class="lede">HIPAA, the federal health privacy law, applies to health care providers and insurers. It does not apply to most consumer health platforms. Those platforms fall under the FTC Act and, in some states, under state privacy and health data laws.</p>
       </div>
     </div>
 
-    <section class="statemap" aria-labelledby="map-h">
-      <h2 id="map-h">Laws by state</h2>
+    <section class="statemap" aria-label="Laws by state">
       <div class="map-layout">
         <div class="map-side">
           <div id="map-grid" class="map-grid" role="group" aria-label="States, by the laws they add"><p class="hint">Loading the map...</p></div>
+          <p class="hint map-hint">Pick a state to see its laws.</p>
           <label class="field" for="map-pick">Or choose from the list</label>
           <select id="map-pick"><option value="">Choose a state</option></select>
         </div>
@@ -783,13 +793,13 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <select id="rep-state"><option value="">Choose a state</option></select>
 
       <div id="rep-after-state" hidden>
-      <h2 id="rep-what-h">What happened?</h2>
+      <h2 id="rep-what-h">Complaint details</h2>
       <fieldset>
         <legend>Select all that apply.</legend>
         <div id="rep-categories"></div>
       </fieldset>
 
-      <h2>About the app</h2>
+      <h2>Platform details</h2>
       <label class="field" for="rep-apps">App or service</label>
       <select id="rep-apps"><option value="">Choose an app</option></select>
       <div id="rep-service-box" hidden>
@@ -805,18 +815,18 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
     <section id="rep-results" hidden aria-live="polite">
       <div id="rep-policy" hidden>
-        <h2 id="rep-policy-h">What the app's own policy says</h2>
+        <h2 id="rep-policy-h">The app's privacy policy</h2>
         <div id="rep-policy-out"></div>
       </div>
-      <h2 tabindex="-1" id="rep-results-h">Where to file, best fit first</h2>
+      <h2 tabindex="-1" id="rep-results-h">Agencies to contact</h2>
       <ol class="routes" id="rep-routes"></ol>
       <p>You can file with more than one of these.</p>
-      <h2 id="rep-laws-h">Laws that may apply</h2>
+      <h2 id="rep-laws-h">Applicable laws</h2>
       <div id="rep-laws"></div>
     </section>
 
     <section id="rep-packet-section" hidden>
-      <h2>Write your complaint</h2>
+      <h2>Complaint draft</h2>
       <form id="rep-packet-form" novalidate>
         <label class="field" for="rep-p-dates">When did it happen?</label>
         <input type="text" id="rep-p-dates" required placeholder="For example, I signed up in March 2025 and noticed in May">
@@ -1957,7 +1967,7 @@ const Policies = (() => {
   // your data usually share their steps, so a repeated set shows once.
   const ACTION = { ad_sharing: "Stop sharing for ads", training: "Opt out of AI training or research", keep_access: "Limit uses the app does not need", deletion: "Delete your data", collect: "Delete what it collected" };
   function todo(p, evidence) {
-    const box = el("section", { class: "todo", "aria-label": "How to opt out or delete your data" }, el("h3", { text: "How to opt out or delete your data" }));
+    const box = el("section", { class: "todo", "aria-label": "Opt-out and deletion steps" }, el("h3", { text: "Opt-out and deletion steps" }));
     const seen = new Set();
     let n = 0;
     for (const qid of ["ad_sharing", "training", "keep_access", "deletion", "collect"]) {
@@ -2316,7 +2326,6 @@ const Policies = (() => {
       el("p", { class: "hint", id: "pol-none", hidden: true, text: "No app in the library matches. Check the spelling, or check its policy further down this page." }));
     $("#pol-more").addEventListener("click", () => { libAll = !libAll; filterLibrary(); });
     for (const sel of $$("#pol-picks select")) sel.replaceChildren(...appOptions(index, "Choose an app"));
-    $("#exp-data-n").textContent = index.length;
     filterLibrary();
   }
 
@@ -2552,8 +2561,8 @@ const Regulated = (() => {
     const ag = channels?.states?.find((s) => s.code === code);
     const check = el("button", { type: "button", class: "primary", text: `File a complaint in ${name}` });
     check.addEventListener("click", () => goTo("report", "rep-h", () => Report.prefill(null, code)));
-    const again = el("a", { href: "#map-h", text: "Choose another state" });
-    again.addEventListener("click", (e) => { e.preventDefault(); $("#map-h").scrollIntoView({ block: "start" }); $(`#map-grid .tile[data-state="${code}"]`).focus({ preventScroll: true }); });
+    const again = el("a", { href: "#map-grid", text: "Choose another state" });
+    again.addEventListener("click", (e) => { e.preventDefault(); $("#map-grid").scrollIntoView({ block: "start" }); $(`#map-grid .tile[data-state="${code}"]`).focus({ preventScroll: true }); });
     const box = $("#map-state");
     box.replaceChildren(
       el("h3", { text: name }),
@@ -2566,8 +2575,8 @@ const Regulated = (() => {
         const st = statusText(r.status);
         return el("li", {}, `${/^This law\b/.test(st) ? st.replace(/^This law/, law) : `${law}. ${st}`} `, ...r.citations.filter((c) => r.states.length < 2 || c.label.includes(name)).slice(0, 1).map((c) => link(c.url, "Source")));
       }))] : []),
-      ...(otherStatesLaws(code).length ? [el("h4", { text: "Other states' laws that can protect you" }), ...otherStatesLaws(code).map((r) => el("p", {}, `${r.summary} `, ...r.citations.slice(0, 1).map((c) => link(c.url, "Source"))))] : []),
-      el("h4", { text: "Federal laws in every state" }),
+      ...(otherStatesLaws(code).length ? [el("h4", { text: "Other states' laws that may apply" }), ...otherStatesLaws(code).map((r) => el("p", {}, `${r.summary} `, ...r.citations.slice(0, 1).map((c) => link(c.url, "Source"))))] : []),
+      el("h4", { text: "Federal laws" }),
       el("ul", {},
         el("li", { text: "The FTC Act, which bans unfair or deceptive business practices, covers most consumer health platforms." }),
         el("li", { text: "The FTC's Health Breach Notification Rule also covers most consumer health platforms. It makes them tell you when your health data is breached." }),
@@ -2637,12 +2646,12 @@ const Report = (() => {
       return li;
     }
     if (r.id === "app-store") {
-      li.append(el("h3", { text: "The app store you downloaded it from" }), ...why);
+      li.append(el("h3", { text: "App stores" }), ...why);
       li.append(el("ul", {}, (data.platforms || []).map((p) => el("li", {}, el("p", {}, link(p.url, p.name)), p.how ? el("p", { text: p.how }) : null))));
       return li;
     }
     if (r.id === "watchdogs") {
-      li.append(el("h3", { text: "Researchers and watchdogs who test consumer health platforms" }), ...why);
+      li.append(el("h3", { text: "Research groups" }), ...why);
       li.append(el("p", {}, el("a", { href: "#experts", text: "Research group directory" })));
       return li;
     }
