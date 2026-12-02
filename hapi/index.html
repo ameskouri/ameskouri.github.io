@@ -109,12 +109,6 @@ a:hover { text-underline-offset: .3em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h1:focus, h2:focus { outline: none; }
 .foot-note { margin-top: 4rem; }
-.about { max-width: 46rem; margin-top: 2.5rem; }
-.about section { margin-bottom: 3rem; }
-.view:not(.home) .about h2 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); margin: 0 0 1rem; }
-.about li { margin-bottom: .6rem; }
-.refs { padding-left: 1.4rem; }
-.refs li { font-size: var(--s-small); }
 
 /* ---- Forms and buttons: square, flat, one fill each ---- */
 fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
@@ -557,7 +551,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 .cat-laws { margin: .15rem 0 .4rem; font-size: var(--s-small); color: var(--soft); max-width: 44rem; }
 .cat-laws:empty { display: none; }
 @media (max-width: 760px), (pointer: coarse) { #rep-categories .choice { align-items: flex-start; } #rep-categories .choice input { margin-top: .75rem; } }
-.formula { font-weight: 700; max-width: 44rem; margin: 1rem 0; padding: .6rem .8rem; background: var(--paper); }
+.grade-note { font-size: var(--s-small); color: var(--soft); max-width: 44rem; margin: 2rem 0 0; }
+.grade-note:focus { outline: none; }
 
 /* An outside link the viewer blocked: its address, ready to copy. */
 .blocked-link { display: block; margin: .35rem 0 .5rem; font-size: var(--s-small); color: var(--ink); }
@@ -579,7 +574,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <a href="#regulated" data-tab="regulated">Laws</a>
       <a href="#report" data-tab="report">File a complaint</a>
       <a href="#experts" data-tab="experts">Data and research groups</a>
-      <a href="#about" data-tab="about">Methods and sources</a>
     </nav>
   </div>
 </header>
@@ -650,7 +644,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
     <ul class="example-list">
       <li><h3>Flo</h3><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h3>GoodRx</h3><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>GoodRx</h3><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a><a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">Consumer Reports article</a></li>
       <li><h3>BetterHelp</h3><p>The FTC alleged in 2023 that BetterHelp promised during signup to use health data only for purposes such as counseling, then gave email addresses and health questionnaire answers to Facebook, Snapchat, Criteo and Pinterest for advertising. BetterHelp paid $7.8 million for partial refunds.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
       <li><h3>Premom</h3><p>The FTC alleged in 2023 that Premom's privacy policies promised not to share health data without consent, then the app sent health data to AppsFlyer and Google and precise location data to two China-based firms. Its maker paid a $100,000 civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
       <li><h3>Cerebral</h3><p>The FTC alleged in 2024 that Cerebral told users their data would be kept confidential, then gave data on nearly 3.2 million people, including medical histories, to LinkedIn, Snapchat, TikTok and others through tracking tools. The settlement bars Cerebral from using health data for most advertising.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
@@ -857,7 +851,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="exp-layout">
       <section aria-labelledby="exp-dir-h">
         <h2 id="exp-dir-h">Research groups</h2>
-        <p class="exp-data-text">Each group below has published research or investigations on health app privacy. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, reported in 2020 that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
+        <p class="exp-data-text">Each group below has published research or investigations on health app privacy. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">reported in 2020</a> that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
         <form id="exp-filters" novalidate>
           <label class="field" for="exp-text">Search</label>
           <input type="search" id="exp-text" placeholder="Name, place or topic">
@@ -891,101 +885,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   </div>
 </section>
 
-<section class="view" data-view="about" aria-labelledby="about-h" hidden>
-  <div class="wrap">
-    <div class="tool-head">
-      <div class="tool-intro">
-        <h1 id="about-h" tabindex="-1">Methods and sources</h1>
-      </div>
-    </div>
-
-    <div class="about">
-      <section aria-labelledby="ab-who">
-        <h2 id="ab-who">Author</h2>
-        <p><a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">Adam Meskouri</a> is a Master of Public Policy candidate at Duke University's Sanford School of Public Policy, with a BA in Political Science from the University of Michigan. At Duke's DeWitt Wallace Center for Media &amp; Democracy and Harvard's Local Politics Lab, Adam trains AI models to research American politics.</p>
-        <p>This site is not an official publication of Duke University or Harvard University. It is not affiliated with the FTC, any other government agency or any company it lists, and it is not legal advice.</p>
-        <p>To report a mistake, or for a listed group to ask to be corrected or removed, contact Adam through <a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">ameskouri.github.io</a>.</p>
-      </section>
-
-      <section aria-labelledby="ab-lib">
-        <h2 id="ab-lib">How the library summaries are made</h2>
-        <ul>
-          <li>Each summary answers the same seven questions from a copy of the app's privacy policy, saved on the date the summary shows. It gives the date of that policy and links to the current one, since policies change.</li>
-          <li>Each answer quotes the policy. A script checks that every quote appears word for word in the saved copy.</li>
-          <li>An AI model drafted the summaries, and a second AI review checked each answer against the saved policy. They describe what each policy says, not what each app does with data.</li>
-          <li>The count of choices near the top of each summary includes answers marked "You can opt out" or "You can delete it", out of the questions where a choice applies. Deleting what the app collects is counted once, under deletion.</li>
-          <li>Steps for opting out and deleting come from each company's help pages. They have not been tried on a real account.</li>
-          <li>FTC actions come from searching ftc.gov for each company's name.</li>
-          <li>Other legal actions come from agency and court records. A summary notes actions over health data that are still pending. It also notes landmark past outcomes: concluded government actions, court rulings, and class action settlements of $5 million or more. We did not search company by company, so a summary that lists none may be missing some.</li>
-          <li>The library lists the most popular apps first. Apps are grouped into three bands by estimated popularity, mainly from Google Play install counts and App Store rating counts. Within a band, apps are in A to Z order.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="ab-reading">
-        <h2 id="ab-reading">How we measure reading level</h2>
-        <p>We use the Flesch-Kincaid grade level, the measure Javed and Bhojanam (2025) used in their study of health app privacy policies. It estimates the school grade a reader needs to follow a text, from two counts: how long its sentences are and how many syllables its words have.</p>
-        <p class="formula">Grade = 0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59</p>
-        <ul>
-          <li>For each app in the library, we measure the full text of the saved copy of its policy. For another policy, we measure the text you upload or paste.</li>
-          <li>A sentence ends at a period, question mark or exclamation point. A line with no end mark, such as a heading or a list item, also counts as a sentence if it has three or more words.</li>
-          <li>Syllables are counted by rule, not from a dictionary. A group of vowels counts as one syllable. A silent "e", "es" or "ed" at the end of a word does not count. Words of three letters or fewer count as one syllable.</li>
-          <li>We compare a policy's grade with grade 8, the level that Javed and Bhojanam (2025) and Sunyaev and others (2015) recommend.</li>
-          <li>Reading time assumes 238 words a minute, the average silent reading speed of adults reading nonfiction in English (Brysbaert, 2019).</li>
-          <li>The formula cannot tell when a short word is hard, as many legal terms are, so the grade is a rough guide.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="ab-map">
-        <h2 id="ab-map">How the state map is colored</h2>
-        <p>Each state's color comes from the strongest kind of law it has. From strongest to weakest:</p>
-        <ol>
-          <li>a law for health data from apps;</li>
-          <li>a general privacy law that treats some health data as sensitive;</li>
-          <li>laws for some kinds of health data only, such as genetic or reproductive data;</li>
-          <li>none of the state laws on this list.</li>
-        </ol>
-        <p>A few laws count one level lower, such as a privacy law that covers only the largest companies. The colors leave out laws passed but not yet in force and laws that protect people in other states.</p>
-      </section>
-
-      <section aria-labelledby="ab-order">
-        <h2 id="ab-order">How complaint results are worked out</h2>
-        <ul>
-          <li>Each kind of problem has a fixed, ranked list of places to file. If you choose more than one problem, a place keeps its highest rank from any of them. Writing to the company comes last.</li>
-          <li>The laws that may apply come from fixed rules applied to your answers about the app and your state. Each law links to its text or to the agency's guidance.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="ab-tools">
-        <h2 id="ab-tools">How the other tools are sourced</h2>
-        <ul>
-          <li>The complaint tool's links and state attorney general contacts come from official sites. The complaint text is assembled on this page from what you type and is not sent anywhere.</li>
-          <li>Groups in the directory are there for published work on health app privacy. An entry links to that work. It also notes possible conflicts of interest named on the group's own pages. Listing is not an endorsement.</li>
-          <li>The laws were last checked on November 29, 2026, and the links and directory on November 26, 2026.</li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="ab-src">
-        <h2 id="ab-src">Sources</h2>
-        <ol class="refs">
-          <li>Arkalakis, I., Diamantaris, M., Moustakas, S., Ioannidis, S., Polakis, J., and Ilia, P. (2024). <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">Abandon all hope ye who enter here: A dynamic, longitudinal investigation of Android's Data Safety section</a>. 33rd USENIX Security Symposium, 5645 to 5662.</li>
-          <li>Brysbaert, M. (2019). <a href="https://doi.org/10.1016/j.jml.2019.104047" target="_blank" rel="noopener noreferrer">How many words do we read per minute? A review and meta-analysis of reading rate</a>. Journal of Memory and Language, 109, 104047.</li>
-          <li>Federal Trade Commission. (2021, January 13). <a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">Developer of popular women's fertility-tracking app settles FTC allegations that it misled consumers about the disclosure of their health data</a>.</li>
-          <li>Federal Trade Commission. (2023, February 1). <a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC enforcement action to bar GoodRx from sharing consumers' sensitive health info for advertising</a>.</li>
-          <li>Federal Trade Commission. (2023, March 2). <a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC to ban BetterHelp from revealing consumers' data, including sensitive mental health information, to Facebook and others for targeted advertising</a>.</li>
-          <li>Federal Trade Commission. (2023, May 17). <a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">Ovulation tracking app Premom will be barred from sharing health data for advertising under proposed FTC order</a>.</li>
-          <li>Federal Trade Commission. (2024, April 11). <a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">Alcohol addiction treatment firm will be banned from disclosing health data for advertising to settle FTC charges that it shared data without consent</a>.</li>
-          <li>Federal Trade Commission. (2024, April 15). <a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">Proposed FTC order will prohibit telehealth firm Cerebral from using or disclosing sensitive data for advertising purposes, and require it to pay $7 million</a>.</li>
-          <li>Germain, T. (2020, February 25). <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">GoodRx saves money on meds. It also shares data with Google, Facebook, and others</a>. Consumer Reports.</li>
-          <li>Javed, Y., and Bhojanam, S. (2025). <a href="https://doi.org/10.1093/jamia/ocaf130" target="_blank" rel="noopener noreferrer">Evaluating privacy policies of AI-powered mHealth iOS applications</a>. Journal of the American Medical Informatics Association, 32, 1581 to 1588.</li>
-          <li>Sunyaev, A., Dehling, T., Taylor, P. L., and Mandl, K. D. (2015). <a href="https://doi.org/10.1136/amiajnl-2013-002605" target="_blank" rel="noopener noreferrer">Availability and quality of mobile health app privacy policies</a>. Journal of the American Medical Informatics Association, 22(e1), e28 to e33.</li>
-          <li>Tangari, G., Ikram, M., Ijaz, K., Kaafar, M. A., and Berkovsky, S. (2021). <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">Mobile health and privacy: Cross sectional study</a>. BMJ, 373, n1248.</li>
-        </ol>
-        <p class="hint">Sources for the laws, report channels and listed groups are given where they appear in the tools.</p>
-      </section>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer class="foot">
@@ -994,7 +893,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <div class="pc-message">
         <p class="pc-sign">About this site</p>
         <p>HAPI is run by Adam Meskouri, an AI &amp; American politics researcher at Harvard University and Duke University. To report a mistake, contact Adam through <a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">ameskouri.github.io</a>.</p>
-        <p>The site is not affiliated with the FTC, any other government agency or any company it lists, and it is not legal advice.</p>
+        <p>The site is not an official publication of Duke University or Harvard University. It is not affiliated with the FTC, any other government agency or any company it lists, and it is not legal advice.</p>
       </div>
       <div class="pc-address">
         <ul>
@@ -1002,7 +901,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
           <li><a href="#regulated">Laws</a></li>
           <li><a href="#report">File a complaint</a></li>
           <li><a href="#experts">Data and research groups</a></li>
-          <li><a href="#about">Methods and sources</a></li>
         </ul>
       </div>
     </div>
@@ -1668,12 +1566,31 @@ function gradeLine(r) {
   return el("p", { class: `grade${over ? " over" : ""}` },
     "This policy reads at ", el("strong", { text: `grade ${r.grade}` }),
     `, ${over ? "above" : "at or below"} the grade ${Core.GRADE_TARGET} level recommended for the public. It is ${r.words.toLocaleString()} words long, about ${r.minutes} minute${r.minutes === 1 ? "" : "s"} of reading. `,
-    el("a", { href: "#about", "data-section": "ab-reading", text: "How reading level is measured" }));
+    el("a", { href: location.hash || "#home", text: "How reading level is measured", on: { click: toGradeNote } }));
+}
+
+// The footnote that ends a summary: how the reading level and reading time are worked out.
+function gradeNote() {
+  return el("p", { class: "grade-note", tabindex: "-1" },
+    "We measure reading level with the Flesch-Kincaid grade level, which estimates the school grade a reader needs to follow a text. The grade is 0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59. We compare it with grade 8, the level that ",
+    link("https://doi.org/10.1093/jamia/ocaf130", "Javed and Bhojanam (2025)"), " and ",
+    link("https://doi.org/10.1136/amiajnl-2013-002605", "Sunyaev and others (2015)"),
+    " recommend. Reading time assumes 238 words a minute, the average silent reading speed of adults reading nonfiction in English (",
+    link("https://doi.org/10.1016/j.jml.2019.104047", "Brysbaert, 2019"), ").");
+}
+
+// "How reading level is measured" jumps to the footnote of the summary it sits in.
+function toGradeNote(e) {
+  e.preventDefault();
+  const note = e.currentTarget.closest(".receipt, .found")?.querySelector(".grade-note");
+  if (!note) return;
+  note.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  note.focus({ preventScroll: true });
 }
 
 // ---- Router --------------------------------------------------------------------------
 
-const VIEWS = ["home", "policies", "app", "regulated", "report", "experts", "about"];
+const VIEWS = ["home", "policies", "app", "regulated", "report", "experts"];
 const inits = {};
 let firstShow = true;
 
@@ -1784,7 +1701,7 @@ const Policies = (() => {
         how.url ? link(how.url, `${p.name}'s help page`) : null));
     }
     if (!n) box.append(el("p", { text: "The policy gives no steps for opting out or deleting." }));
-    else box.append(el("p", { class: "todo-note" }, "These steps come from the company's help pages. We have not tried them on a real account. ", el("a", { href: "#about", text: "Methods and sources" })));
+    else box.append(el("p", { class: "todo-note" }, "These steps come from the company's help pages. We have not tried them on a real account."));
     return box;
   }
 
@@ -1795,7 +1712,7 @@ const Policies = (() => {
     const company = String(p.company || "").replace(/\s*\([^()]*\)/g, "").trim();
     const dated = p.policy_updated ? ` dated ${day(p.policy_updated)}` : "";
     const saved = p.fetched ? `, as saved on ${day(p.fetched)}` : "";
-    if (company || dated || saved) box.append(el("p", { class: "meta", text: `This summary is based on ${company ? `${company}'s privacy policy` : "the privacy policy"}${dated}${saved}.` }));
+    if (company || dated || saved) box.append(el("p", { class: "meta", text: `This summary is based on ${company ? `${company}'s privacy policy` : "the privacy policy"}${dated}${saved}. It describes what the policy says, not what the app does with your data.` }));
     if (p.policy_url) box.append(el("p", { class: "meta" }, link(p.policy_url, "Read the full policy")));
     const grade = gradeLine(p.readability);
     if (grade) box.append(grade);
@@ -1847,6 +1764,8 @@ const Policies = (() => {
     const past = (p.actions || []).filter((a) => a.status !== "pending");
     listed(pending, `${pending.length === 1 ? "This legal action" : "These legal actions"} over the company's handling of health data ${pending.length === 1 ? "was" : "were"} pending as of ${day(pending[0]?.checked)}:`);
     listed(past, `${p.ftc?.length ? "Other past" : "Past"} ${past.length === 1 ? "action" : "actions"} over the company's handling of health data:`);
+    box.append(el("p", { class: "meta", text: "Legal actions by anyone other than the FTC come from agency and court records, and a summary that lists none may be missing some." }));
+    if (grade) box.append(gradeNote());
     return box;
   }
 
@@ -1991,6 +1910,7 @@ const Policies = (() => {
     const list = (items, none) => items.length ? el("ul", {}, items.map((s) => el("li", { text: s }))) : el("p", { class: "hint", text: none });
     for (const q of QS) wrap.append(el("h4", { text: q.text }), list(found[q.id], "No sentences mention this topic."));
     wrap.append(el("h4", { text: "Opt-out and control options" }), list(found.opt_out, "No sentences mention opting out."));
+    wrap.append(gradeNote());
     out().replaceChildren(wrap);
   }
 
@@ -2024,7 +1944,7 @@ const Policies = (() => {
     try {
       const data = await getJSON("data/platforms/index.json");
       index = data.platforms || [];
-      $("#pol-checked").textContent = `The summaries use copies of each policy saved by ${day(data.checked)}.`;
+      $("#pol-checked").textContent = `The summaries use copies of each policy saved by ${day(data.checked)}. The "Most popular" order is an estimate, mainly from Google Play install counts and App Store rating counts.`;
     } catch {
       $("#pol-library").replaceChildren(problem({ userMessage: "The library didn't load. Reload the page to try again." }));
       started = false;
@@ -2636,7 +2556,7 @@ const Experts = (() => {
     try {
       const data = await getJSON("data/orgs.json");
       orgs = (data.orgs || []).sort((a, b) => a.name.localeCompare(b.name));
-      $("#exp-checked").replaceChildren(`The directory was last checked on ${day(data.checked)}. Listed groups can ask to be corrected or removed through the contact on `, el("a", { href: "#about", text: "Methods and sources" }), ".");
+      $("#exp-checked").replaceChildren(`The directory was last checked on ${day(data.checked)}. Listed groups can ask to be corrected or removed through the contact at the bottom of this page.`);
     } catch {
       $("#exp-orgs").replaceChildren(problem({ userMessage: "The directory didn't load. Reload the page to try again." }));
       started = false;
