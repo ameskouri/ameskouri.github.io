@@ -168,13 +168,13 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .finder-row { display: flex; gap: .5rem; max-width: 36rem; }
 .finder-row input { flex: 1 1 auto; min-width: 0; font-size: var(--s-lead); }
 .finder-row button { flex: none; white-space: nowrap; }
-.finder-try { margin: .75rem 0 0; font-size: var(--s-small); color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; }
+.finder-try { margin: 1rem 0 0; font-size: var(--s-small); color: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0 .9rem; }
 .finder-try button.link { font-size: inherit; }
 .finder-out { margin-top: .75rem; }
 .finder-out:empty { display: none; }
 .finder-out p { margin: 0 0 .4rem; }
 .finder-hits { margin: 0; padding-left: 1.1rem; columns: 2; }
-.front-alt { margin: 1.1rem 0 0; }
+.front-alt { margin: .5rem 0 0; font-size: var(--s-small); color: var(--soft); max-width: 36rem; }
 .sample { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; }
 .sample h2 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .9rem; }
 .sample-meta { margin: 0 0 1rem; font-size: var(--s-small); color: var(--soft); }
@@ -506,7 +506,8 @@ button.link { padding-block: .2rem; }
   .pc-address a, .tool-link h4 a, .receipt .meta a, .next a, .ftc a, .how a, .example-list a, .routes a { display: inline-flex; align-items: center; min-height: 44px; }
   button.link { min-height: 44px; display: inline-flex; align-items: center; }
   .finder-try { gap: 0 .6rem; }
-  .finder-try button.link { min-width: 44px; justify-content: flex-start; }
+  .finder-try button.link { min-width: 44px; justify-content: center; }
+  .front-alt a { padding-block: .8rem; }
   [data-view=experts] .actions a, [data-view=experts] li > a { display: inline-flex; align-items: center; min-height: 44px; }
   .choice { min-height: 44px; align-items: center; margin: 0; }
   .choice input { margin-top: 0; width: 1.25rem; height: 1.25rem; }
@@ -581,7 +582,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 .next + .page-end { margin-top: 1.5rem; }
 @media (max-width: 860px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px), (pointer: coarse) {
-  .map-links a, .map-state .cites a, .map-state li a, .map-complain a, .front-alt a { display: inline-flex; align-items: center; min-height: 44px; }
+  .map-links a, .map-state .cites a, .map-state li a, .map-complain a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 /* ---- Report: the laws under each problem ---- */
@@ -755,8 +756,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="reg-h" tabindex="-1">Health privacy laws</h1>
-        <p class="lede">HIPAA, the federal health privacy law, applies to health care providers and insurers. It does not apply to most consumer health platforms. Those platforms fall under the FTC Act and, in some states, under state privacy and health data laws.</p>
+        <h1 id="reg-h" tabindex="-1">Existing regulation</h1>
+        <p class="lede">HIPAA, the federal health privacy law, applies to health care providers and insurers. It does not apply to most consumer health platforms. Those platforms fall under the FTC Act and, in some states, under state privacy and health data laws. The state and federal laws now in force, and those passed but not yet in effect, are listed below.</p>
       </div>
     </div>
 
