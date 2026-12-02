@@ -771,7 +771,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
       <h2>About the app</h2>
       <label class="field" for="rep-service">Name of the app or service</label>
-      <input type="text" id="rep-service" autocomplete="off" placeholder="The app's name as it appears in the app store">
+      <input type="text" id="rep-service" list="rep-apps" autocomplete="off" placeholder="Type a name or pick one from the library">
+      <datalist id="rep-apps"></datalist>
       <div id="rep-questions"></div>
 
       <div class="actions"><button type="submit" class="primary">Show where to file</button></div>
@@ -779,6 +780,10 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </form>
 
     <section id="rep-results" hidden aria-live="polite">
+      <div id="rep-policy" hidden>
+        <h2 id="rep-policy-h">What the app's own policy says</h2>
+        <div id="rep-policy-out"></div>
+      </div>
       <h2 tabindex="-1" id="rep-results-h">Where to file, best fit first</h2>
       <ol class="routes" id="rep-routes"></ol>
       <p>You can file with more than one of these.</p>
@@ -1377,7 +1382,41 @@ function buildPacket(p, today) {
   return lines.join("\n").trim() + "\n";
 }
 
-return { CATEGORIES, lawsFor, route, buildPacket };
+// Sets what the person reports beside what the app's library summary says its policy allows.
+// `entry` is a library entry. Returns one finding per reported problem the summary can speak to:
+// { category, fit, text, quote } where fit is "against" (the policy says otherwise),
+// "allowed" (the policy permits it) or "unclear". This compares words, not conduct or law.
+function policyCheck(categories, entry) {
+  const ans = (q) => (entry?.answers || []).find((a) => a.q === q);
+  const out = [];
+  const add = (category, a, fit, text) => out.push({ category, label: label(category), fit, text, answer: a?.answer || "", quote: a?.quote || "" });
+  for (const c of categories || []) {
+    if (c === "shared-health-data") {
+      const a = ans("ad_sharing"); if (!a) continue;
+      if (a.returnable === "n/a") add(c, a, "against", "The policy says it does not share or sell your data this way. If the app did, that goes against its own policy.");
+      else if (a.returnable === "unclear") add(c, a, "unclear", "The policy is not clear about this sharing, so it neither rules it out nor plainly allows it.");
+      else add(c, a, "allowed", `The policy describes sharing of this kind${a.returnable === "no" ? " and gives no way to stop it" : a.returnable === "yes" ? " and says you can opt out" : " and lets people in some states opt out"}. Sharing that the policy describes is not a broken promise, but a law may still limit it.`);
+    } else if (c === "no-opt-out") {
+      const a = ans("keep_access"); if (!a) continue;
+      if (a.returnable === "yes") add(c, a, "against", "The policy says you can refuse these uses and keep the same features and price. Losing either goes against its own policy.");
+      else if (a.returnable === "no") add(c, a, "allowed", "The policy itself gives no way to refuse these uses and keep the service. That matches what you describe, and a state law may still give you the right.");
+      else if (a.returnable === "some-states") add(c, a, "unclear", "The policy promises this only to people in some states. Whether it covers you depends on where you live.");
+      else add(c, a, "unclear", "The policy does not say whether refusing costs you features or money.");
+    } else if (c === "no-delete") {
+      const a = ans("deletion"); if (!a) continue;
+      if (a.returnable === "yes") add(c, a, "against", "The policy says you can delete your data. An ignored request goes against its own policy, apart from anything the policy says it keeps.");
+      else if (a.returnable === "some-states") add(c, a, "unclear", "The policy offers deletion only to people in some states or countries. Whether it covers you depends on where you live.");
+      else if (a.returnable === "no") add(c, a, "allowed", "The policy does not offer deletion. A state law may still give you the right.");
+      else add(c, a, "unclear", "The policy is not clear about deletion.");
+    } else if (c === "hidden-terms" && Number.isFinite(entry?.readability?.grade) && Number.isFinite(entry?.readability?.words)) {
+      const r = entry.readability;
+      add(c, null, r.grade > 8 ? "against" : "unclear", `The policy reads at grade ${r.grade} and runs ${r.words.toLocaleString("en-US")} words. Grade 8 is the level recommended for the public.`);
+    }
+  }
+  return out;
+}
+
+return { CATEGORIES, lawsFor, route, buildPacket, policyCheck };
 })();
 
 const Policy = (() => {
@@ -1558,7 +1597,17 @@ function getFile(path, as) {
   }
   return loaded.get(key);
 }
-const getJSON = (p) => getFile(p, "json");
+// A law the data marks as not yet in force starts counting on the day its status names
+// ("takes effect on YYYY-MM-DD"), so the page stays right without a new build.
+function lawsAsOfToday(data) {
+  const today = new Date().toISOString().slice(0, 10);
+  for (const r of data.regimes || []) {
+    const starts = r.in_force === false && /takes effect on (\d{4}-\d{2}-\d{2})/.exec(r.status || "");
+    if (starts && starts[1] <= today) { r.in_force = true; r.status = `This law took effect on ${starts[1]}.`; }
+  }
+  return data;
+}
+const getJSON = (p) => getFile(p, "json").then((d) => (p === "data/regimes.json" ? lawsAsOfToday(d) : d));
 const getText = (p) => getFile(p, "text");
 
 // Library entries ship in one file per first character of the id (digits share "0"),
@@ -2312,11 +2361,44 @@ const Report = (() => {
     $("#rep-laws").replaceChildren(...(!regimes.length ? [el("p", { text: "The list of laws didn't load. Reload the page to try again." })]
       : unanswered ? [el("p", { text: "Answer the questions about the app above to see which laws may apply." })]
         : AppCheck.laws(Engine.evaluate(regimes, { ...app, state: a.state }), a.state)));
+    showPolicy(a);
     $("#rep-results").hidden = false;
     $("#rep-packet-section").hidden = !routes.length;
     renderPacket();
     return routes.length;
   }
+
+  // If the named app is in the library, set what the person reports beside what its policy says.
+  let apps = [];
+  const FIT = { against: "This goes against the policy", allowed: "The policy allows this", unclear: "The policy is not clear" };
+  async function showPolicy(a) {
+    const box = $("#rep-policy");
+    const name = a.service.trim().toLowerCase();
+    const hit = name && apps.find((p) => p.name.toLowerCase() === name);
+    box.hidden = true;
+    if (!hit) return;
+    let entry;
+    try { entry = await libraryEntry(hit.id); } catch { return; }
+    if ($("#rep-service").value.trim().toLowerCase() !== name) return;
+    const found = Routes.policyCheck(a.categories, entry);
+    if (!found.length) return;
+    $("#rep-policy-out").replaceChildren(
+      el("p", { text: `This sets what you reported beside our summary of ${entry.name}'s privacy policy. It compares words only. It cannot show what the app did, and it is not a legal finding.` }),
+      ...found.map((f) => el("section", { class: "item" },
+        el("div", { class: "item-head" }, el("h3", { text: f.label }), el("span", { class: `stamp ${f.fit === "against" ? "no" : f.fit === "allowed" ? "yes" : "unclear"}`, text: FIT[f.fit] })),
+        el("p", { text: f.text }),
+        f.answer ? el("p", { text: f.answer }) : null,
+        f.quote ? el("blockquote", { text: f.quote }) : null)),
+      el("p", {}, el("a", { href: `#app/${hit.id}`, text: `Read ${entry.name}'s full summary` })));
+    const said = $("#rep-p-said");
+    const quotes = found.map((f) => f.quote).filter(Boolean);
+    if (said && !said.value.trim() && quotes.length) said.value = quotes.map((q) => `"${q}"`).join("\n\n");
+    box.hidden = false;
+  }
+  getJSON("data/platforms/index.json").then((d) => {
+    apps = d.platforms || [];
+    $("#rep-apps").replaceChildren(...apps.map((p) => el("option", { value: p.name })));
+  }, () => {});
 
   function packetFields() {
     const a = answers();
