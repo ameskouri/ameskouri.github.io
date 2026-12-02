@@ -414,10 +414,10 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
   flex: none; display: inline-block; font: 800 var(--s-body)/1 var(--display); font-stretch: 75%;
   padding: .35rem .5rem .3rem; border: 3px solid currentColor;
 }
-.stamp.yes { color: var(--ok); }
-.stamp.some-states { color: var(--warn); }
+.stamp.yes, .stamp.opt-in { color: var(--ok); }
+.stamp.some-states, .stamp.partial { color: var(--warn); }
 .stamp.no { color: var(--alert); }
-.stamp.unclear { color: var(--soft); }
+.stamp.unclear, .stamp.silent { color: var(--soft); }
 .item > p { margin: .5rem 0; }
 .how ol { margin: .25rem 0 .4rem; padding-left: 1.2rem; }
 .total { border-top: 4px solid var(--ink); padding-top: .85rem; margin: .25rem 0 0; font-size: var(--s-lead); line-height: 1.35; max-width: 42rem; }
@@ -995,7 +995,7 @@ const GRADE_TARGET = 8;
 // Deleting what an app collects is the same choice as deletion, so it counts once.
 function takeBackCount(answers, isConfirmed = () => true) {
   const live = answers.filter((a) => a.q !== "collect" && a.returnable !== "n/a" && isConfirmed(a));
-  return { yes: live.filter((a) => a.returnable === "yes").length, of: live.length };
+  return { yes: live.filter((a) => a.returnable === "yes" || a.returnable === "opt-in").length, of: live.length };
 }
 
 // ---- Error copy --------------------------------------------------------------
@@ -1324,7 +1324,9 @@ function policyCheck(categories, entry) {
       const a = ans("ad_sharing"); if (!a) continue;
       if (a.returnable === "n/a") add(c, a, "against", "The policy says it does not share or sell your data this way. If the app did, that goes against its own policy.");
       else if (a.returnable === "unclear") add(c, a, "unclear", "The policy is not clear about this sharing, so it neither rules it out nor plainly allows it.");
-      else add(c, a, "allowed", `The policy describes sharing of this kind${a.returnable === "no" ? " and gives no way to stop it" : a.returnable === "yes" ? " and says you can opt out" : " and lets people in some states opt out"}. Sharing that the policy describes is not a broken promise, but a law may still limit it.`);
+      else if (a.returnable === "silent") add(c, a, "unclear", "The policy does not mention sharing of this kind, so it neither rules it out nor allows it.");
+      else if (a.returnable === "opt-in") add(c, a, "unclear", "The policy says this sharing happens only with your consent. If you never agreed, the sharing goes against its own policy.");
+      else add(c, a, "allowed", `The policy describes sharing of this kind${a.returnable === "no" ? " and gives no way to stop it" : a.returnable === "yes" ? " and says you can opt out" : a.returnable === "partial" ? " and lets you stop only some of it" : " and lets people in some states opt out"}. Sharing that the policy describes is not a broken promise, but a law may still limit it.`);
     } else if (c === "no-opt-out") {
       const a = ans("keep_access"); if (!a) continue;
       if (a.returnable === "yes") add(c, a, "against", "The policy says you can refuse these uses and keep the same features and price. Losing either goes against its own policy.");
@@ -1336,6 +1338,8 @@ function policyCheck(categories, entry) {
       if (a.returnable === "yes") add(c, a, "against", "The policy says you can delete your data. An ignored request goes against its own policy, apart from anything the policy says it keeps.");
       else if (a.returnable === "some-states") add(c, a, "unclear", "The policy offers deletion only to people in some states or countries. Whether it covers you depends on where you live.");
       else if (a.returnable === "no") add(c, a, "allowed", "The policy does not offer deletion. A state law may still give you the right.");
+      else if (a.returnable === "silent") add(c, a, "unclear", "The policy does not say whether you can delete your data. A state law may still give you the right.");
+      else if (a.returnable === "partial") add(c, a, "unclear", "The policy lets you delete only some of your data.");
       else add(c, a, "unclear", "The policy is not clear about deletion.");
     } else if (c === "hidden-terms" && Number.isFinite(entry?.readability?.grade) && Number.isFinite(entry?.readability?.words)) {
       const r = entry.readability;
@@ -1583,17 +1587,23 @@ const OPT_OUT_KEYS = [/opt[- ]?out/i, /Global Privacy Control|\bGPC\b/i, /do not
 
 const RETURNABLE = {
   "yes": "Opt-out available",
+  "opt-in": "Only with your consent",
+  "partial": "Opt-out for some uses only",
   "some-states": "Opt-out in some states only",
   "no": "No opt-out",
   "unclear": "The policy isn't clear",
+  "silent": "The policy doesn't say",
 };
 
 // The deletion question gets its own words, since you delete data rather than opt out of it.
 const RETURNABLE_DELETE = {
   "yes": "Can be deleted",
+  "opt-in": "Only with your consent",
+  "partial": "Only some data can be deleted",
   "some-states": "Deletion in some states only",
   "no": "Can't be deleted",
   "unclear": "The policy isn't clear",
+  "silent": "The policy doesn't say",
 };
 
 // A line break also ends a sentence, because list items and headings often have no full stop.
@@ -1662,7 +1672,7 @@ const EXTRACT_SCHEMA = {
           q: { type: "string", enum: QUESTIONS.map((q) => q.id) },
           answer: { type: "string" },
           quote: { type: "string" },
-          returnable: { type: "string", enum: ["yes", "some-states", "no", "unclear", "n/a"] },
+          returnable: { type: "string", enum: ["yes", "opt-in", "partial", "some-states", "no", "unclear", "silent", "n/a"] },
           how: { type: "string" },
         },
       },
@@ -1957,7 +1967,7 @@ const Policies = (() => {
     let n = 0;
     for (const qid of ["ad_sharing", "training", "keep_access", "deletion", "collect"]) {
       const a = (p.answers || []).find((x) => x.q === qid);
-      if (!a || !evidence(a) || !["yes", "some-states"].includes(a.returnable)) continue;
+      if (!a || !evidence(a) || !["yes", "opt-in", "partial", "some-states"].includes(a.returnable)) continue;
       const how = typeof a.how === "string" ? (a.how ? { steps: [a.how] } : null) : a.how;
       if (!how?.steps?.length) continue;
       const key = JSON.stringify(how.steps);
@@ -1965,7 +1975,7 @@ const Policies = (() => {
       seen.add(key);
       n++;
       box.append(el("div", { class: "todo-item" },
-        el("h4", { text: ACTION[qid] + (a.returnable === "some-states" ? ", in some states" : "") }),
+        el("h4", { text: ACTION[qid] + (a.returnable === "some-states" ? ", in some states" : a.returnable === "partial" ? ", for some uses" : "") }),
         el("ol", {}, how.steps.map((t) => el("li", { text: t }))),
         how.note ? el("p", { class: "how-note", text: how.note }) : null,
         how.url ? link(how.url, `${p.name}'s help page`) : null));
