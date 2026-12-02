@@ -188,6 +188,12 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .example-list h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
 .example-list p { margin: 0; }
 .example-list a { justify-self: start; font-size: var(--s-small); font-weight: 600; }
+/* The home page title is the wordmark itself, set large. */
+.examples h1.home-title { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(.9rem, 2vw, 1.75rem); max-width: none; }
+.title-mark { display: grid; font: 800 clamp(4rem, 2.4rem + 8vw, 8.5rem)/.85 var(--display); font-stretch: 62%; letter-spacing: .03em; }
+.title-mark .smile { stroke: currentColor; }
+.title-name { font-size: clamp(1.5rem, 1rem + 2.4vw, 3rem); line-height: 1; }
+.title-name > span { display: block; }
 .examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
 .example-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .promises { padding-top: clamp(2.5rem, 4vw, 3rem); }
@@ -590,8 +596,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
 <section class="view home" data-view="home" aria-labelledby="home-h">
   <section class="examples wrap" aria-labelledby="home-h">
-    <h1 id="home-h" tabindex="-1">What health apps can do with your data</h1>
-    <p class="examples-intro">HIPAA doesn't cover most health apps you download yourself. What they can do with your data depends on their own privacy policy, state law and the FTC Act.</p>
+    <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span>Health App</span> <span>Privacy Index</span></span></h1>
+    <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law and the FTC Act.</p>
   </section>
 
   <section class="front wrap" aria-labelledby="check-h">
@@ -620,7 +626,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <ol class="steps">
       <li>
         <h3>1. Review our privacy policy library</h3>
-        <p>Our library summarizes the privacy policies of <span id="home-lib-n">100</span> health apps and shows where you can opt out. For any other app, you can upload or paste its policy to see its reading level and the sentences about personal data.</p>
+        <p>Our library summarizes the privacy policies of <span id="home-lib-n">100</span> consumer health platforms and shows where you can opt out. For any other app, you can upload or paste its policy to see its reading level and the sentences about personal data.</p>
         <a class="button primary" href="#policies">Search policies</a>
       </li>
       <li>
@@ -666,15 +672,15 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="pol-h" tabindex="-1">Health app privacy policies</h1>
-        <p class="lede">A privacy policy sets out what a health app may do with the data you give it. Most are long and written at a college reading level. This page summarizes more than 500 of them in plain language and shows where each one lets you opt out.</p>
+        <h1 id="pol-h" tabindex="-1">Consumer health privacy policies</h1>
+        <p class="lede">A privacy policy sets out what a consumer health platform may do with the data you give it. Most are long and written at a college reading level. This page summarizes more than 500 of them in plain language and shows where each one lets you opt out.</p>
       </div>
     </div>
 
     <div class="paths">
       <div class="path">
         <h2>Library</h2>
-        <p>See what a health app's privacy policy allows, and how to opt out.</p>
+        <p>See what a consumer health platform's privacy policy allows, and how to opt out.</p>
         <button type="button" class="primary" data-jump="pol-lib-h">Search the library</button>
       </div>
       <div class="path">
@@ -744,8 +750,8 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="reg-h" tabindex="-1">Laws that apply to health apps</h1>
-        <p class="lede">HIPAA, the federal health privacy law, applies to health care providers and insurers. It does not apply to most consumer health apps. Those apps fall under the FTC Act and, in some states, under state privacy and health data laws.</p>
+        <h1 id="reg-h" tabindex="-1">Laws for consumer health platforms</h1>
+        <p class="lede">HIPAA, the federal health privacy law, applies to health care providers and insurers. It does not apply to most consumer health platforms. Those platforms fall under the FTC Act and, in some states, under state privacy and health data laws.</p>
       </div>
     </div>
 
@@ -773,7 +779,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="tool-head">
       <div class="tool-intro">
         <h1 id="rep-h" tabindex="-1">File a complaint</h1>
-        <p class="lede">If a health app misused your data, you can report it to the agencies that enforce privacy law. Answer the questions below to see which agencies handle your complaint and which laws may apply. You will also get a draft to paste into their forms.</p>
+        <p class="lede">If a consumer health platform misused your data, you can report it to the agencies that enforce privacy law. Answer the questions below to see which agencies handle your complaint and which laws may apply. You will also get a draft to paste into their forms.</p>
       </div>
     </div>
 
@@ -847,7 +853,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <p class="hint" id="rep-copy-status" aria-live="polite"></p>
     </section>
 
-    <p class="foot-note hint" id="rep-checked"></p>
   </div>
 </section>
 
@@ -856,7 +861,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="tool-head">
       <div class="tool-intro">
         <h1 id="exp-h" tabindex="-1">Research groups</h1>
-        <p class="lede">Each group below has published research or investigations on health app privacy. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">reported in 2020</a> that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
+        <p class="lede">Each group below has published research or investigations on the privacy practices of consumer health platforms. Their work can flag possible violations before complaints arrive and supply technical analysis for an investigation. Consumer Reports, for example, <a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">reported in 2020</a> that GoodRx sent medication searches to Google and Facebook, three years before the FTC's case. Listing is not an endorsement.</p>
       </div>
     </div>
 
@@ -1197,7 +1202,7 @@ function rulesFor(category, a) {
   switch (category) {
     case "shared-health-data":
       hipaa();
-      add("ftc", providerYes ? 2 : 1, "The FTC has brought cases alleging that health apps such as GoodRx, BetterHelp and Premom shared health data for advertising.");
+      add("ftc", providerYes ? 2 : 1, "The FTC has brought cases alleging that consumer health platforms such as GoodRx, BetterHelp and Premom shared health data for advertising.");
       add("state-ag", 2, "Your state attorney general enforces state privacy and health data laws.");
       add("watchdogs", 5, "Consumer Reports reported GoodRx's data sharing in 2020, three years before the FTC's case. Contact pages for research groups are in the directory.");
       break;
@@ -1222,8 +1227,8 @@ function rulesFor(category, a) {
     case "data-breach":
       hipaa();
       add("ftc", providerYes ? 2 : 1, providerYes
-        ? "If HIPAA turns out not to cover the app, the FTC's Health Breach Notification Rule requires many health apps to tell users and the FTC about breaches."
-        : "The FTC's Health Breach Notification Rule requires many health apps outside HIPAA to tell users and the FTC about breaches.");
+        ? "If HIPAA turns out not to cover the app, the FTC's Health Breach Notification Rule requires many consumer health platforms to tell users and the FTC about breaches."
+        : "The FTC's Health Breach Notification Rule requires many consumer health platforms outside HIPAA to tell users and the FTC about breaches.");
       add("state-ag", 2, "State breach notification laws are enforced by the attorney general.");
       add("ic3", 4, "If your data was stolen or used to threaten or scam you, the FBI's IC3 takes reports of cybercrime.");
       break;
@@ -1389,7 +1394,134 @@ function matchApp(typed, apps) {
     const part = table.filter((t) => t.names.some((n) => n.startsWith(q + " ") || (" " + n + " ").includes(" " + q + " ")));
     if (part.length === 1) return { app: part[0].p, exact: false };
   }
+  // A sentence that names one app, such as "the Flo app sold my data".
+  const said = mentionedApps(typed, apps);
+  if (said.length === 1) return { app: said[0], exact: false };
   return null;
+}
+
+// App names that are also ordinary words or phrases. In a sentence they count as the app only
+// with a sign that the app is meant: a capital letter mid-sentence, "app" after the name, or a
+// word such as "used" or "called" before it.
+const PLAIN_NAMES = new Set(("ada alloy august aura balance bearable bend bevel breeze caliber calm cardiograph cerebral circular clarity clover clue cycles dare drip equinox fig finch found future glow glucose headway hero huckleberry inflow inspire keeps ladder levels libra lingo lumen macros maximus maya mira muse oak open pacer pedometer pillow pliability pregnancy reframe regain rise ro sesame seven simple stoic stompers strong superpower sweat tempo tide tonal unplug willow wisp yoga zero hers hims ww" +
+  "|lose it|waking up|spot on|down dog|my heart|first aid|blood sugar|step counter|sleep monitor|baby tracker|home workout|pedometer app|quit tracker|smoke free|cycling app|abs workout|the bump|medical id|health app|fit health|daily yoga|happy scale|sleep cycle|aid access").split("|").flatMap((s, i) => (i ? [s] : s.split(" "))));
+const CUES = new Set(["use", "used", "using", "uses", "called", "named", "against", "downloaded", "installed", "joined", "tried"]);
+// Ordinary words that often open a sentence, so a capital there says nothing.
+const OPENERS = new Set(["found", "open", "future", "simple", "strong", "seven", "zero", "dare", "keeps", "august", "rise", "inspire", "bend", "regain", "reframe", "unplug", "sweat", "pregnancy", "yoga", "glucose", "macros", "levels", "cycles", "circular"]);
+// Words that describe a kind of app. A name made only of these ("Period Tracker", "Blood Pressure")
+// counts in a sentence only when capitalized mid-sentence or after a word such as "used".
+const KIND_WORDS = new Set("health fitness period periods fertility pregnancy sleep diet workout workouts mood therapy meditation step steps blood pressure heart rate weight loss calorie calories baby app tracker counter monitor log diary coach calendar home water yoga pedometer daily sugar glucose ovulation cycle exercise running walking fasting timer plan planner my the and for free pro".split(" "));
+// Ordinary words one letter away from an app's name. They are never read as a misspelling.
+const NOT_TYPOS = new Set(["health", "breathe", "opening", "sleepy", "replica", "rejoin", "strata", "symptomatic", "chronometer", "evocation", "daylit", "mutely", "healthy", "fitness", "tracker", "calmer", "calmly", "simply", "balanced", "happily", "headache", "cerebral"]);
+const tables = new WeakMap();
+function nameTable(apps) {
+  if (tables.has(apps)) return tables.get(apps);
+  const byName = new Map(), byTight = new Map(), fuzzy = [];
+  const add = (map, key, p) => { if (!map.has(key)) map.set(key, new Set()); map.get(key).add(p); };
+  for (const p of apps) {
+    const full = squash(p.name);
+    const bare = squash(String(p.name).replace(/\([^)]*\)/g, " ").split(/[:|]| - /)[0]);
+    const inside = [...String(p.name).matchAll(/\(([^)]*)\)/g)].map((m) => squash(m[1]));
+    for (const n of new Set([full, bare, ...inside, ...(ALIASES[p.id] || []).map(squash)])) {
+      if (!n || n.length < 2) continue;
+      add(byName, n, p);
+      const tight = n.replace(/ /g, "");
+      add(byTight, tight, p);
+      if (!PLAIN_NAMES.has(n) && !isKind(n) && tight.length >= 6) fuzzy.push([tight, p, n.split(" ").length]);
+    }
+  }
+  const t = { byName, byTight, fuzzy };
+  tables.set(apps, t);
+  return t;
+}
+const isKind = (name) => name.split(" ").every((w) => KIND_WORDS.has(w));
+
+// The library apps a sentence names, in the order they appear. Reads at most the first 300 words.
+function mentionedApps(typed, apps) {
+  if (!Array.isArray(apps)) return [];
+  const text = String(typed ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ");
+  const words = [...text.matchAll(/[A-Za-z0-9]+/g)].slice(0, 300).map((m) => ({ raw: m[0], low: m[0].toLowerCase(), at: m.index }));
+  if (words.length < 2) return [];
+  const { byName, byTight, fuzzy } = nameTable(apps);
+  const only = (set) => (set && set.size === 1 ? [...set][0] : null);
+  // Signs that an ordinary word is meant as the app's name.
+  const capital = (i) => {
+    const before = text.slice(0, words[i].at).trimEnd();
+    const midSentence = i > 0 && !/[.!?:;\n]$/.test(before);
+    return /^[A-Z]/.test(words[i].raw) && (midSentence || (i === 0 && !OPENERS.has(words[i].low)));
+  };
+  const cued = (i) => i > 0 && CUES.has(words[i - 1].low);
+  const appAfter = (i, n) => {
+    const next = words[i + n]?.low, after = words[i + n + 1]?.low;
+    return next === "app" || next === "apps" || (next === "s" && (after === "app" || after === "apps"));
+  };
+  const hits = []; // { p, i, n, exact }
+  for (let i = 0; i < words.length; i++) {
+    for (let n = Math.min(6, words.length - i); n >= 1; n--) {
+      const phrase = words.slice(i, i + n).map((w) => w.low).join(" ");
+      let hit = only(byName.get(phrase));
+      let split = false;
+      if (!hit) {
+        const tight = phrase.replace(/ /g, "");
+        hit = tight.length >= 5 ? only(byTight.get(tight)) : null;
+        // "better help" for BetterHelp: ordinary words that happen to join into a name.
+        split = Boolean(hit) && n > 1;
+      }
+      if (!hit) continue;
+      // "the Blood Pressure app" when several apps are called Blood Pressure: no way to tell which.
+      if (n > 1 && /^apps?$/.test(words[i + n - 1].low) && (byName.get(words.slice(i, i + n - 1).map((w) => w.low).join(" "))?.size || 0) > 1) continue;
+      if (isKind(phrase)) { if (!(capital(i) && i > 0) && !cued(i)) continue; }
+      else if ((PLAIN_NAMES.has(phrase) || split) && !capital(i) && !cued(i) && !appAfter(i, n)) continue;
+      hits.push({ p: hit, i, n, exact: true });
+      i += n - 1;
+      break;
+    }
+  }
+  // A name typed with a mistake. Names that are ordinary words are never guessed this way.
+  for (let i = 0; i < words.length; i++) {
+    for (let n = Math.min(5, words.length - i); n >= 1; n--) {
+      const part = words.slice(i, i + n);
+      const tight = part.map((w) => w.low).join("");
+      if (tight.length < 6 || (n === 1 && NOT_TYPOS.has(tight))) continue;
+      if (n > 1 && !capital(i) && !cued(i) && !appAfter(i, n)) continue;
+      if (byTight.has(tight)) continue; // spelled right; the first pass has already ruled on it
+      const max = tight.length < 9 ? 1 : 2;
+      let best = null, bestD = max + 1, tie = false;
+      for (const [name, p, count] of fuzzy) {
+        if (count < n || (name[0] !== tight[0] && !(name[0] === tight[1] && name[1] === tight[0]))) continue;
+        const d = editDistance(tight, name, max);
+        if (d < bestD) { best = p; bestD = d; tie = false; } else if (d === bestD && d <= max && p !== best) tie = true;
+      }
+      if (best && !tie) { hits.push({ p: best, i, n, exact: false }); i += n - 1; break; }
+    }
+  }
+  const overlap = (a, b) => a.i < b.i + b.n && b.i < a.i + a.n;
+  // A misspelled long name beats a short name found inside it ("Natual Cycles" is not "Cycles").
+  const exact = hits.filter((h) => h.exact && !hits.some((g) => !g.exact && g.n > h.n && overlap(g, h)));
+  const loose = hits.filter((h) => !h.exact && !exact.some((g) => overlap(g, h)));
+  const out = [];
+  for (const h of [...exact, ...loose].sort((a, b) => a.i - b.i)) if (!out.includes(h.p)) out.push(h.p);
+  return out;
+}
+
+// Words that say nothing about what a search is for.
+const FILLER = new Set("a an the of for in on at to and or with about that which who what where when how why is are was were be do does did can could would should i my me we our you your it its they their them this these those app apps application group groups organization organizations org orgs lab labs research researcher researchers study studies studying studied anyone someone find show looking look list want need needs please any all some work works working there here have has had not no from by as into than then so if but out up get got like just also more most very much many one ones health data privacy".split(" "));
+const stem = (w) => (w.length >= 5 ? w.replace(/(ing|ers|er|ed|es|s)$/, "") : w);
+// How many of the meaningful words typed appear in the text, allowing word endings and small
+// typing slips. Used to rank results when a long question matches nothing word for word.
+function wordScore(typed, text) {
+  const want = [...new Set(squash(typed).split(" ").filter((w) => w.length > 1 && !FILLER.has(w)).slice(0, 60))];
+  if (!want.length) return 0;
+  const have = [...new Set(squash(text).split(" ").filter(Boolean))];
+  const stems = new Set(have.map(stem));
+  let n = 0;
+  for (const w of want) {
+    const s = stem(w);
+    if (stems.has(s) || have.some((h) => s.length >= 4 && h.startsWith(s))) { n++; continue; }
+    const max = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0;
+    if (max && have.some((h) => (h[0] === w[0] || (h[0] === w[1] && h[1] === w[0])) && editDistance(w, h.slice(0, w.length + max), max) <= max)) n++;
+  }
+  return n;
 }
 
 // True when every word typed appears in the text, allowing one typing slip in a word of five
@@ -1405,7 +1537,7 @@ function closeWords(typed, text) {
   });
 }
 
-return { CATEGORIES, lawsFor, route, buildPacket, policyCheck, matchApp, closeWords };
+return { CATEGORIES, lawsFor, route, buildPacket, policyCheck, matchApp, mentionedApps, wordScore, closeWords };
 })();
 
 const Policy = (() => {
@@ -1730,6 +1862,12 @@ const KIND = Object.fromEntries(KINDS.map(([id, one]) => [id, one]));
 const ALSO_KNOWN_AS = { fitbit: "Google Fit" };
 // The lowercase text a library search is matched against.
 const searchText = (p) => `${p.name} ${p.company} ${KIND[p.kind] || ""} ${ALSO_KNOWN_AS[p.id] || ""}`.toLowerCase();
+// For a long question that matches nothing word for word: the apps sharing the most meaningful words with it.
+function closestByWords(typed, apps) {
+  const scored = apps.map((p) => [p, Routes.wordScore(typed, searchText(p))]);
+  const top = Math.max(0, ...scored.map((s) => s[1]));
+  return top ? scored.filter((s) => s[1] === top).map((s) => s[0]) : [];
+}
 // [[kindId, heading, apps]] for the kinds present, in KINDS order, apps by name.
 function byKind(apps) {
   const order = KINDS.map(([id]) => id);
@@ -2160,14 +2298,21 @@ const Policies = (() => {
       if (hit) shown++;
     }
     // Nothing matched as typed: try the name with its typing mistakes allowed for.
-    let near = null;
+    let near = null, loose = false;
     if (!shown && q) {
-      const m = Routes.matchApp($("#pol-find").value, index);
-      const b = m && $$("#pol-library button").find((x) => x.dataset.id === m.app.id);
-      if (b && (!kind || b.dataset.kind === kind)) { b.hidden = false; shown = 1; near = m.app.name; }
+      const typed = $("#pol-find").value;
+      const m = Routes.matchApp(typed, index);
+      // One app by name, then every app a sentence names, then the apps that share the most words with it.
+      let ids = m ? [m.app.id] : Routes.mentionedApps(typed, index).map((p) => p.id);
+      if (!ids.length) ids = closestByWords(typed, index).map((p) => p.id);
+      for (const b of $$("#pol-library button")) if (ids.includes(b.dataset.id) && (!kind || b.dataset.kind === kind)) { b.hidden = false; shown++; }
+      if (m && shown) near = m.app.name;
+      loose = shown > 0 && !near;
     }
     $("#pol-none").hidden = shown > 0;
-    $("#pol-count").textContent = near ? `Nothing matches that spelling. The closest app is ${near}.` : q || kind ? `${shown} of ${index.length} apps` : `${index.length} apps`;
+    $("#pol-count").textContent = near ? ($("#pol-find").value.trim().split(/\s+/).length > 3 ? `Your search names ${near}.` : `Nothing matches that spelling. The closest app is ${near}.`)
+      : loose ? `Nothing matches those exact words. ${shown === 1 ? "This app is the closest match" : `These ${shown} apps are the closest matches`}.`
+      : q || kind ? `${shown} of ${index.length} apps` : `${index.length} apps`;
   }
 
   return { init, receipt };
@@ -2359,8 +2504,8 @@ const Regulated = (() => {
       ...(otherStatesLaws(code).length ? [el("h4", { text: "Other states' laws that can protect you" }), ...otherStatesLaws(code).map((r) => el("p", {}, `${r.summary} `, ...r.citations.slice(0, 1).map((c) => link(c.url, "Source"))))] : []),
       el("h4", { text: "Federal laws in every state" }),
       el("ul", {},
-        el("li", { text: "The FTC Act, which bans unfair or deceptive business practices, covers most health apps." }),
-        el("li", { text: "The FTC's Health Breach Notification Rule also covers most health apps. It makes them tell you when your health data is breached." }),
+        el("li", { text: "The FTC Act, which bans unfair or deceptive business practices, covers most consumer health platforms." }),
+        el("li", { text: "The FTC's Health Breach Notification Rule also covers most consumer health platforms. It makes them tell you when your health data is breached." }),
         el("li", { text: "COPPA, the federal children's privacy law, covers apps for children under 13." }),
         el("li", { text: "HIPAA covers an app only when it works for your doctor, hospital or health plan." }),
         el("li", { text: "Federal rules also stop companies from selling Americans' health data to certain foreign countries, such as China and Russia." })),
@@ -2432,7 +2577,7 @@ const Report = (() => {
       return li;
     }
     if (r.id === "watchdogs") {
-      li.append(el("h3", { text: "Researchers and watchdogs who test health apps" }), ...why);
+      li.append(el("h3", { text: "Researchers and watchdogs who test consumer health platforms" }), ...why);
       li.append(el("p", {}, el("a", { href: "#experts", text: "Research group directory" })));
       return li;
     }
@@ -2584,6 +2729,7 @@ const Report = (() => {
         for (const [, f] of need) if (f.id) f.setAttribute("aria-invalid", "true");
         $("#rep-results").hidden = true;
         $("#rep-packet-section").hidden = true;
+        $("#rep-policy").hidden = true;
         need[0][1].focus();
         return;
       }
@@ -2637,7 +2783,6 @@ const Report = (() => {
       started = false;
       return;
     }
-    $("#rep-checked").textContent = `These links were last checked on ${day(data.checked)}.`;
     for (const s of [...(data.states || [])].sort((x, y) => x.name.localeCompare(y.name))) stateSel().append(el("option", { value: s.code, text: s.name }));
     stateSel().append(el("option", { value: "other", text: "Somewhere else, or I'd rather not say" }));
     if (pendingState) { stateSel().value = pendingState; pendingState = null; }
@@ -2668,7 +2813,13 @@ const Experts = (() => {
 
   function filtered() {
     const strict = filteredBy((hay, text) => hay.includes(text));
-    return strict.length || !$("#exp-text").value.trim() ? strict : filteredBy((hay, text) => Routes.closeWords(text, hay));
+    if (strict.length || !$("#exp-text").value.trim()) return strict;
+    const close = filteredBy((hay, text) => Routes.closeWords(text, hay));
+    if (close.length) return close;
+    // A long question: show the groups that share the most meaningful words with it.
+    let top = 0;
+    filteredBy((hay, text) => { top = Math.max(top, Routes.wordScore(text, hay)); return false; });
+    return top ? filteredBy((hay, text) => Routes.wordScore(text, hay) === top) : [];
   }
   function filteredBy(found) {
     const text = $("#exp-text").value.trim().toLowerCase();
@@ -2762,7 +2913,7 @@ const Experts = (() => {
     try {
       const data = await getJSON("data/orgs.json");
       orgs = (data.orgs || []).sort((a, b) => a.name.localeCompare(b.name));
-      $("#exp-checked").replaceChildren(`The directory was last checked on ${day(data.checked)}. Listed groups can ask to be corrected or removed through the contact at the bottom of this page.`);
+      $("#exp-checked").replaceChildren("Listed groups can ask to be corrected or removed through the contact at the bottom of this page.");
     } catch {
       $("#exp-orgs").replaceChildren(problem({ userMessage: "The directory didn't load. Reload the page to try again." }));
       started = false;
@@ -2826,12 +2977,23 @@ const Home = (() => {
     if (near) {
       const b = el("button", { type: "button", class: "link", text: near.app.name });
       b.addEventListener("click", () => open(near.app.id));
-      out.replaceChildren(el("p", {}, "Nothing matches that spelling. The closest app is ", b, "."));
+      out.replaceChildren(query.split(/\s+/).length > 3 ? el("p", {}, "Your search names ", b, ".") : el("p", {}, "Nothing matches that spelling. The closest app is ", b, "."));
+      return;
+    }
+    const said = Routes.mentionedApps(query, index);
+    const closest = said.length ? said : closestByWords(query, index);
+    if (closest.length) {
+      out.replaceChildren(el("p", { text: said.length ? "Your search names more than one app. Pick one:" : closest.length === 1 ? "Nothing matches those exact words. The closest app is:" : "Nothing matches those exact words. The closest apps are:" }),
+        el("ul", { class: "finder-hits" }, closest.slice(0, 12).map((p) => {
+          const b = el("button", { type: "button", class: "link", text: p.name });
+          b.addEventListener("click", () => open(p.id));
+          return el("li", {}, b, el("span", { class: "hint", text: ` ${KIND[p.kind] || ""}` }));
+        })));
       return;
     }
     const check = el("button", { type: "button", class: "link", text: "Upload or paste its policy instead" });
     check.addEventListener("click", () => goTo("policies", "pol-live-h"));
-    out.replaceChildren(el("p", {}, `${query} is not in the library. `, check));
+    out.replaceChildren(el("p", {}, `${query.length > 60 ? "That app" : query} is not in the library. `, check));
   }
 
   async function sample() {
