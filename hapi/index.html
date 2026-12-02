@@ -907,6 +907,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
           <li>The count of choices near the top of each summary includes answers marked "You can opt out" or "You can delete it", out of the questions where a choice applies. Deleting what the app collects is counted once, under deletion.</li>
           <li>Steps for opting out and deleting come from each company's help pages. They have not been tried on a real account.</li>
           <li>FTC actions come from searching ftc.gov for each company's name.</li>
+          <li>Other legal actions come from agency and court records. A summary notes actions over health data that are still pending. It also notes landmark past outcomes: concluded government actions, court rulings, and class action settlements of $5 million or more. We did not search company by company, so a summary that lists none may be missing some.</li>
           <li>The library lists the most popular apps first. Apps are grouped into three bands by estimated popularity, mainly from Google Play install counts and App Store rating counts. Within a band, apps are in A to Z order.</li>
         </ul>
       </section>
@@ -1786,6 +1787,13 @@ const Policies = (() => {
     } else if (Array.isArray(p.ftc)) {
       box.append(el("p", { class: "meta", text: "A search of ftc.gov found no FTC action against this company." }));
     }
+    // Actions other than the FTC's: the ones still pending first, then landmark past outcomes.
+    const listed = (items, intro) => items.length && box.append(el("div", { class: "ftc" }, el("p", { text: intro }),
+      el("ul", {}, items.map((a) => el("li", {}, link(a.url, a.title), `, ${day(a.date)}. ${a.alleged} ${a.outcome}`)))));
+    const pending = (p.actions || []).filter((a) => a.status === "pending");
+    const past = (p.actions || []).filter((a) => a.status !== "pending");
+    listed(pending, `${pending.length === 1 ? "This legal action" : "These legal actions"} over the company's handling of health data ${pending.length === 1 ? "was" : "were"} pending as of ${day(pending[0]?.checked)}:`);
+    listed(past, `${p.ftc?.length ? "Other past" : "Past"} ${past.length === 1 ? "action" : "actions"} over the company's handling of health data:`);
     return box;
   }
 
@@ -1814,6 +1822,8 @@ const Policies = (() => {
       rows.map((p) => el("td", { text: p.readability ? `${p.readability.grade} (${p.readability.words.toLocaleString()} words)` : "Not measured" }))));
     body.append(el("tr", {}, el("th", { scope: "row", text: "FTC action" }),
       rows.map((p) => el("td", {}, p.ftc?.length ? p.ftc.map((f) => el("div", {}, link(f.url, day(f.date)))) : "None found"))));
+    body.append(el("tr", {}, el("th", { scope: "row", text: "Other legal actions over health data" }),
+      rows.map((p) => el("td", {}, p.actions?.length ? p.actions.map((a) => el("div", {}, link(a.url, `${a.by}, ${day(a.date)}`), a.status === "pending" ? " (pending)" : "")) : "None listed"))));
     table.replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Question" }), rows.map((p) => el("th", { text: p.name })))), body);
   }
 
@@ -1824,14 +1834,15 @@ const Policies = (() => {
     const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const head = ["App", "Company", "Kind", "Policy link", "Policy last updated", "Policy saved", "Reading grade", "Words",
       ...QS.flatMap((q) => [`${q.text} (answer)`, `${q.text} (label)`, `${q.text} (quote)`]),
-      "Global Privacy Control", "FTC actions", "Notes"];
+      "Global Privacy Control", "FTC actions", "Other legal actions over health data", "Notes"];
     const rows = entries.map((p) => [p.name, p.company, KIND[p.kind] || p.kind, p.policy_url, p.policy_updated, p.fetched,
       p.readability?.grade, p.readability?.words,
       ...QS.flatMap((q) => {
         const x = (p.answers || []).find((y) => y.q === q.id);
         return [x?.answer, x ? stampText(q.id, x.returnable) || "" : "", x?.quote];
       }),
-      p.gpc?.value, (p.ftc || []).map((f) => `${f.date} ${f.url}`).join("; "), p.notes]);
+      p.gpc?.value, (p.ftc || []).map((f) => `${f.date} ${f.url}`).join("; "),
+      (p.actions || []).map((a) => `${a.date} ${a.status} ${a.by} ${a.url}`).join("; "), p.notes]);
     return "\ufeff" + [head, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
   }
 

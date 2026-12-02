@@ -7,7 +7,8 @@
       "company": "23andMe Research Institute",
       "kind": "genetic-testing",
       "fetched": "2026-11-26",
-      "pop": 1
+      "pop": 1,
+      "acts": 4
     },
     {
       "id": "twenty-four-genetics",
@@ -279,7 +280,8 @@
       "company": "Everyday Health, Inc.",
       "kind": "pregnancy-app",
       "fetched": "2026-11-26",
-      "pop": 2
+      "pop": 2,
+      "acts": 1
     },
     {
       "id": "babysparks",
@@ -335,7 +337,8 @@
       "company": "BetterHelp (the policy names no fuller legal entity)",
       "kind": "therapy-platform",
       "fetched": "2026-11-26",
-      "pop": 2
+      "pop": 2,
+      "acts": 1
     },
     {
       "id": "betterme",
@@ -975,7 +978,8 @@
       "company": "Everly Health, Inc.",
       "kind": "telehealth",
       "fetched": "2026-12-01",
-      "pop": 2
+      "pop": 2,
+      "acts": 1
     },
     {
       "id": "eversense",
@@ -1183,7 +1187,8 @@
       "company": "Flo Health UK Limited (the data controller; Flo Health, Inc. is its U.S. subsidiary)",
       "kind": "period-tracker",
       "fetched": "2026-11-26",
-      "pop": 1
+      "pop": 1,
+      "acts": 1
     },
     {
       "id": "fooducate",
@@ -1359,7 +1364,8 @@
       "company": "GoodRx, Inc.",
       "kind": "rx-savings",
       "fetched": "2026-11-26",
-      "pop": 1
+      "pop": 1,
+      "acts": 1
     },
     {
       "id": "fitbit",
@@ -1495,7 +1501,8 @@
       "company": "RVO Health, LLC",
       "kind": "health-info",
       "fetched": "2026-12-01",
-      "pop": 2
+      "pop": 2,
+      "acts": 2
     },
     {
       "id": "healthy-minds",
@@ -2871,7 +2878,8 @@
       "company": "Easy Healthcare Corporation",
       "kind": "fertility-tracker",
       "fetched": "2026-11-26",
-      "pop": 3
+      "pop": 3,
+      "acts": 1
     },
     {
       "id": "pro-gym-workout",
@@ -3007,7 +3015,8 @@
       "company": "Luka, Inc.",
       "kind": "ai-companion",
       "fetched": "2026-11-27",
-      "pop": 2
+      "pop": 2,
+      "acts": 1
     },
     {
       "id": "resound-smart-3d",
@@ -3919,7 +3928,8 @@
       "company": "Everyday Health, Inc.",
       "kind": "pregnancy-app",
       "fetched": "2026-11-26",
-      "pop": 2
+      "pop": 2,
+      "acts": 1
     },
     {
       "id": "whoop",
