@@ -688,6 +688,16 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <div id="pol-library"><p class="hint">Loading the library...</p></div>
     </section>
 
+    <section aria-labelledby="pol-cmp-h">
+      <h2 id="pol-cmp-h" tabindex="-1">Compare apps side by side</h2>
+      <div id="pol-picks" class="picks">
+        <div><label class="field" for="pol-cmp-1">First app</label><select id="pol-cmp-1"></select></div>
+        <div><label class="field" for="pol-cmp-2">Second app</label><select id="pol-cmp-2"></select></div>
+        <div><label class="field" for="pol-cmp-3">Third app (optional)</label><select id="pol-cmp-3"></select></div>
+      </div>
+      <div class="table-scroll"><table id="pol-compare"></table></div>
+    </section>
+
     <section aria-labelledby="pol-live-h">
       <h2 id="pol-live-h" tabindex="-1">Check another policy</h2>
       <p>Upload or paste a privacy policy to see its reading level and the sentences about personal data.</p>
@@ -840,16 +850,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <h2 id="exp-data-h">Download the library</h2>
       <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels and the supporting quotes.</p>
       <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
-    </section>
-
-    <section aria-labelledby="pol-cmp-h">
-      <h2 id="pol-cmp-h" tabindex="-1">Compare apps side by side</h2>
-      <div id="pol-picks" class="picks">
-        <div><label class="field" for="pol-cmp-1">First app</label><select id="pol-cmp-1"></select></div>
-        <div><label class="field" for="pol-cmp-2">Second app</label><select id="pol-cmp-2"></select></div>
-        <div><label class="field" for="pol-cmp-3">Third app (optional)</label><select id="pol-cmp-3"></select></div>
-      </div>
-      <div class="table-scroll"><table id="pol-compare"></table></div>
     </section>
 
     <div class="exp-layout">
