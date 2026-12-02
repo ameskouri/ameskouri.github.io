@@ -88,7 +88,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .view { min-width: 0; }
-.view:not(.home) { padding-block: 2rem 3.5rem; }
+.view:not(.home) { padding-block: 1.5rem 2.5rem; }
 /* A page fades in when its tab is opened. */
 .view:not([hidden]) { animation: view-in .22s ease-out both; }
 @keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
@@ -99,7 +99,7 @@ h1, h2, .display {
   line-height: 1; letter-spacing: -.01em; text-wrap: balance; margin: 0;
 }
 h1 { font-size: var(--s-head); margin-bottom: 1.25rem; max-width: 16ch; overflow-wrap: break-word; }
-h2 { font-size: var(--s-head); margin: 3rem 0 1.25rem; }
+h2 { font-size: var(--s-head); margin: 2.25rem 0 .9rem; }
 .view:not(.home) h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); }
 h3 { font: 700 var(--s-body)/1.3 var(--text); margin: 0 0 .3rem; text-wrap: balance; }
 h4 { font: 700 var(--s-body)/1.3 var(--text); margin: 1rem 0 .25rem; }
@@ -111,7 +111,7 @@ a:hover { text-underline-offset: .3em; }
 .small { font-size: var(--s-small); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h1:focus, h2:focus { outline: none; }
-.foot-note { margin-top: 2.5rem; }
+.foot-note { margin-top: 1.5rem; }
 
 /* ---- Forms and buttons: square, flat, one fill each ---- */
 fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
@@ -173,7 +173,7 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .finder-out:empty { display: none; }
 .finder-out p { margin: 0 0 .4rem; }
 .finder-hits { margin: 0; padding-left: 1.1rem; columns: 2; }
-.front-alt { margin: 1.75rem 0 0; }
+.front-alt { margin: 1.1rem 0 0; }
 .sample { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; }
 .sample h2 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0 0 .3rem; }
 .sample-meta { margin: 0 0 1rem; font-size: var(--s-small); color: var(--soft); }
@@ -182,11 +182,11 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .sample li .stamp { font-size: var(--s-small); border-width: 2px; padding: .25rem .4rem .2rem; white-space: nowrap; }
 
 /* ---- What apps can do, how to use the site ---- */
-.tasks { padding-block: clamp(3rem, 6vw, 4.5rem); }
-.tasks h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.75rem; }
+.tasks { padding-block: clamp(2rem, 4vw, 3rem); }
+.tasks h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.25rem; }
 .examples { padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem); }
 .examples h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.75rem); line-height: .95; max-width: 22ch; margin: 0 0 1.25rem; }
-.example-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 4vw, 3.5rem); }
+.example-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem clamp(2rem, 4vw, 3.5rem); }
 .example-list li { display: grid; gap: .5rem; align-content: start; }
 .example-list h3, .example-list h4 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
 .example-list p { margin: 0; }
@@ -195,16 +195,16 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(.9rem, 2vw, 1.75rem); max-width: none; }
 .title-mark { display: grid; font: 800 clamp(4rem, 2.4rem + 8vw, 8.5rem)/.85 var(--display); font-stretch: 62%; letter-spacing: .03em; }
 .title-mark .smile { stroke: currentColor; stroke-width: .05em; }
-.front-top { padding-block: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
-.front-top .examples-intro { margin-bottom: 2rem; }
-.front-top + .tasks { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.front-top { padding-block: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem); }
+.front-top .examples-intro { margin-bottom: 1.5rem; }
+.front-top + .tasks { padding-top: clamp(1.25rem, 2.5vw, 2rem); }
 .title-name { font-size: clamp(1.5rem, 1rem + 2.4vw, 3rem); line-height: 1; }
 .title-name > span { display: block; }
 .examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
 .example-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.examples > h2 { margin: 0 0 1.5rem; }
+.examples > h2 { margin: 0 0 1rem; }
 .view:not(.home) .examples { padding-block: 0; }
-.view:not(.home) .examples > h2 { margin-top: 3rem; }
+.view:not(.home) .examples > h2 { margin-top: 1.75rem; }
 .tool-intro .examples-intro { margin-bottom: 1rem; }
 .promises .examples-intro { margin-bottom: 1.25rem; }
 .promises-lead { max-width: 44rem; margin: 0 0 2.25rem; }
@@ -217,7 +217,7 @@ h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items
 .steps h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
 .steps li > p { margin: 0; }
 .steps .button { justify-self: start; }
-.next { font-size: var(--s-lead); margin: 3.5rem 0 0; padding-top: 1rem; border-top: 4px solid var(--ink); max-width: 46rem; }
+.next { font-size: var(--s-lead); margin: 2.25rem 0 0; padding-top: 1rem; border-top: 4px solid var(--ink); max-width: 46rem; }
 @media (max-width: 860px) {
   .front { grid-template-columns: minmax(0, 1fr); }
   .steps { grid-template-columns: minmax(0, 1fr); }
@@ -355,7 +355,7 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 }
 
 /* ---- Footer: the back of the postcard ---- */
-.foot { background: var(--surface); color: var(--ink); padding-block: 4rem 3rem; }
+.foot { background: var(--surface); color: var(--ink); padding-block: 2.5rem 2.5rem; }
 .postcard {
   position: relative; background: var(--ground); margin-inline: 4%; padding: clamp(2rem, 4vw, 3.5rem);
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem);
@@ -377,7 +377,7 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 }
 
 /* ---- Receipt (What did I agree to?) ---- */
-.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0 4rem; max-width: 64rem; }
+.paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0 0; max-width: 64rem; }
 .path { background: var(--paper); padding: 1.5rem 1.4rem 1.6rem; display: grid; grid-template-rows: auto 1fr auto; gap: .9rem; }
 .view:not(.home) .path h2 { margin: 0; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem); }
 .path p { margin: 0; }
@@ -385,6 +385,8 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 @media (max-width: 720px) { .paths { grid-template-columns: minmax(0, 1fr); } }
 .lib-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.1fr) minmax(0, .9fr); gap: 0 1rem; align-items: end; max-width: 56rem; margin-bottom: 1.25rem; }
 .lib-tools .hint { margin: 0 0 .9rem; }
+.lib-tools label.field { margin-top: 0; }
+.lib-tools input, .lib-tools select { height: 3rem; }
 @media (max-width: 640px) { .lib-tools { grid-template-columns: minmax(0, 1fr); } }
 .library { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
 .library button { text-align: left; font-weight: 400; background: var(--paper); display: grid; align-content: start; gap: .15rem; padding: .9rem 1rem; transition: background-color .2s, transform .2s var(--ease); }
@@ -615,7 +617,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
         <label for="home-find">App name</label>
         <div class="finder-row">
           <input type="search" id="home-find" list="home-apps" autocomplete="off" placeholder="For example, Flo">
-          <button type="submit" class="primary">Look it up</button>
+          <button type="submit" class="primary">Search</button>
         </div>
         <datalist id="home-apps"></datalist>
         <p class="finder-try" id="home-try"></p>
@@ -661,6 +663,16 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </div>
     </div>
 
+    <section class="examples" aria-labelledby="allow-h">
+      <h2 id="allow-h">What some policies allow</h2>
+      <ul class="example-list four">
+        <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
+        <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
+        <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
+        <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
+      </ul>
+    </section>
+
     <div class="paths">
       <div class="path">
         <h2>Library</h2>
@@ -673,16 +685,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
         <button type="button" data-jump="pol-live-h">Check another policy</button>
       </div>
     </div>
-
-    <section class="examples" aria-labelledby="allow-h">
-      <h2 id="allow-h">What some policies allow</h2>
-      <ul class="example-list four">
-        <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
-        <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
-        <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
-        <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
-      </ul>
-    </section>
 
     <section aria-labelledby="pol-lib-h">
       <h2 id="pol-lib-h" tabindex="-1">Search the library</h2>
@@ -723,13 +725,12 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <label class="field" for="pol-paste">Or paste the policy text</label>
       <textarea id="pol-paste" rows="6"></textarea>
       <div class="actions">
-        <button type="button" class="link" id="pol-scan">Check this policy</button>
+        <button type="button" class="primary" id="pol-scan">Check this policy</button>
       </div>
       <div id="pol-out" class="out" aria-live="polite"></div>
     </section>
 
     <p class="next">You can also <a href="#regulated">see the laws in your state</a> or <a href="#report">file a complaint</a>.</p>
-    <p class="foot-note hint" id="pol-checked"></p>
   </div>
 </section>
 
@@ -764,7 +765,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     </section>
 
     <p class="next">To report a problem with an app, <a href="#report">file a complaint</a>.</p>
-    <p class="hint page-end">This page is general information. It is not legal advice.</p>
   </div>
 </section>
 
@@ -900,11 +900,6 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </aside>
     </div>
 
-    <h2>Topics with few groups in this directory</h2>
-    <ul id="exp-gaps" class="gap-list"></ul>
-    <p>Few groups may work on these topics, or this directory may be missing some.</p>
-
-    <p class="foot-note hint" id="exp-checked"></p>
   </div>
 </section>
 
@@ -2303,7 +2298,6 @@ const Policies = (() => {
     try {
       const data = await getJSON("data/platforms/index.json");
       index = data.platforms || [];
-      $("#pol-checked").textContent = `The summaries use copies of each policy saved by ${day(data.checked)}. The "Most popular" order is an estimate, mainly from Google Play install counts and App Store rating counts.`;
     } catch {
       $("#pol-library").replaceChildren(problem({ userMessage: "The library didn't load. Reload the page to try again." }));
       started = false;
@@ -2939,14 +2933,6 @@ const Experts = (() => {
     $("#exp-export-panel").disabled = !chosen.length;
   }
 
-  // Topics that one group or none in the directory studies.
-  function renderGaps() {
-    const few = Object.entries(TAGS).map(([t, label]) => [label, orgs.filter((o) => o.tags.includes(t)).length]).filter(([, n]) => n <= 1);
-    $("#exp-gaps").replaceChildren(...(few.length
-      ? few.map(([label, n]) => el("li", { text: `${label}: ${n ? "one group" : "no groups"}` }))
-      : [el("li", { text: "Every topic has at least two groups." })]));
-  }
-
   function renderAll() { renderList(); renderPanel(); }
 
   function csv(rows) {
@@ -2984,14 +2970,12 @@ const Experts = (() => {
     try {
       const data = await getJSON("data/orgs.json");
       orgs = (data.orgs || []).sort((a, b) => a.name.localeCompare(b.name));
-      $("#exp-checked").replaceChildren("Listed groups can ask to be corrected or removed through the contact at the bottom of this page.");
     } catch {
       $("#exp-orgs").replaceChildren(problem({ userMessage: "The directory didn't load. Reload the page to try again." }));
       started = false;
       return;
     }
     renderAll();
-    renderGaps();
   }
 
   return { init };
