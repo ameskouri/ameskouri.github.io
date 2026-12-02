@@ -189,9 +189,12 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .example-list p { margin: 0; }
 .example-list a { justify-self: start; font-size: var(--s-small); font-weight: 600; }
 /* The home page title is the wordmark itself, set large. */
-.examples h1.home-title { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(.9rem, 2vw, 1.75rem); max-width: none; }
+h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(.9rem, 2vw, 1.75rem); max-width: none; }
 .title-mark { display: grid; font: 800 clamp(4rem, 2.4rem + 8vw, 8.5rem)/.85 var(--display); font-stretch: 62%; letter-spacing: .03em; }
-.title-mark .smile { stroke: currentColor; }
+.title-mark .smile { stroke: currentColor; stroke-width: .05em; }
+.front-top { padding-block: clamp(1.75rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.front-top .examples-intro { margin-bottom: 2rem; }
+.front-top + .tasks { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
 .title-name { font-size: clamp(1.5rem, 1rem + 2.4vw, 3rem); line-height: 1; }
 .title-name > span { display: block; }
 .examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
@@ -380,6 +383,9 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 @media (max-width: 640px) { .lib-tools { grid-template-columns: minmax(0, 1fr); } }
 .library { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
 .library button { text-align: left; font-weight: 400; background: var(--paper); display: grid; align-content: start; gap: .15rem; padding: .9rem 1rem; transition: background-color .2s, transform .2s var(--ease); }
+.lib-more { margin: 1rem 0 0; }
+.lib-more button, .found-more { min-height: 44px; }
+.found-more { margin: 0 0 .5rem; }
 .library button:hover { transform: translateY(-3px); background: var(--paper); }
 .library button strong { font: 800 var(--s-lead)/1 var(--display); font-stretch: 62%; }
 .library button span { font-size: var(--s-small); color: var(--soft); }
@@ -595,13 +601,10 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 <main id="main">
 
 <section class="view home" data-view="home" aria-labelledby="home-h">
-  <section class="examples wrap" aria-labelledby="home-h">
-    <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span>Health App</span> <span>Privacy Index</span></span></h1>
-    <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law and the FTC Act.</p>
-  </section>
-
-  <section class="front wrap" aria-labelledby="check-h">
+  <section class="front front-top wrap" aria-labelledby="check-h">
     <div class="front-main">
+      <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span>Health App</span> <span>Privacy Index</span></span></h1>
+      <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law and the FTC Act.</p>
       <h2 id="check-h" class="front-h">Find an app's privacy summary</h2>
       <form class="finder" id="home-find-form" role="search" novalidate>
         <label for="home-find">App name</label>
@@ -1549,19 +1552,26 @@ const Policy = (() => {
 
 const QUESTIONS = [
   { id: "collect", text: "What health data does it collect about me?",
-    keys: [/\bcollect/i, /health (?:data|information)/i, /\b(?:symptoms?|periods?|cycles?|ovulation|fertility|pregnan|mood|weight|medications?|prescriptions?|diagnos)/i, /sensitive/i] },
+    keys: [/\bcollect/i, /health (?:data|information)/i, /\b(?:symptoms?|periods?|cycles?|ovulation|fertility|pregnan|mood|weight|medications?|prescriptions?|diagnos)/i, /sensitive/i],
+    weak: [/personal (?:data|information)/i, /(?:information|data) (?:that )?(?:you|we) (?:provide|give|enter|submit|collect|upload|log)/i, /heart rate|sleep|steps?\b|calories|height|nutrition|exercise|workouts?|fitness|activity|body|blood|genetic|biometric|medical|wellness|\bBMI\b|gender|date of birth|\bage\b/i, /such as|including|for example|following (?:data|information)/i] },
   { id: "ad_sharing", text: "Is my health data shared with advertisers or sold to data brokers?",
-    keys: [/advertis/i, /\bmarketing\b/i, /\bsell\b|\bsale of (?:your|personal)/i, /data brokers?/i, /third[- ]part(?:y|ies)/i, /\bshare\b|\bsharing\b|\bdisclos/i, /targeted/i] },
+    keys: [/advertis/i, /\bmarketing\b/i, /\bsell\b|\bsale of (?:your|personal)/i, /data brokers?/i, /third[- ]part(?:y|ies)/i, /\bshare\b|\bsharing\b|\bdisclos/i, /targeted/i],
+    weak: [/partners?\b/i, /ad (?:networks?|partners?)|\bads\b|AdMob|Facebook|\bMeta\b|TikTok|Google (?:Ads|Analytics)|analytics/i, /\bsold\b|\brent\b|\btrade\b|monetary/i, /cookies?|pixels?|tracking|identifiers?/i, /provide (?:your|personal)|transfer (?:your|personal)/i] },
   { id: "training", text: "Is my data used to train AI or for research?",
-    keys: [/\btrain(?:ing|ed|s)?\b/i, /machine learning|artificial intelligence|\bAI\b/i, /\bresearch/i, /improv(?:e|ing) (?:our|the) (?:models?|services?|products?)/i] },
+    keys: [/\btrain(?:ing|ed|s)?\b/i, /machine learning|artificial intelligence|\bAI\b/i, /\bresearch/i, /improv(?:e|ing) (?:our|the) (?:models?|services?|products?)/i],
+    weak: [/analy[sz]/i, /develop(?:ing|ment)? /i, /improv/i, /statistic|scientific|stud(?:y|ies)|academic/i, /algorithms?|automated|OpenAI|ChatGPT|language models?|\bLLM/i, /de-?identified|anonymi[sz]ed|aggregated?/i] },
   { id: "hipaa", text: "Does HIPAA protect my data here?",
-    keys: [/\bHIPAA\b/, /protected health information/i, /covered entit/i, /business associate/i] },
+    keys: [/\bHIPAA\b/, /protected health information/i, /covered entit/i, /business associate/i],
+    weak: [/health ?care providers?|medical (?:records?|information|services|providers?)|physicians?|clinic/i, /consumer health|health privacy|health data|health information/i, /\bPHI\b|Health Insurance Portability/i, /telehealth|telemedicine|pharmac|patients?\b/i, /sensitive/i] },
   { id: "keep_access", text: "If I say no to uses the app doesn't need, like ads or research, do I keep the same features and price?",
-    keys: [/opt[- ]?out/i, /withdraw (?:your )?consent/i, /\bdecline\b|\brefuse\b|choose not to/i, /not (?:be able|able) to (?:use|access)|may not work|limit(?:ed)? (?:functionality|features)/i, /discriminat/i, /\bprice\b|\bcharge\b/i] },
+    keys: [/opt[- ]?out/i, /withdraw (?:your )?consent/i, /\bdecline\b|\brefuse\b|choose not to/i, /not (?:be able|able) to (?:use|access)|may not work|limit(?:ed)? (?:functionality|features)/i, /discriminat/i, /\bprice\b|\bcharge\b/i],
+    weak: [/if you (?:do not|don't|choose|decide|disable|turn off|withdraw|refuse|object|opt)/i, /without (?:affecting|losing|penalty)/i, /right to (?:object|opt|withdraw|restrict)|rights and choices|your (?:choices|rights)/i, /unsubscribe|disable|turn off|switch off|revoke/i, /\brequired\b|\bnecessary\b|mandatory|optional|voluntar/i, /do not use (?:our|the|this)|stop using|some (?:features|functions|services)|certain (?:features|functions|services)/i, /consent/i] },
   { id: "deletion", text: "Can I delete my data, and what stays after I do?",
-    keys: [/\bdelet/i, /\bretain|\bretention\b/i, /\bbackups?\b/i, /\berase|\berasure\b/i, /de-?identified|anonymi[sz]ed|aggregated/i] },
+    keys: [/\bdelet/i, /\bretain|\bretention\b/i, /\bbackups?\b/i, /\berase|\berasure\b/i, /de-?identified|anonymi[sz]ed|aggregated/i],
+    weak: [/\bremov/i, /clos(?:e|ing) your account|deactivat|terminat/i, /as long as|no longer (?:needed|necessary|required)|period of/i, /\bstor(?:e|ed|age)\b|\bkeep\b|\bkept\b/i, /legal obligations?|required by law/i] },
   { id: "sale_transfer", text: "What happens to my data if the company is sold?",
-    keys: [/\bmergers?\b|\bacquisitions?\b|\bacquired\b/i, /bankruptcy|insolvency/i, /sale of (?:all|some|substantially)|sale or transfer|reorganization|corporate transaction/i] },
+    keys: [/\bmergers?\b|\bacquisitions?\b|\bacquired\b/i, /bankruptcy|insolvency/i, /sale of (?:all|some|substantially)|sale or transfer|reorganization|corporate transaction/i],
+    weak: [/successor|buyer|purchaser|acquir/i, /change of (?:control|ownership)|business transfers?|restructuring|dissolution|divestiture|financing|due diligence/i, /\bsold\b|\bsell\b|sale of/i, /assets?\b/i, /transferred|transfer of/i] },
 ];
 
 const OPT_OUT_KEYS = [/opt[- ]?out/i, /Global Privacy Control|\bGPC\b/i, /do not sell|do not share/i, /withdraw (?:your )?consent/i, /\bsettings\b/i];
@@ -1581,22 +1591,52 @@ const RETURNABLE_DELETE = {
   "unclear": "The policy isn't clear",
 };
 
+// A line break also ends a sentence, because list items and headings often have no full stop.
+// A sentence that opens a list ("We collect:") is joined to the short items under it.
 function sentences(text) {
-  return text.replace(/\s+/g, " ").split(/(?<=[.!?])\s+(?=[A-Z0-9"(])/).map((s) => s.trim()).filter((s) => s.length > 30 && s.length < 1500);
+  const out = [];
+  const seen = new Set();
+  const lines = String(text ?? "").split(/\n+/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    if (/[:;,]$/.test(line)) {
+      while (i + 1 < lines.length && line.length + lines[i + 1].length < 600 && (/[:;,]$/.test(line) || lines[i + 1].length < 160) && !/[.!?]$/.test(line)) line += " " + lines[++i];
+    }
+    for (const s of line.split(/(?<=[.!?])\s+(?=[A-Z0-9"(])/)) {
+      const v = s.trim();
+      if (v.length <= 30 || v.length >= 1500 || seen.has(v)) continue;
+      seen.add(v);
+      out.push(v);
+    }
+  }
+  return out;
 }
 
 // Returns {questionId: [sentence, ...]} using keyword matches, best first.
-function highlight(text, perQuestion = 4) {
+function highlight(text, perQuestion = 6) {
   const all = sentences(text);
   const out = {};
+  const more = {};
+  const MORE = 40;
   for (const q of QUESTIONS) {
     const scored = all
-      .map((s) => ({ s, n: q.keys.reduce((k, re) => k + (re.test(s) ? 1 : 0), 0) }))
+      .map((s, i) => {
+        const strong = q.keys.reduce((k, re) => k + (re.test(s) ? 1 : 0), 0);
+        const weak = (q.weak || []).reduce((k, re) => k + (re.test(s) ? 1 : 0), 0);
+        // A sentence needs a first-rank keyword, or two second-rank ones.
+        return { s, i, n: strong || weak >= 2 ? strong * 2 + weak : 0 };
+      })
       .filter((x) => x.n > 0)
       .sort((a, b) => b.n - a.n);
-    out[q.id] = scored.slice(0, perQuestion).map((x) => x.s);
+    // The best matches, shown in the order the policy gives them.
+    out[q.id] = scored.slice(0, perQuestion).sort((a, b) => a.i - b.i).map((x) => x.s);
+    more[q.id] = scored.slice(perQuestion, perQuestion + MORE).sort((a, b) => a.i - b.i).map((x) => x.s);
   }
-  out.opt_out = all.filter((s) => OPT_OUT_KEYS.some((re) => re.test(s))).slice(0, 6);
+  const opt = all.filter((s) => OPT_OUT_KEYS.some((re) => re.test(s)));
+  out.opt_out = opt.slice(0, 6);
+  more.opt_out = opt.slice(6, 6 + MORE);
+  // The next-best matches for each question, for a reader who asks to see more.
+  Object.defineProperty(out, "more", { value: more });
   return out;
 }
 
@@ -2198,9 +2238,16 @@ const Policies = (() => {
     const found = Policy.highlight(text);
     const wrap = el("div", { class: "found" }, gradeLine(Core.readability(text)),
       el("p", { class: "hint", text: "These sentences were matched by keyword. A match can't show what a sentence allows, so read each one." }));
-    const list = (items, none) => items.length ? el("ul", {}, items.map((s) => el("li", { text: s }))) : el("p", { class: "hint", text: none });
-    for (const q of QS) wrap.append(el("h4", { text: q.text }), list(found[q.id], "No sentences mention this topic."));
-    wrap.append(el("h4", { text: "Opt-out and control options" }), list(found.opt_out, "No sentences mention opting out."));
+    const list = (items, none, rest = []) => {
+      if (!items.length) return el("p", { class: "hint", text: none });
+      const ul = el("ul", {}, items.map((s) => el("li", { text: s })));
+      if (!rest.length) return ul;
+      const btn = el("button", { type: "button", class: "found-more", text: `Show ${rest.length} more ${rest.length === 1 ? "sentence" : "sentences"}` });
+      btn.addEventListener("click", () => { ul.append(...rest.map((s) => el("li", { text: s }))); btn.remove(); });
+      return el("div", {}, ul, btn);
+    };
+    for (const q of QS) wrap.append(el("h4", { text: q.text }), list(found[q.id], "No sentences mention this topic.", found.more[q.id]));
+    wrap.append(el("h4", { text: "Opt-out and control options" }), list(found.opt_out, "No sentences mention opting out.", found.more.opt_out));
     wrap.append(gradeNote());
     out().replaceChildren(wrap);
   }
@@ -2234,12 +2281,10 @@ const Policies = (() => {
     $("#pol-picks").addEventListener("change", renderCompare);
     $("#exp-data-csv").addEventListener("click", (e) => saveLibrary(e.currentTarget));
     for (const b of $$("[data-jump]")) b.addEventListener("click", () => {
-      const target = $(`#${b.dataset.jump}`);
-      target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      target.focus({ preventScroll: true });
+      jumpTo($(`#${b.dataset.jump}`));
     });
-    $("#pol-find").addEventListener("input", filterLibrary);
-    $("#pol-kind").addEventListener("change", filterLibrary);
+    $("#pol-find").addEventListener("input", () => { libAll = false; filterLibrary(); });
+    $("#pol-kind").addEventListener("change", () => { libAll = false; filterLibrary(); });
     try {
       const data = await getJSON("data/platforms/index.json");
       index = data.platforms || [];
@@ -2258,7 +2303,9 @@ const Policies = (() => {
         b.addEventListener("click", () => { location.hash = `app/${p.id}`; });
         return b;
       })),
+      el("p", { class: "lib-more" }, el("button", { type: "button", id: "pol-more", hidden: true })),
       el("p", { class: "hint", id: "pol-none", hidden: true, text: "No app in the library matches. Check the spelling, or check its policy further down this page." }));
+    $("#pol-more").addEventListener("click", () => { libAll = !libAll; filterLibrary(); });
     for (const sel of $$("#pol-picks select")) sel.replaceChildren(...appOptions(index, "Choose an app"));
     $("#exp-data-n").textContent = index.length;
     filterLibrary();
@@ -2284,14 +2331,19 @@ const Policies = (() => {
     const entry = Object.fromEntries(index.map((p) => [p.id, p]));
     const order = libraryOrder();
     lib.append(...[...lib.children].sort((x, y) => order(entry[x.dataset.id], entry[y.dataset.id])));
+    filterLibrary();
   }
+
+  // The library opens with its first rows. A button under them shows the rest.
+  const LIB_FIRST = 24;
+  let libAll = false;
 
   // Shows only the apps that match the search box and the kind filter.
   function filterLibrary() {
     const q = Core.normalize($("#pol-find").value).toLowerCase();
     const kind = $("#pol-kind").value;
     let shown = 0;
-    for (const b of $$("#pol-library button")) {
+    for (const b of $$("#pol-library .library button")) {
       const p = index.find((x) => x.id === b.dataset.id);
       const hit = (!kind || b.dataset.kind === kind) && (!q || searchText(p).includes(q));
       b.hidden = !hit;
@@ -2305,11 +2357,15 @@ const Policies = (() => {
       // One app by name, then every app a sentence names, then the apps that share the most words with it.
       let ids = m ? [m.app.id] : Routes.mentionedApps(typed, index).map((p) => p.id);
       if (!ids.length) ids = closestByWords(typed, index).map((p) => p.id);
-      for (const b of $$("#pol-library button")) if (ids.includes(b.dataset.id) && (!kind || b.dataset.kind === kind)) { b.hidden = false; shown++; }
+      for (const b of $$("#pol-library .library button")) if (ids.includes(b.dataset.id) && (!kind || b.dataset.kind === kind)) { b.hidden = false; shown++; }
       if (m && shown) near = m.app.name;
       loose = shown > 0 && !near;
     }
     $("#pol-none").hidden = shown > 0;
+    const hits = $$("#pol-library .library button").filter((b) => !b.hidden);
+    if (!libAll) for (const b of hits.slice(LIB_FIRST)) b.hidden = true;
+    $("#pol-more").hidden = hits.length <= LIB_FIRST;
+    $("#pol-more").textContent = libAll ? "Show fewer apps" : `Show all ${hits.length} apps`;
     $("#pol-count").textContent = near ? ($("#pol-find").value.trim().split(/\s+/).length > 3 ? `Your search names ${near}.` : `Nothing matches that spelling. The closest app is ${near}.`)
       : loose ? `Nothing matches those exact words. ${shown === 1 ? "This app is the closest match" : `These ${shown} apps are the closest matches`}.`
       : q || kind ? `${shown} of ${index.length} apps` : `${index.length} apps`;
@@ -2935,9 +2991,22 @@ function goTo(view, targetId, after) {
     after?.();
     const t = targetId && document.getElementById(targetId);
     if (!t) return;
-    t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    t.focus({ preventScroll: true });
+    jumpTo(t);
   }, 80);
+}
+
+// Scrolls to a heading and puts the keyboard there. Content that loads after the jump can push
+// the heading away, so the place is checked twice more, unless the reader has scrolled since.
+function jumpTo(t) {
+  t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  t.focus({ preventScroll: true });
+  let moved = false;
+  const note = () => { moved = true; };
+  const kinds = ["wheel", "touchstart", "keydown", "pointerdown"];
+  for (const k of kinds) window.addEventListener(k, note, { passive: true, once: true });
+  const settle = () => { if (!moved && t.offsetParent !== null && Math.abs(t.getBoundingClientRect().top) > 12) t.scrollIntoView({ block: "start", behavior: "auto" }); };
+  setTimeout(settle, 700);
+  setTimeout(() => { settle(); for (const k of kinds) window.removeEventListener(k, note); }, 1400);
 }
 for (const a of $$("a[data-go]")) a.addEventListener("click", (e) => { e.preventDefault(); goTo(a.getAttribute("href").slice(1), a.dataset.go); });
 
