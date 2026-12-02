@@ -182,7 +182,7 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .sample li .stamp { font-size: var(--s-small); border-width: 2px; padding: .25rem .4rem .2rem; white-space: nowrap; }
 
 /* ---- What apps can do, how to use the site ---- */
-.tasks { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.25rem); }
+.tasks { padding-block: clamp(3rem, 6vw, 4.5rem); }
 .tasks h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.75rem; }
 .examples { padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem); }
 .examples h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.75rem); line-height: .95; max-width: 22ch; margin: 0 0 1.25rem; }
@@ -203,8 +203,9 @@ h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items
 .examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
 .example-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .examples > h2 { margin: 0 0 1.5rem; }
-.promises { margin-top: clamp(2rem, 4vw, 3rem); }
-.promises > h3 { font: 800 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem)/1.05 var(--display); font-stretch: 62%; margin: 0 0 1rem; }
+.view:not(.home) .examples { padding-block: 0; }
+.view:not(.home) .examples > h2 { margin-top: 3rem; }
+.tool-intro .examples-intro { margin-bottom: 1rem; }
 .promises .examples-intro { margin-bottom: 1.25rem; }
 .promises-lead { max-width: 44rem; margin: 0 0 2.25rem; }
 @media (max-width: 1100px) { .example-list.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -608,7 +609,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <section class="front front-top wrap" aria-labelledby="check-h">
     <div class="front-main">
       <h1 id="home-h" tabindex="-1" class="home-title"><span class="title-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span> <span class="title-name"><span>Health App</span> <span>Privacy Index</span></span></h1>
-      <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law and the FTC Act.</p>
+      <p class="examples-intro">HIPAA doesn't cover most consumer health platforms. What they can do with your data depends on their own privacy policy, state law, and the FTC Act.</p>
       <h2 id="check-h" class="front-h">Find an app's privacy summary</h2>
       <form class="finder" id="home-find-form" role="search" novalidate>
         <label for="home-find">App name</label>
@@ -638,38 +639,15 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </li>
       <li>
         <h3>2. Identify the laws that protect you</h3>
-        <p>Pick your state on our map to see its health privacy laws, your rights under them and where to complain.</p>
+        <p>Pick your state on our map to see its health privacy laws, your rights under them, and where to complain.</p>
         <a class="button" href="#regulated">See laws by state</a>
       </li>
       <li>
-        <h3>3. File a complaint with the right agency</h3>
+        <h3>3. If you've been harmed, file a complaint</h3>
         <p>Answer a few questions about the app. We show which laws likely cover it, the agencies to contact, best fit first, and a draft you can paste into their forms.</p>
         <a class="button" href="#report">File a complaint</a>
       </li>
     </ol>
-  </section>
-
-  <section class="examples wrap" aria-labelledby="allow-h">
-    <h2 id="allow-h">What some policies allow</h2>
-    <ul class="example-list four">
-      <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
-      <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
-      <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
-      <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
-    </ul>
-    <section class="promises" aria-labelledby="promises-h">
-      <h3 id="promises-h">But apps do not always follow their policies</h3>
-      <p class="examples-intro">In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. Store labels miss things too: in a <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a>, 81% left data they collect or share off their Google Play "Data safety" label.</p>
-      <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
-      <ul class="example-list">
-      <li><h4>Flo</h4><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h4>GoodRx</h4><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a><a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">Consumer Reports article</a></li>
-      <li><h4>BetterHelp</h4><p>The FTC alleged in 2023 that BetterHelp promised during signup to use health data only for purposes such as counseling, then gave email addresses and health questionnaire answers to Facebook, Snapchat, Criteo and Pinterest for advertising. BetterHelp paid $7.8 million for partial refunds.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h4>Premom</h4><p>The FTC alleged in 2023 that Premom's privacy policies promised not to share health data without consent, then the app sent health data to AppsFlyer and Google and precise location data to two China-based firms. Its maker paid a $100,000 civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h4>Cerebral</h4><p>The FTC alleged in 2024 that Cerebral told users their data would be kept confidential, then gave data on nearly 3.2 million people, including medical histories, to LinkedIn, Snapchat, TikTok and others through tracking tools. The settlement bars Cerebral from using health data for most advertising.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h4>Monument</h4><p>The FTC alleged in 2024 that Monument, an online alcohol addiction treatment service, promised "100% confidential" care, then told Meta, Google and other ad platforms which users had signed up for treatment. A $2.5 million civil penalty was suspended because the company could not pay.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      </ul>
-    </section>
   </section>
 
 </section>
@@ -696,6 +674,16 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </div>
     </div>
 
+    <section class="examples" aria-labelledby="allow-h">
+      <h2 id="allow-h">What some policies allow</h2>
+      <ul class="example-list four">
+        <li><h3>Selling sensitive data</h3><p>Natural Cycles' U.S. privacy notice states: "We may sell your sensitive personal data." Under some state laws, giving data to ad partners counts as a sale.</p><a href="#policies" data-open="natural-cycles">Natural Cycles' summary</a></li>
+        <li><h3>Training AI on your data</h3><p>Owlet, maker of a baby monitor sock, states that it may use customer data to train AI models.</p><a href="#policies" data-open="owlet">Owlet's summary</a></li>
+        <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
+        <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
+      </ul>
+    </section>
+
     <section aria-labelledby="pol-lib-h">
       <h2 id="pol-lib-h" tabindex="-1">Search the library</h2>
       <div class="lib-tools">
@@ -719,7 +707,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
     <section aria-labelledby="exp-data-h">
       <h2 id="exp-data-h">Download the library</h2>
-      <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels and the supporting quotes.</p>
+      <p class="exp-data-text">The file has one row per app, <span id="exp-data-n">100</span> in all. A row holds the app's seven answers, their opt-out labels, and the supporting quotes.</p>
       <p class="exp-data-go"><button type="button" class="primary" id="exp-data-csv">Download the summaries (CSV)</button> <span id="exp-data-status" class="hint" role="status"></span></p>
     </section>
 
@@ -728,7 +716,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <p>Upload or paste a privacy policy to see its reading level and the sentences about personal data.</p>
 
       <div id="pol-drop" class="drop">
-        <p><strong>Drop a privacy policy here</strong> as a PDF, saved web page or text file.</p>
+        <p><strong>Drop a privacy policy here</strong> as a PDF, saved web page, or text file.</p>
         <label class="field" for="pol-file">Or choose a file</label>
         <input type="file" id="pol-file" accept=".pdf,.html,.htm,.txt,.md,text/plain,text/html,application/pdf">
       </div>
@@ -785,6 +773,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="tool-head">
       <div class="tool-intro">
         <h1 id="rep-h" tabindex="-1">File a complaint</h1>
+        <p class="examples-intro">Apps do not always do what their privacy policies say. In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. A <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a> found that 81% left data they collect or share off their Google Play "Data safety" label.</p>
         <p class="lede">If a consumer health platform misused your data, you can report it to the agencies that enforce privacy law. Answer the questions below to see which agencies handle your complaint and which laws may apply. You will also get a draft to paste into their forms.</p>
       </div>
     </div>
@@ -833,7 +822,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
         <label class="field" for="rep-p-dates">When did it happen?</label>
         <input type="text" id="rep-p-dates" required placeholder="For example, I signed up in March 2025 and noticed in May">
         <label class="field" for="rep-p-what">What happened, step by step</label>
-        <p class="hint">Stick to facts, such as dates, what the app did and what its policy says.</p>
+        <p class="hint">Stick to facts, such as dates, what the app did, and what its policy says.</p>
         <textarea id="rep-p-what" required></textarea>
         <label class="field" for="rep-p-said">What the app's privacy policy says about it, in its exact words if you have them</label>
         <textarea id="rep-p-said"></textarea>
@@ -846,7 +835,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
           <div class="choice"><input type="checkbox" id="rep-e-policy" value="A copy of the privacy policy from when I signed up"><label for="rep-e-policy">A copy of the privacy policy</label></div>
           <div class="choice"><input type="checkbox" id="rep-e-shots" value="Screenshots of the app's privacy settings or messages"><label for="rep-e-shots">Screenshots</label></div>
           <div class="choice"><input type="checkbox" id="rep-e-request" value="My opt-out or deletion request and any reply"><label for="rep-e-request">My opt-out or deletion request and the reply</label></div>
-          <div class="choice"><input type="checkbox" id="rep-e-emails" value="Emails, ads or messages that show my data was shared"><label for="rep-e-emails">Emails or ads that show my data was shared</label></div>
+          <div class="choice"><input type="checkbox" id="rep-e-emails" value="Emails, ads, or messages that show my data was shared"><label for="rep-e-emails">Emails or ads that show my data was shared</label></div>
         </fieldset>
       </form>
       <p class="missing" id="rep-packet-missing" role="alert" hidden></p>
@@ -857,6 +846,19 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </div>
       <p>This text stays on this page until you copy or save it.</p>
       <p class="hint" id="rep-copy-status" aria-live="polite"></p>
+    </section>
+
+    <section class="promises" aria-labelledby="promises-h">
+      <h2 id="promises-h">Past FTC cases</h2>
+      <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
+      <ul class="example-list">
+      <li><h3>Flo</h3><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google, and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>GoodRx</h3><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google, and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a><a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">Consumer Reports article</a></li>
+      <li><h3>BetterHelp</h3><p>The FTC alleged in 2023 that BetterHelp promised during signup to use health data only for purposes such as counseling, then gave email addresses and health questionnaire answers to Facebook, Snapchat, Criteo, and Pinterest for advertising. BetterHelp paid $7.8 million for partial refunds.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>Premom</h3><p>The FTC alleged in 2023 that Premom's privacy policies promised not to share health data without consent, then the app sent health data to AppsFlyer and Google and precise location data to two China-based firms. Its maker paid a $100,000 civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>Cerebral</h3><p>The FTC alleged in 2024 that Cerebral told users their data would be kept confidential, then gave data on nearly 3.2 million people, including medical histories, to LinkedIn, Snapchat, TikTok, and others through tracking tools. The settlement bars Cerebral from using health data for most advertising.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h3>Monument</h3><p>The FTC alleged in 2024 that Monument, an online alcohol addiction treatment service, promised "100% confidential" care, then told Meta, Google, and other ad platforms which users had signed up for treatment. A $2.5 million civil penalty was suspended because the company could not pay.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      </ul>
     </section>
 
   </div>
@@ -875,7 +877,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <section aria-label="Directory of research groups">
         <form id="exp-filters" novalidate>
           <label class="field" for="exp-text">Search</label>
-          <input type="search" id="exp-text" placeholder="Name, place or topic">
+          <input type="search" id="exp-text" placeholder="Name, place, or topic">
           <div class="filter-row">
             <div><label class="field" for="exp-type">Type</label><select id="exp-type"><option value="">Any</option></select></div>
           </div>
@@ -914,7 +916,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <div class="pc-message">
         <p class="pc-sign">About this site</p>
         <p>HAPI is run by Adam Meskouri, an AI &amp; American politics researcher at Harvard University and Duke University. To report a mistake, contact Adam through <a href="https://ameskouri.github.io" target="_blank" rel="noopener noreferrer">ameskouri.github.io</a>.</p>
-        <p>The site is not an official publication of Duke University or Harvard University. It is not affiliated with the FTC, any other government agency or any company it lists, and it is not legal advice.</p>
+        <p>The site is not an official publication of Duke University or Harvard University. It is not affiliated with the FTC, any other government agency, or any company it lists, and it is not legal advice.</p>
       </div>
       <div class="pc-address">
         <ul>
@@ -1016,8 +1018,8 @@ const Engine = (() => {
 
 const QUESTIONS = [
   { id: "service_type", text: "What kind of app or service is it?", options: [
-    ["tracker", "A tracker (period, fertility, fitness, sleep, food or mood)"],
-    ["therapy-app", "A therapy, coaching, meditation or mental health app"],
+    ["tracker", "A tracker (period, fertility, fitness, sleep, food, or mood)"],
+    ["therapy-app", "A therapy, coaching, meditation, or mental health app"],
     ["rx-savings", "A prescription discount or online pharmacy app"],
     ["symptom-checker", "A symptom checker"],
     ["telehealth", "Telehealth with clinicians"],
@@ -1030,11 +1032,11 @@ const QUESTIONS = [
     ["diagnose", "Diagnoses a condition"],
     ["treat", "Treats or manages a condition"],
     ["prevent", "Prevents a condition"],
-    ["wellness", "Supports general wellness, mood or fitness"],
+    ["wellness", "Supports general wellness, mood, or fitness"],
     ["info", "Gives general health information"],
   ] },
-  { id: "provider_link", text: "Is it offered through your doctor, hospital, clinic or health plan?", options: [["yes", "Yes"], ["no", "No, I found it myself"], ["unsure", "Not sure"]] },
-  { id: "health_data", text: "Does it collect health information, such as symptoms, cycles, mood, weight, medications or prescriptions?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
+  { id: "provider_link", text: "Is it offered through your doctor, hospital, clinic, or health plan?", options: [["yes", "Yes"], ["no", "No, I found it myself"], ["unsure", "Not sure"]] },
+  { id: "health_data", text: "Does it collect health information, such as symptoms, cycles, mood, weight, medications, or prescriptions?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
   { id: "under13", text: "Is it aimed at, or used by, children under 13?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
   { id: "clinicians", text: "Do licensed clinicians, such as therapists or doctors, provide care through it?", options: [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]] },
 ];
@@ -1136,12 +1138,12 @@ const Routes = (() => {
 // don't do what their privacy policies say, and users who can't say no.
 
 const CATEGORIES = [
-  { id: "shared-health-data", label: "It shared my health data with advertisers, data brokers or other companies" },
+  { id: "shared-health-data", label: "It shared my health data with advertisers, data brokers, or other companies" },
   { id: "broke-promise", label: "It did something with my data that its privacy policy says it won't do" },
   { id: "no-opt-out", label: "I couldn't say no to a use of my data, or saying no cost me features or money" },
   { id: "no-delete", label: "I asked it to delete my data, and it didn't" },
-  { id: "hidden-terms", label: "Its privacy terms were hidden, confusing or changed without telling me" },
-  { id: "data-breach", label: "My data was leaked, stolen or exposed" },
+  { id: "hidden-terms", label: "Its privacy terms were hidden, confusing, or changed without telling me" },
+  { id: "data-breach", label: "My data was leaked, stolen, or exposed" },
   { id: "child-data", label: "It collected data from a child under 13" },
 ];
 
@@ -1164,7 +1166,7 @@ const FEDERAL_FOR = {
   "child-data": ["COPPA"],
 };
 // Narrow laws say what they cover, so a reader can tell whether they fit.
-const SCOPE = { "genetic": "for DNA tests", "biometric": "for face, fingerprint and voice scans", "ai-mental-health": "for AI used in mental health care", "health-location": "for location near health care sites", "data-broker": "for data brokers" };
+const SCOPE = { "genetic": "for DNA tests", "biometric": "for face, fingerprint, and voice scans", "ai-mental-health": "for AI used in mental health care", "health-location": "for location near health care sites", "data-broker": "for data brokers" };
 const SCOPE_NAMED = { "genetic": /\bDNA\b/ };
 const EVERY_STATE_FOR = {
   "broke-promise": (n) => `${n}'s consumer protection law`,
@@ -1201,14 +1203,14 @@ function rulesFor(category, a) {
   const out = [];
   const add = (id, priority, why) => out.push({ id, priority, why });
   const hipaa = () => {
-    if (providerYes) add("hhs-ocr", 1, "Apps offered through your doctor, hospital or health plan are usually covered by HIPAA, which HHS enforces.");
-    if (providerMaybe) add("hhs-ocr", 4, "If the app turns out to be offered through a doctor, hospital or health plan, HIPAA may cover it, and HHS takes those complaints.");
+    if (providerYes) add("hhs-ocr", 1, "Apps offered through your doctor, hospital, or health plan are usually covered by HIPAA, which HHS enforces.");
+    if (providerMaybe) add("hhs-ocr", 4, "If the app turns out to be offered through a doctor, hospital, or health plan, HIPAA may cover it, and HHS takes those complaints.");
   };
 
   switch (category) {
     case "shared-health-data":
       hipaa();
-      add("ftc", providerYes ? 2 : 1, "The FTC has brought cases alleging that consumer health platforms such as GoodRx, BetterHelp and Premom shared health data for advertising.");
+      add("ftc", providerYes ? 2 : 1, "The FTC has brought cases alleging that consumer health platforms such as GoodRx, BetterHelp, and Premom shared health data for advertising.");
       add("state-ag", 2, "Your state attorney general enforces state privacy and health data laws.");
       add("watchdogs", 5, "Consumer Reports reported GoodRx's data sharing in 2020, three years before the FTC's case. Contact pages for research groups are in the directory.");
       break;
@@ -2145,8 +2147,8 @@ const Policies = (() => {
   const OTHER_KINDS = [
     [/\.(docx?|pages|odt|rtf)$/, "Word and similar files can't be read here. Save the policy as a PDF, or copy its text and paste it below."],
     [/\.(png|jpe?g|gif|webp|heic|bmp|tiff?)$/, "That is a picture, and this check can't read text in pictures. Copy the policy's text and paste it below."],
-    [/\.(zip|rar|7z|gz|tar|dmg|exe|app)$/, "That file is an archive or a program, not a policy. Drop the policy itself as a PDF, saved web page or text file."],
-    [/\.(xlsx?|pptx?|csv|key|numbers)$/, "That file is a spreadsheet or slides, not a policy. Drop the policy as a PDF, saved web page or text file."],
+    [/\.(zip|rar|7z|gz|tar|dmg|exe|app)$/, "That file is an archive or a program, not a policy. Drop the policy itself as a PDF, saved web page, or text file."],
+    [/\.(xlsx?|pptx?|csv|key|numbers)$/, "That file is a spreadsheet or slides, not a policy. Drop the policy as a PDF, saved web page, or text file."],
   ];
   let fileNote = "";
   // Reads bytes as text: UTF-8 by default, UTF-16 when the file starts with its marker.
@@ -2159,7 +2161,7 @@ const Policies = (() => {
     const name = String(file.name || "").toLowerCase();
     fileNote = "";
     for (const [kind, message] of OTHER_KINDS) if (kind.test(name)) throw cantRead(message);
-    if (/^(image|audio|video)\//.test(file.type)) throw cantRead("That file is a picture, sound or video, not a policy. Drop the policy as a PDF, saved web page or text file.");
+    if (/^(image|audio|video)\//.test(file.type)) throw cantRead("That file is a picture, sound, or video, not a policy. Drop the policy as a PDF, saved web page, or text file.");
     if (name.endsWith(".pdf") || file.type === "application/pdf") {
       let lib;
       try { lib = await pdfjs(); } catch { throw cantRead("The PDF reader didn't load, which usually means the connection dropped. Try again, or copy the policy's text and paste it below."); }
@@ -2167,7 +2169,7 @@ const Policies = (() => {
       try {
         doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
       } catch (err) {
-        if (/password/i.test(`${err?.name} ${err?.message}`)) throw cantRead("That PDF is locked with a password. Open it, copy the policy's text and paste it below.");
+        if (/password/i.test(`${err?.name} ${err?.message}`)) throw cantRead("That PDF is locked with a password. Open it, copy the policy's text, and paste it below.");
         throw cantRead("That PDF is damaged or isn't a real PDF. Download it again, or copy the policy's text and paste it below.");
       }
       const pages = [];
@@ -2183,7 +2185,7 @@ const Policies = (() => {
     const bytes = new Uint8Array(await file.arrayBuffer());
     // A file that is not text: zero bytes in the first part mean it is some other format.
     if (!(bytes[0] === 0xff && bytes[1] === 0xfe) && !(bytes[0] === 0xfe && bytes[1] === 0xff) && bytes.subarray(0, 4000).includes(0)) {
-      throw cantRead("That file isn't text. Drop the policy as a PDF, saved web page or text file, or paste its text below.");
+      throw cantRead("That file isn't text. Drop the policy as a PDF, saved web page, or text file, or paste its text below.");
     }
     const raw = decode(bytes).replace(/^\ufeff/, "");
     if (/\.html?$/.test(name) || file.type === "text/html") {
@@ -2200,9 +2202,9 @@ const Policies = (() => {
     const mine = ++reading;
     const say = (userMessage) => out().replaceChildren(problem({ userMessage }));
     $("#pol-file").value = ""; // so choosing the same file again is noticed
-    if (!file || typeof file.arrayBuffer !== "function") { say("Nothing was dropped that this check can read. Drop a PDF, saved web page or text file, or paste the policy's text below."); return; }
+    if (!file || typeof file.arrayBuffer !== "function") { say("Nothing was dropped that this check can read. Drop a PDF, saved web page, or text file, or paste the policy's text below."); return; }
     if (file.size > 25 * 1024 * 1024) { say("That file is over 25 MB. Try the policy's own page or a text copy."); return; }
-    if (file.size === 0) { say("That file is empty, or it is a folder. Drop the policy itself as a PDF, saved web page or text file."); return; }
+    if (file.size === 0) { say("That file is empty, or it is a folder. Drop the policy itself as a PDF, saved web page, or text file."); return; }
     out().replaceChildren(el("p", { class: "busy", text: `Reading ${file.name}...` }));
     try {
       let text = (await readFile(file)).trim();
@@ -2215,19 +2217,19 @@ const Policies = (() => {
       if (note) out().prepend(el("p", { class: "hint file-note", text: note }));
     } catch (err) {
       if (mine !== reading) return;
-      say(err?.plain ? err.message : "That file couldn't be read. Drop the policy as a PDF, saved web page or text file, or paste its text below.");
+      say(err?.plain ? err.message : "That file couldn't be read. Drop the policy as a PDF, saved web page, or text file, or paste its text below.");
     }
   }
   // What a drop holds: a file, several files, a folder, or text dragged from another window.
   function takeDrop(data) {
     const files = [...(data?.files || [])];
     const isFolder = [...(data?.items || [])].some((it) => it.kind === "file" && it.webkitGetAsEntry?.()?.isDirectory);
-    if (isFolder) { reading++; out().replaceChildren(problem({ userMessage: "That is a folder. Drop the policy file itself, as a PDF, saved web page or text file." })); return; }
+    if (isFolder) { reading++; out().replaceChildren(problem({ userMessage: "That is a folder. Drop the policy file itself, as a PDF, saved web page, or text file." })); return; }
     if (files.length) { takeFile(files[0], files.length > 1 ? `You dropped ${files.length} files. Only the first, ${files[0].name}, was read.` : ""); return; }
     const text = (data?.getData?.("text/plain") || "").trim();
     if (text) { reading++; $("#pol-paste").value = text; scan(); return; }
     reading++;
-    out().replaceChildren(problem({ userMessage: "Nothing was dropped that this check can read. Drop a PDF, saved web page or text file, or paste the policy's text below." }));
+    out().replaceChildren(problem({ userMessage: "Nothing was dropped that this check can read. Drop a PDF, saved web page, or text file, or paste the policy's text below." }));
   }
 
   function currentText() {
@@ -2236,7 +2238,7 @@ const Policies = (() => {
 
   function scan() {
     const text = currentText();
-    if (asLink(text)) { out().replaceChildren(problem({ userMessage: "This check can't open a link. Open the policy yourself, copy its text and paste it above." })); return; }
+    if (asLink(text)) { out().replaceChildren(problem({ userMessage: "This check can't open a link. Open the policy yourself, copy its text, and paste it above." })); return; }
     if (text.length < 200) { out().replaceChildren(problem({ userMessage: "Add a policy first. Drop a file or paste the text." })); return; }
     const found = Policy.highlight(text);
     const wrap = el("div", { class: "found" }, gradeLine(Core.readability(text)),
@@ -2566,7 +2568,7 @@ const Regulated = (() => {
         el("li", { text: "The FTC Act, which bans unfair or deceptive business practices, covers most consumer health platforms." }),
         el("li", { text: "The FTC's Health Breach Notification Rule also covers most consumer health platforms. It makes them tell you when your health data is breached." }),
         el("li", { text: "COPPA, the federal children's privacy law, covers apps for children under 13." }),
-        el("li", { text: "HIPAA covers an app only when it works for your doctor, hospital or health plan." }),
+        el("li", { text: "HIPAA covers an app only when it works for your doctor, hospital, or health plan." }),
         el("li", { text: "Federal rules also stop companies from selling Americans' health data to certain foreign countries, such as China and Russia." })),
       el("h4", { text: "Where to file a complaint" }),
       ...(ag ? [el("p", { class: "map-complain" }, `${name}'s complaint office is the ${ag.office.replace(/^the /i, "")}. File `, link(ag.complaint_url, "online"), ag.phone ? ` or call ${ag.phone}.` : ".")]
@@ -2858,7 +2860,7 @@ const Experts = (() => {
   const TAGS = {
     "data-flow-testing": "Analysis of app data flows", "policy-practice-mismatch": "Gaps between policies and practice",
     "third-party-trackers": "Trackers and ad code in apps", "childrens-apps": "Children's apps",
-    "reproductive-health": "Period, fertility and pregnancy data", "mental-health-apps": "Mental health apps",
+    "reproductive-health": "Period, fertility, and pregnancy data", "mental-health-apps": "Mental health apps",
     "data-brokers": "Data brokers", "hospital-telehealth-tracking": "Tracking on hospital and telehealth sites",
     "policy-readability": "How readable policies are", "consent-design": "Consent and opt-out design",
     "consumer-surveys": "What people expect", "health-privacy-law": "Health privacy law",
