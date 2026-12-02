@@ -1318,7 +1318,80 @@ function policyCheck(categories, entry) {
   return out;
 }
 
-return { CATEGORIES, lawsFor, route, buildPacket, policyCheck };
+// Finds the library app a typed name most likely means, allowing for case, spacing, punctuation,
+// a missing or extra word, and small typing mistakes. `apps` is [{id, name, company}].
+// Returns { app, exact } or null. It prefers no match to a doubtful one.
+const squash = (s) => String(s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+function editDistance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i), prev2 = null;
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1); // swapped letters
+      cur.push(v);
+      if (v < best) best = v;
+    }
+    if (best > max) return max + 1;
+    prev2 = prev; prev = cur;
+  }
+  return prev[b.length];
+}
+const ALIASES = { fitbit: ["fitbit", "google fit", "google health"], "apple-health": ["apple health", "health app"], "hims-hers": ["hims", "hers", "hims and hers"], "seven-cups": ["7 cups", "seven cups"], "weightwatchers": ["weight watchers", "ww"], "ten-percent-happier": ["10 percent happier", "ten percent happier", "10% happier"] };
+function matchApp(typed, apps) {
+  const q = squash(typed);
+  if (!q || !Array.isArray(apps)) return null;
+  const names = (p) => {
+    const full = squash(p.name);
+    const bare = squash(String(p.name).replace(/\([^)]*\)/g, " ").split(/[:|]| - /)[0]);
+    const inside = [...String(p.name).matchAll(/\(([^)]*)\)/g)].map((m) => squash(m[1]));
+    return [...new Set([full, bare, ...inside, ...(ALIASES[p.id] || []).map(squash)])].filter(Boolean);
+  };
+  const table = apps.map((p) => ({ p, names: names(p) }));
+  const exact = table.find((t) => t.names[0] === q);
+  if (exact) return { app: exact.p, exact: true };
+  // A plain description such as "period tracker" could mean many apps, so it matches nothing.
+  if (/^(the |my |a )?(health|fitness|period|fertility|pregnancy|sleep|diet|workout|mood|therapy|meditation|step|steps|blood pressure|heart rate|weight|calorie|baby)?( ?(app|tracker|counter|monitor|log|diary|coach))*$/.test(q)) return null;
+  const alias = table.filter((t) => t.names.includes(q));
+  if (alias.length === 1) return { app: alias[0].p, exact: false };
+  if (alias.length > 1) return null;
+  const tight = q.replace(/ /g, "");
+  const joined = table.filter((t) => t.names.some((n) => n.replace(/ /g, "") === tight));
+  if (joined.length === 1) return { app: joined[0].p, exact: false };
+  if (q.length < 4) return null;
+  // A typing mistake: allow about one slip for every five letters, and only when one app is clearly closest.
+  const max = q.length < 8 ? 1 : q.length < 13 ? 2 : 3;
+  let best = null, bestD = max + 1, tie = false;
+  for (const t of table) {
+    // A slip rarely changes the first letter, and requiring it keeps "Zoom" from reading as "Noom".
+    const d = Math.min(...t.names.filter((n) => n[0] === q[0] || (n[0] === q[1] && n[1] === q[0])).map((n) => Math.min(editDistance(q, n, max), editDistance(tight, n.replace(/ /g, ""), max))), max + 1);
+    if (d < bestD) { best = t.p; bestD = d; tie = false; } else if (d === bestD && best && t.p !== best) tie = true;
+  }
+  if (best && !tie) return { app: best, exact: false };
+  // Part of a longer name, such as "Peloton" for "Peloton: Fitness & Workouts".
+  if (q.length >= 5) {
+    const part = table.filter((t) => t.names.some((n) => n.startsWith(q + " ") || (" " + n + " ").includes(" " + q + " ")));
+    if (part.length === 1) return { app: part[0].p, exact: false };
+  }
+  return null;
+}
+
+// True when every word typed appears in the text, allowing one typing slip in a word of five
+// letters or more and two in a word of nine or more. Used when a plain search finds nothing.
+function closeWords(typed, text) {
+  const want = squash(typed).split(" ").filter(Boolean);
+  const have = [...new Set(squash(text).split(" ").filter(Boolean))];
+  if (!want.length) return false;
+  return want.every((w) => {
+    if (have.some((h) => h === w || (w.length >= 3 && h.startsWith(w)))) return true;
+    const max = w.length >= 9 ? 2 : w.length >= 5 ? 1 : 0;
+    return max > 0 && have.some((h) => (h[0] === w[0] || (h[0] === w[1] && h[1] === w[0])) && editDistance(w, h.slice(0, w.length + max), max) <= max);
+  });
+}
+
+return { CATEGORIES, lawsFor, route, buildPacket, policyCheck, matchApp, closeWords };
 })();
 
 const Policy = (() => {
@@ -1584,7 +1657,7 @@ function toGradeNote(e) {
   e.preventDefault();
   const note = e.currentTarget.closest(".receipt, .found")?.querySelector(".grade-note");
   if (!note) return;
-  note.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  note.scrollIntoView({ block: "center" });
   note.focus({ preventScroll: true });
 }
 
@@ -1998,8 +2071,15 @@ const Policies = (() => {
       b.hidden = !hit;
       if (hit) shown++;
     }
+    // Nothing matched as typed: try the name with its typing mistakes allowed for.
+    let near = null;
+    if (!shown && q) {
+      const m = Routes.matchApp($("#pol-find").value, index);
+      const b = m && $$("#pol-library button").find((x) => x.dataset.id === m.app.id);
+      if (b && (!kind || b.dataset.kind === kind)) { b.hidden = false; shown = 1; near = m.app.name; }
+    }
     $("#pol-none").hidden = shown > 0;
-    $("#pol-count").textContent = q || kind ? `${shown} of ${index.length} apps` : `${index.length} apps`;
+    $("#pol-count").textContent = near ? `Nothing matches that spelling. The closest app is ${near}.` : q || kind ? `${shown} of ${index.length} apps` : `${index.length} apps`;
   }
 
   return { init, receipt };
@@ -2298,7 +2378,8 @@ const Report = (() => {
   async function showPolicy(a) {
     const box = $("#rep-policy");
     const name = a.service.trim().toLowerCase();
-    const hit = name && apps.find((p) => p.name.toLowerCase() === name);
+    const found0 = name ? Routes.matchApp(a.service, apps) : null;
+    const hit = found0?.app;
     box.hidden = true;
     if (!hit) return;
     let entry;
@@ -2307,6 +2388,7 @@ const Report = (() => {
     const found = Routes.policyCheck(a.categories, entry);
     if (!found.length) return;
     $("#rep-policy-out").replaceChildren(
+      found0.exact ? null : el("p", { class: "near-match", text: `You typed "${a.service.trim()}". The closest app in the library is ${entry.name}, so this uses its policy. If that is the wrong app, pick the right one from the list above.` }),
       el("p", { text: `This sets what you reported beside our summary of ${entry.name}'s privacy policy. It compares words only. It cannot show what the app did, and it is not a legal finding.` }),
       ...found.map((f) => el("section", { class: "item" },
         el("div", { class: "item-head" }, el("h3", { text: f.label }), el("span", { class: `stamp ${f.fit === "against" ? "no" : f.fit === "allowed" ? "yes" : "unclear"}`, text: FIT[f.fit] })),
@@ -2465,6 +2547,10 @@ const Experts = (() => {
   const panel = new Set();
 
   function filtered() {
+    const strict = filteredBy((hay, text) => hay.includes(text));
+    return strict.length || !$("#exp-text").value.trim() ? strict : filteredBy((hay, text) => Routes.closeWords(text, hay));
+  }
+  function filteredBy(found) {
     const text = $("#exp-text").value.trim().toLowerCase();
     const type = $("#exp-type").value;
     const tags = $$("#exp-tags input:checked").map((i) => i.value);
@@ -2473,7 +2559,7 @@ const Experts = (() => {
       if (tags.length && !tags.every((t) => o.tags.includes(t))) return false;
       if (text) {
         const hay = [o.name, o.parent, o.location, o.summary, o.lead, ...o.tags.map((t) => TAGS[t] || t)].join(" ").toLowerCase();
-        if (!hay.includes(text)) return false;
+        if (!found(hay, text)) return false;
       }
       return true;
     });
@@ -2614,6 +2700,13 @@ const Home = (() => {
           b.addEventListener("click", () => open(p.id));
           return el("li", {}, b, el("span", { class: "hint", text: ` ${KIND[p.kind] || ""}` }));
         })));
+      return;
+    }
+    const near = Routes.matchApp(query, index);
+    if (near) {
+      const b = el("button", { type: "button", class: "link", text: near.app.name });
+      b.addEventListener("click", () => open(near.app.id));
+      out.replaceChildren(el("p", {}, "Nothing matches that spelling. The closest app is ", b, "."));
       return;
     }
     const check = el("button", { type: "button", class: "link", text: "Upload or paste its policy instead" });
