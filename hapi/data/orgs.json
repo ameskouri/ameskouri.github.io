@@ -218,7 +218,7 @@
    "type": "university-lab",
    "location": "College Station, TX, USA",
    "lead": "Nitesh Saxena",
-   "summary": "Saini and Saxena examined period-tracking and fertility apps in a 2024 study. They reviewed the apps' privacy policies and the permissions the apps request. They also used static code analysis (inspecting an app's code without running it) and dynamic code analysis (watching the app as it runs). They report that most of the apps collect personally identifiable, location and sensitive health data. By their count, 61% of the code vulnerabilities they found fall in the OWASP top ten, a standard list of the most critical security risks.",
+   "summary": "Saini and Saxena examined period-tracking and fertility apps in a 2024 study. They reviewed the apps' privacy policies and the permissions the apps request. They also used static code analysis (inspecting an app's code without running it) and dynamic code analysis (watching the app as it runs). They report that most of the apps collect personally identifiable, location, and sensitive health data. By their count, 61% of the code vulnerabilities they found fall in the OWASP top ten, a standard list of the most critical security risks.",
    "tags": [
     "reproductive-health",
     "data-flow-testing"
@@ -339,7 +339,7 @@
    "type": "nonprofit-watchdog",
    "location": "Yonkers, NY, USA",
    "lead": null,
-   "summary": "Consumer Reports evaluates the privacy of products and apps. Its 2020 investigation captured the data GoodRx sent over the internet and found medication searches going to Google, Facebook and the marketing firm Braze. The FTC's 2023 complaint against GoodRx said this investigation first brought the alleged violations to light. Consumer Reports' Digital Lab also examined the privacy practices of seven mental health apps in 2021.",
+   "summary": "Consumer Reports evaluates the privacy of products and apps. Its 2020 investigation captured the data GoodRx sent over the internet and found medication searches going to Google, Facebook, and the marketing firm Braze. The FTC's 2023 complaint against GoodRx said this investigation first brought the alleged violations to light. Consumer Reports' Digital Lab also examined the privacy practices of seven mental health apps in 2021.",
    "tags": [
     "data-flow-testing",
     "third-party-trackers",
@@ -569,7 +569,7 @@
    "type": "nonprofit-watchdog",
    "location": "New York, NY, USA",
    "lead": "Michelle Dahl",
-   "summary": "S.T.O.P. is a New York privacy and civil rights group. Its 2022 report, Pregnancy Panopticon, describes how search histories, location data and data brokers can be used against abortion seekers. Data brokers are companies that collect and sell personal data. Its 2024 Anti-Abortion Ad Tech report documented ad trackers on every page of major abortion providers' websites.",
+   "summary": "S.T.O.P. is a New York privacy and civil rights group. Its 2022 report, Pregnancy Panopticon, describes how search histories, location data, and data brokers can be used against abortion seekers. Data brokers are companies that collect and sell personal data. Its 2024 Anti-Abortion Ad Tech report documented ad trackers on every page of major abortion providers' websites.",
    "tags": [
     "reproductive-health",
     "third-party-trackers",
@@ -649,7 +649,7 @@
    "type": "policy-institute",
    "location": "Washington, DC, USA",
    "lead": null,
-   "summary": "EPIC files comments, testimony and amicus briefs on health data. An amicus brief is a filing in which an outside group gives a court its views on a case. EPIC supported the FTC's 2023 proposal to cover health apps under the Health Breach Notification Rule. In 2026 it published Beyond HIPAA, about health data that falls outside HIPAA, the federal health privacy law. That year it filed an amicus brief in a case over a health system's use of the Meta Pixel tracking code on patient portal pages.",
+   "summary": "EPIC files comments, testimony, and amicus briefs on health data. An amicus brief is a filing in which an outside group gives a court its views on a case. EPIC supported the FTC's 2023 proposal to cover health apps under the Health Breach Notification Rule. In 2026 it published Beyond HIPAA, about health data that falls outside HIPAA, the federal health privacy law. That year it filed an amicus brief in a case over a health system's use of the Meta Pixel tracking code on patient portal pages.",
    "tags": [
     "health-privacy-law",
     "hospital-telehealth-tracking",
@@ -732,7 +732,7 @@
    ],
    "contact_url": "https://cdt.org/contact/",
    "contact_status": "200",
-   "conflicts": "CDT's financials page lists 2025 supporters including Google, Amazon, Apple, Meta and Microsoft; corporations provided 22% of its 2025 income.",
+   "conflicts": "CDT's financials page lists 2025 supporters including Google, Amazon, Apple, Meta, and Microsoft; corporations provided 22% of its 2025 income.",
    "checked": "2026-11-26"
   },
   {
@@ -771,7 +771,7 @@
    ],
    "contact_url": "https://fpf.org/contact/",
    "contact_status": "200",
-   "conflicts": "FPF's member list includes Amazon, Apple, Meta and Microsoft, and health companies such as CVS Health, Hims & Hers and Pfizer. FPF says it welcomes company support and keeps control over its own work.",
+   "conflicts": "FPF's member list includes Amazon, Apple, Meta, and Microsoft, and health companies such as CVS Health, Hims & Hers and Pfizer. FPF says it welcomes company support and keeps control over its own work.",
    "checked": "2026-11-26"
   },
   {
@@ -942,7 +942,7 @@
    "type": "university-lab",
    "location": "Pittsburgh, PA, USA",
    "lead": "Lorrie Cranor",
-   "summary": "The lab studies how people read and act on privacy notices, labels and consent forms. Its health work includes a 2022 case study in the journal PoPETs on redesigning an online HIPAA authorization form. Under HIPAA, the federal health privacy law, an authorization form asks patients for permission to use or share their health information. Users rarely read the form, even after the redesign. Lorrie Cranor, who directs the lab, also co-wrote a 2019 study in the journal JAMIA that spoke with 108 people, in interviews and focus groups, about disclosing data to emerging health technologies. Researchers at the University of California, San Diego led the study.",
+   "summary": "The lab studies how people read and act on privacy notices, labels, and consent forms. Its health work includes a 2022 case study in the journal PoPETs on redesigning an online HIPAA authorization form. Under HIPAA, the federal health privacy law, an authorization form asks patients for permission to use or share their health information. Users rarely read the form, even after the redesign. Lorrie Cranor, who directs the lab, also co-wrote a 2019 study in the journal JAMIA that spoke with 108 people, in interviews and focus groups, about disclosing data to emerging health technologies. Researchers at the University of California, San Diego led the study.",
    "tags": [
     "consent-design",
     "policy-readability",
@@ -1265,7 +1265,7 @@
    "type": "university-lab",
    "location": "Egham, UK",
    "lead": "Maryam Mehrnezhad",
-   "summary": "The lab studies security and privacy in technology for women's health, such as period, fertility and menopause apps and connected devices. In a 2021 study with Umeå University, done while the lab's lead was at Newcastle University, researchers reviewed the privacy notices and trackers of 30 popular fertility apps. They reported that most of the apps collected and shared sensitive data without users' knowledge or permission. A 2024 study with Newcastle University and ETH Zurich reported that such apps and devices can access contacts, camera, microphone and location, and that the data is sold to third parties.",
+   "summary": "The lab studies security and privacy in technology for women's health, such as period, fertility and menopause apps and connected devices. In a 2021 study with Umeå University, done while the lab's lead was at Newcastle University, researchers reviewed the privacy notices and trackers of 30 popular fertility apps. They reported that most of the apps collected and shared sensitive data without users' knowledge or permission. A 2024 study with Newcastle University and ETH Zurich reported that such apps and devices can access contacts, camera, microphone, and location, and that the data is sold to third parties.",
    "tags": [
     "reproductive-health",
     "third-party-trackers",

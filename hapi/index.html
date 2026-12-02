@@ -597,7 +597,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <a class="brand" href="#home"><span class="brand-mark">HAPI<svg class="smile" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 4 C 28 21, 72 21, 95 4"/></svg></span><span class="brand-name"><span>Health App</span> <span>Privacy Index</span></span></a>
     <nav class="tabs" aria-label="Tools">
-      <a href="#policies" data-tab="policies">Privacy policies</a>
+      <a href="#policies" data-tab="policies">The Library</a>
       <a href="#regulated" data-tab="regulated">Laws</a>
       <a href="#report" data-tab="report">File a complaint</a>
       <a href="#experts" data-tab="experts">Research groups</a>
@@ -646,7 +646,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </li>
       <li>
         <h3>3. If you've been harmed, file a complaint</h3>
-        <p>Answer a few questions about the app. We show which laws likely cover it, the agencies to contact, best fit first, and a draft you can paste into their forms.</p>
+        <p>Answer a short set of questions about the platform to see which laws likely apply and which agencies accept complaints, listed by relevance. You also receive a draft to paste into their forms.</p>
         <a class="button" href="#report">File a complaint</a>
       </li>
     </ol>
@@ -658,7 +658,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
   <div class="wrap">
     <div class="tool-head">
       <div class="tool-intro">
-        <h1 id="pol-h" tabindex="-1">Consumer health privacy policies</h1>
+        <h1 id="pol-h" tabindex="-1">The Library</h1>
         <p class="lede">A privacy policy sets out what a consumer health platform may do with the data you give it. Most are long and written at a college reading level. This page summarizes more than 500 of them in plain language and shows where each one lets you opt out.</p>
       </div>
     </div>
@@ -675,7 +675,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
 
     <div class="paths">
       <div class="path">
-        <h2>Library</h2>
+        <h2>In the library</h2>
         <p>See what a consumer health platform's privacy policy allows, and how to opt out.</p>
         <button type="button" class="primary" data-jump="pol-lib-h">Search the library</button>
       </div>
@@ -773,7 +773,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
     <div class="tool-head">
       <div class="tool-intro">
         <h1 id="rep-h" tabindex="-1">File a complaint</h1>
-        <p class="examples-intro">Apps do not always do what their privacy policies say. In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. A <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a> found that 81% left data they collect or share off their Google Play "Data safety" label.</p>
+        <p class="examples-intro">What a health app does with personal data can differ from what its privacy policy discloses. In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. A <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a> found that 81% left data they collect or share off their Google Play "Data safety" label.</p>
         <p class="lede">If a consumer health platform misused your data, you can report it to the agencies that enforce privacy law. Answer the questions below to see which agencies handle your complaint and which laws may apply. You will also get a draft to paste into their forms.</p>
       </div>
     </div>
@@ -885,6 +885,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
         </form>
         <p class="hint" id="exp-count" aria-live="polite"></p>
         <div id="exp-orgs" class="cards"><p class="hint">Loading the directory...</p></div>
+        <p class="lib-more"><button type="button" id="exp-more" hidden></button></p>
       </section>
 
       <aside class="panel" aria-labelledby="exp-panel-h">
@@ -915,7 +916,7 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </div>
       <div class="pc-address">
         <ul>
-          <li><a href="#policies">Privacy policies</a></li>
+          <li><a href="#policies">The Library</a></li>
           <li><a href="#regulated">Laws</a></li>
           <li><a href="#report">File a complaint</a></li>
           <li><a href="#experts">Research groups</a></li>
@@ -2916,10 +2917,16 @@ const Experts = (() => {
       el("div", { class: "actions" }, link(o.contact_url, "Contact page"), btn));
   }
 
+  // The list opens with the first few groups and a button for the rest.
+  const EXP_FIRST = 6;
+  let expAll = false;
   function renderList() {
     const rows = filtered();
     $("#exp-count").textContent = `${rows.length} of ${orgs.length} groups`;
-    $("#exp-orgs").replaceChildren(...(rows.length ? rows.map(orgCard) : [el("p", { class: "hint", text: "No groups match. Clear a filter." })]));
+    const shown = expAll ? rows : rows.slice(0, EXP_FIRST);
+    $("#exp-orgs").replaceChildren(...(rows.length ? shown.map(orgCard) : [el("p", { class: "hint", text: "No groups match. Clear a filter." })]));
+    $("#exp-more").hidden = rows.length <= EXP_FIRST;
+    $("#exp-more").textContent = expAll ? "Show fewer groups" : `Show all ${rows.length} groups`;
   }
 
   function renderPanel() {
@@ -2963,7 +2970,8 @@ const Experts = (() => {
     started = true;
     for (const [v, t] of Object.entries(TYPES)) $("#exp-type").append(el("option", { value: v, text: t }));
     $("#exp-tags").replaceChildren(...Object.entries(TAGS).map(([v, t]) => el("div", { class: "choice" }, el("input", { type: "checkbox", id: `exp-t-${v}`, value: v }), el("label", { for: `exp-t-${v}`, text: t }))));
-    $("#exp-filters").addEventListener("input", renderList);
+    $("#exp-filters").addEventListener("input", () => { expAll = false; renderList(); });
+    $("#exp-more").addEventListener("click", () => { expAll = !expAll; renderList(); if (!expAll) $("#exp-count").scrollIntoView({ block: "nearest" }); });
     $("#exp-filters").addEventListener("submit", (e) => e.preventDefault());
     $("#exp-export-panel").addEventListener("click", () => saveCsv("expert-panel.csv", orgs.filter((o) => panel.has(o.id))));
     $("#exp-export-all").addEventListener("click", () => saveCsv("expert-directory.csv", filtered()));

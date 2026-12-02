@@ -476,7 +476,7 @@
       "states": [
         "CT"
       ],
-      "summary": "Connecticut's privacy law gives extra protection to consumer health data, such as mental health and reproductive health information collected by apps and websites. Its health data rules have applied to businesses of any size since 2023. Since July 1, 2026, the rest of the law also covers any business that processes health information or other sensitive data. Processing includes collecting, using, storing and sharing data. The rest of the law includes your rights to see and delete your data.",
+      "summary": "Connecticut's privacy law gives extra protection to consumer health data, such as mental health and reproductive health information collected by apps and websites. Its health data rules have applied to businesses of any size since 2023. Since July 1, 2026, the rest of the law also covers any business that processes health information or other sensitive data. Processing includes collecting, using, storing, and sharing data. The rest of the law includes your rights to see and delete your data.",
       "outcomes": [
         {
           "when": {
@@ -532,10 +532,10 @@
       ],
       "default": {
         "result": "likely",
-        "why": "This law covers any company, of any size, that processes (such as collects, uses, stores or shares) health data about a Connecticut resident."
+        "why": "This law covers any company, of any size, that processes (such as collects, uses, stores, or shares) health data about a Connecticut resident."
       },
       "rights": [
-        "A company must get your consent before processing (such as collecting, using, storing or sharing) your health data. It may process the data only when reasonably necessary, and must get your consent before selling it.",
+        "A company must get your consent before processing (such as collecting, using, storing, or sharing) your health data. It may process the data only when reasonably necessary, and must get your consent before selling it.",
         "You can see, correct, delete, and get a copy of your personal data.",
         "You can opt out of targeted ads, the sale of your data, and certain automated decisions about you.",
         "Since October 1, 2026, a company may not sell your precise location data.",
@@ -810,7 +810,7 @@
       },
       "rights": [
         {
-          "text": "A business must get your opt-in consent before processing data about your mental or physical health condition or diagnosis. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing and sharing data.",
+          "text": "A business must get your opt-in consent before processing data about your mental or physical health condition or diagnosis. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing, and sharing data.",
           "states": [
             "CO",
             "OR",
@@ -823,7 +823,7 @@
           ]
         },
         {
-          "text": "A business must get your opt-in consent before processing data that reveals a mental or physical health diagnosis. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing and sharing data. Health details that do not reveal a diagnosis, such as symptom or cycle logs, may not be covered.",
+          "text": "A business must get your opt-in consent before processing data that reveals a mental or physical health diagnosis. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing, and sharing data. Health details that do not reveal a diagnosis, such as symptom or cycle logs, may not be covered.",
           "states": [
             "VA",
             "TX",
@@ -833,13 +833,13 @@
           ]
         },
         {
-          "text": "A business must get your opt-in consent before processing data that reveals a mental or physical health diagnosis made by a health care provider. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing and sharing data. Health details that do not reveal such a diagnosis may not be covered.",
+          "text": "A business must get your opt-in consent before processing data that reveals a mental or physical health diagnosis made by a health care provider. Opt-in consent means a clear yes from you, and processing includes collecting, using, storing, and sharing data. Health details that do not reveal such a diagnosis may not be covered.",
           "states": [
             "IN"
           ]
         },
         {
-          "text": "A business must give you notice and a chance to opt out before processing your health data. Processing includes collecting, using, storing and sharing data.",
+          "text": "A business must give you notice and a chance to opt out before processing your health data. Processing includes collecting, using, storing, and sharing data.",
           "states": [
             "UT",
             "IA"
@@ -869,7 +869,7 @@
         },
         "Most of these laws let you opt out of targeted ads, the sale of your data, and certain automated profiling. Profiling means automated analysis of your data to predict things about you.",
         {
-          "text": "Maryland bans covered businesses from selling health data, and lets them collect, use or share it only when strictly necessary for what you asked for. They also may not use geofences (virtual boundaries that detect phones entering an area) within 1,750 feet of mental health or reproductive health facilities.",
+          "text": "Maryland bans covered businesses from selling health data, and lets them collect, use, or share it only when strictly necessary for what you asked for. They also may not use geofences (virtual boundaries that detect phones entering an area) within 1,750 feet of mental health or reproductive health facilities.",
           "states": [
             "MD"
           ]
@@ -1083,10 +1083,10 @@
       ],
       "default": {
         "result": "possible",
-        "why": "Starting January 1, 2027, a covered business will need your consent to process data that reveals a health diagnosis. Until then, this law does not protect you. Processing includes collecting, using, storing and sharing data. The law covers only businesses that handle data on at least 100,000 Oklahomans a year. For businesses that get more than half their revenue from selling data, the number is 25,000."
+        "why": "Starting January 1, 2027, a covered business will need your consent to process data that reveals a health diagnosis. Until then, this law does not protect you. Processing includes collecting, using, storing, and sharing data. The law covers only businesses that handle data on at least 100,000 Oklahomans a year. For businesses that get more than half their revenue from selling data, the number is 25,000."
       },
       "rights": [
-        "Starting January 1, 2027, a covered business must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing and sharing data.",
+        "Starting January 1, 2027, a covered business must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing, and sharing data.",
         "You will be able to confirm what personal data a business has about you, get a copy, correct it, and ask the business to delete it.",
         "You will be able to opt out of targeted ads and the sale of your data. You will also be able to opt out of profiling used to make important decisions about you, such as on housing, loans, or insurance. Profiling means automated analysis of your data to predict things about you.",
         "The Oklahoma Attorney General enforces this law. It does not let you sue."
@@ -1142,10 +1142,10 @@
       ],
       "default": {
         "result": "possible",
-        "why": "Starting May 1, 2027, a covered business will need your consent to process your health data. Until then, this law does not protect you. Processing includes collecting, using, storing and sharing data. The law covers businesses that handle data on more than 25,000 Alabamians or earn more than a quarter of their revenue selling data. It does not cover businesses with fewer than 500 employees that do not sell personal data."
+        "why": "Starting May 1, 2027, a covered business will need your consent to process your health data. Until then, this law does not protect you. Processing includes collecting, using, storing, and sharing data. The law covers businesses that handle data on more than 25,000 Alabamians or earn more than a quarter of their revenue selling data. It does not cover businesses with fewer than 500 employees that do not sell personal data."
       },
       "rights": [
-        "Starting May 1, 2027, a covered business must get your consent before processing your health data. Processing includes collecting, using, storing and sharing data.",
+        "Starting May 1, 2027, a covered business must get your consent before processing your health data. Processing includes collecting, using, storing, and sharing data.",
         "You will be able to confirm what personal data a business has about you, get a copy, correct it, and ask the business to delete it.",
         "You will be able to opt out of targeted ads and the sale of your data. You will also be able to opt out of profiling used to make fully automated decisions about you on things like housing, loans, or insurance. Profiling means automated analysis of your data to predict things about you.",
         "The Alabama Attorney General enforces this law. It does not let you sue."
@@ -1201,10 +1201,10 @@
       ],
       "default": {
         "result": "possible",
-        "why": "Starting January 1, 2027, a covered business will need your consent to process data that reveals a health diagnosis. Until then, this law does not protect you. Processing includes collecting, using, storing and sharing data. The law covers businesses with more than $25 million in yearly revenue. It also covers businesses that handle data on 75,000 or more people, households, or devices a year, and businesses that earn half or more of their revenue selling data."
+        "why": "Starting January 1, 2027, a covered business will need your consent to process data that reveals a health diagnosis. Until then, this law does not protect you. Processing includes collecting, using, storing, and sharing data. The law covers businesses with more than $25 million in yearly revenue. It also covers businesses that handle data on 75,000 or more people, households, or devices a year, and businesses that earn half or more of their revenue selling data."
       },
       "rights": [
-        "Starting January 1, 2027, a covered business must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing and sharing data.",
+        "Starting January 1, 2027, a covered business must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing, and sharing data.",
         "You will be able to confirm what personal data a business has about you, get a copy, correct it, and ask the business to delete it.",
         "You will be able to opt out of targeted ads and the sale of your data. You will also be able to opt out of profiling used to make important decisions about you, such as on housing, loans, or insurance. Profiling means automated analysis of your data to predict things about you.",
         "The Louisiana Attorney General enforces this law. It does not let you sue."
@@ -1294,7 +1294,7 @@
         "why": "Starting January 1, 2028, this law's health data rules will apply to any business that serves Vermonters, whatever its size. Until then, this law does not protect you."
       },
       "rights": [
-        "Starting January 1, 2028, a covered business must get your consent before processing (such as collecting, using, storing or sharing) your health data. From that date, it may process the data only when reasonably necessary, and must get your consent before selling it.",
+        "Starting January 1, 2028, a covered business must get your consent before processing (such as collecting, using, storing, or sharing) your health data. From that date, it may process the data only when reasonably necessary, and must get your consent before selling it.",
         "Any business that serves Vermonters, whatever its size, will need your consent to sell your health data. It also may not use geofences within 1,850 feet of health care facilities to track you or send you messages. A geofence is a virtual boundary that detects phones entering an area.",
         "You will be able to see, correct, delete, and get a copy of your personal data. You will also be able to get a list of the companies a business sold your data to. If the business does not keep that list, you will be able to get a list of every company it sold data to.",
         "You will be able to opt out of targeted ads, the sale of your data, and profiling used to make important decisions about you. Profiling means automated analysis of your data to predict things about you.",
@@ -1365,7 +1365,7 @@
       },
       "rights": [
         "Any for-profit business doing business in Florida must get your consent before selling your sensitive data. That includes data that reveals a mental or physical health diagnosis. A business that sells such data must post a notice.",
-        "A very large tech company covered by the full law must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing and sharing data.",
+        "A very large tech company covered by the full law must get your consent before processing data that reveals a mental or physical health diagnosis. Processing includes collecting, using, storing, and sharing data.",
         "You can see, correct, delete, and get a copy of the personal data a covered company holds about you.",
         "You can tell a covered company to opt you out of targeted ads, the sale of your data, and profiling used for important decisions about you. Profiling means automated analysis of your data to predict things about you. You can also opt out of the collection of sensitive data, or of data from voice or facial recognition.",
         "The Florida Attorney General (Department of Legal Affairs) enforces this law. It does not let you sue."
@@ -2312,7 +2312,7 @@
           ]
         },
         {
-          "text": "Anyone who tests your DNA for diseases, disorders or disease risk generally needs your informed consent before testing it or sharing your results with others. Informed consent means you agree after being told what you are agreeing to.",
+          "text": "Anyone who tests your DNA for diseases, disorders, or disease risk generally needs your informed consent before testing it or sharing your results with others. Informed consent means you agree after being told what you are agreeing to.",
           "states": [
             "DE",
             "NV"
