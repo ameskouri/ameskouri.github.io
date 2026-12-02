@@ -88,7 +88,10 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .view { min-width: 0; }
-.view:not(.home) { padding-block: 3rem 5rem; }
+.view:not(.home) { padding-block: 2rem 3.5rem; }
+/* A page fades in when its tab is opened. */
+.view:not([hidden]) { animation: view-in .22s ease-out both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
 
 /* ---- Type ---- */
 h1, h2, .display {
@@ -96,7 +99,7 @@ h1, h2, .display {
   line-height: 1; letter-spacing: -.01em; text-wrap: balance; margin: 0;
 }
 h1 { font-size: var(--s-head); margin-bottom: 1.25rem; max-width: 16ch; overflow-wrap: break-word; }
-h2 { font-size: var(--s-head); margin: 5rem 0 1.25rem; }
+h2 { font-size: var(--s-head); margin: 3rem 0 1.25rem; }
 .view:not(.home) h2 { font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); }
 h3 { font: 700 var(--s-body)/1.3 var(--text); margin: 0 0 .3rem; text-wrap: balance; }
 h4 { font: 700 var(--s-body)/1.3 var(--text); margin: 1rem 0 .25rem; }
@@ -108,7 +111,7 @@ a:hover { text-underline-offset: .3em; }
 .small { font-size: var(--s-small); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 h1:focus, h2:focus { outline: none; }
-.foot-note { margin-top: 4rem; }
+.foot-note { margin-top: 2.5rem; }
 
 /* ---- Forms and buttons: square, flat, one fill each ---- */
 fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
@@ -179,13 +182,13 @@ thead th { font-weight: 700; border-bottom: 2px solid var(--ink); }
 .sample li .stamp { font-size: var(--s-small); border-width: 2px; padding: .25rem .4rem .2rem; white-space: nowrap; }
 
 /* ---- What apps can do, how to use the site ---- */
-.tasks { padding-block: clamp(3rem, 6vw, 4.5rem); }
+.tasks { padding-block: clamp(3rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.25rem); }
 .tasks h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.75rem; }
-.examples { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem); }
+.examples { padding-block: clamp(1.5rem, 3vw, 2.25rem) clamp(3rem, 6vw, 4.5rem); }
 .examples h1 { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.75rem); line-height: .95; max-width: 22ch; margin: 0 0 1.25rem; }
 .example-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(2rem, 4vw, 3.5rem); }
 .example-list li { display: grid; gap: .5rem; align-content: start; }
-.example-list h3 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
+.example-list h3, .example-list h4 { font: 800 var(--s-lead)/1.1 var(--display); font-stretch: 62%; margin: 0; }
 .example-list p { margin: 0; }
 .example-list a { justify-self: start; font-size: var(--s-small); font-weight: 600; }
 /* The home page title is the wordmark itself, set large. */
@@ -199,8 +202,9 @@ h1.home-title { margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; align-items
 .title-name > span { display: block; }
 .examples-intro { font-size: var(--s-lead); line-height: 1.4; max-width: 44rem; margin: 0 0 2.25rem; }
 .example-list.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.promises { padding-top: clamp(2.5rem, 4vw, 3rem); }
-.promises h2 { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); margin: 0 0 1.25rem; }
+.examples > h2 { margin: 0 0 1.5rem; }
+.promises { margin-top: clamp(2rem, 4vw, 3rem); }
+.promises > h3 { font: 800 clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem)/1.05 var(--display); font-stretch: 62%; margin: 0 0 1rem; }
 .promises .examples-intro { margin-bottom: 1.25rem; }
 .promises-lead { max-width: 44rem; margin: 0 0 2.25rem; }
 @media (max-width: 1100px) { .example-list.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -427,7 +431,7 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 .found ul { margin: 0; padding-left: 1.2rem; max-width: 44rem; }
 
 /* ---- Statute page (Is this service regulated?) ---- */
-.verdict { margin-top: 3rem; }
+.verdict { margin-top: 2rem; }
 .verdict > h3 { font: 800 var(--s-head)/1 var(--display); font-stretch: 62%; margin-bottom: 1rem; }
 .regime { padding: 1.25rem 0 1.75rem; display: grid; gap: .5rem 2rem; grid-template-columns: minmax(0, 1fr); }
 .regime + .regime { margin-top: .5rem; }
@@ -653,20 +657,19 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       <li><h3>Keeping data after you ask to delete it</h3><p>For users who started therapy, BetterHelp keeps messages and therapist notes for 10 years, including after a request to erase their data.</p><a href="#policies" data-open="betterhelp">BetterHelp's summary</a></li>
       <li><h3>Transferring data to a new owner</h3><p>23andMe's policy lets it transfer your genetic data in a bankruptcy or sale. After its 2025 bankruptcy, a nonprofit bought its DNA testing business, including customers' genetic data.</p><a href="#policies" data-open="23andme">23andMe's summary</a></li>
     </ul>
-  </section>
-
-  <section class="examples promises wrap" aria-labelledby="promises-h">
-    <h2 id="promises-h">Apps accused of breaking their privacy promises</h2>
-    <p class="examples-intro">Apps do not always do what their privacy policies say. In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. Store labels miss things too: in a <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a>, 81% left data they collect or share off their Google Play "Data safety" label.</p>
-    <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
-    <ul class="example-list">
-      <li><h3>Flo</h3><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h3>GoodRx</h3><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a><a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">Consumer Reports article</a></li>
-      <li><h3>BetterHelp</h3><p>The FTC alleged in 2023 that BetterHelp promised during signup to use health data only for purposes such as counseling, then gave email addresses and health questionnaire answers to Facebook, Snapchat, Criteo and Pinterest for advertising. BetterHelp paid $7.8 million for partial refunds.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h3>Premom</h3><p>The FTC alleged in 2023 that Premom's privacy policies promised not to share health data without consent, then the app sent health data to AppsFlyer and Google and precise location data to two China-based firms. Its maker paid a $100,000 civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h3>Cerebral</h3><p>The FTC alleged in 2024 that Cerebral told users their data would be kept confidential, then gave data on nearly 3.2 million people, including medical histories, to LinkedIn, Snapchat, TikTok and others through tracking tools. The settlement bars Cerebral from using health data for most advertising.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-      <li><h3>Monument</h3><p>The FTC alleged in 2024 that Monument, an online alcohol addiction treatment service, promised "100% confidential" care, then told Meta, Google and other ad platforms which users had signed up for treatment. A $2.5 million civil penalty was suspended because the company could not pay.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
-    </ul>
+    <section class="promises" aria-labelledby="promises-h">
+      <h3 id="promises-h">But apps do not always follow their policies</h3>
+      <p class="examples-intro">In a <a href="https://doi.org/10.1136/bmj.n1248" target="_blank" rel="noopener noreferrer">2021 test of about 16,000 health apps</a>, more than half of the personal data researchers saw apps send out was not mentioned in a privacy policy. Store labels miss things too: in a <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/arkalakis" target="_blank" rel="noopener noreferrer">2024 test of popular Android apps</a>, 81% left data they collect or share off their Google Play "Data safety" label.</p>
+      <p class="promises-lead">The FTC alleged that each of these companies broke a privacy promise to its users.</p>
+      <ul class="example-list">
+      <li><h4>Flo</h4><p>The FTC alleged in 2021 that Flo promised to keep users' health data private, then shared data such as whether a user was pregnant with Facebook, Google and analytics firms. The sharing stopped after a news report in February 2019. Under the settlement, Flo must get users' consent before sharing their health data.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h4>GoodRx</h4><p>The FTC alleged in 2023 that GoodRx promised never to share personal health information with advertisers, then shared users' prescriptions and health conditions with Facebook, Google and Criteo. Consumer Reports had reported the sharing in 2020. GoodRx paid a $1.5 million civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising" target="_blank" rel="noopener noreferrer">FTC press release</a><a href="https://www.consumerreports.org/health/health-privacy/goodrx-saves-money-on-medsit-also-shares-data-with-google-facebook-and-others-a6177047589/" target="_blank" rel="noopener noreferrer">Consumer Reports article</a></li>
+      <li><h4>BetterHelp</h4><p>The FTC alleged in 2023 that BetterHelp promised during signup to use health data only for purposes such as counseling, then gave email addresses and health questionnaire answers to Facebook, Snapchat, Criteo and Pinterest for advertising. BetterHelp paid $7.8 million for partial refunds.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/03/ftc-ban-betterhelp-revealing-consumers-data-including-sensitive-mental-health-information-facebook" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h4>Premom</h4><p>The FTC alleged in 2023 that Premom's privacy policies promised not to share health data without consent, then the app sent health data to AppsFlyer and Google and precise location data to two China-based firms. Its maker paid a $100,000 civil penalty.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ovulation-tracking-app-premom-will-be-barred-sharing-health-data-advertising-under-proposed-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h4>Cerebral</h4><p>The FTC alleged in 2024 that Cerebral told users their data would be kept confidential, then gave data on nearly 3.2 million people, including medical histories, to LinkedIn, Snapchat, TikTok and others through tracking tools. The settlement bars Cerebral from using health data for most advertising.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/proposed-ftc-order-will-prohibit-telehealth-firm-cerebral-using-or-disclosing-sensitive-data" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      <li><h4>Monument</h4><p>The FTC alleged in 2024 that Monument, an online alcohol addiction treatment service, promised "100% confidential" care, then told Meta, Google and other ad platforms which users had signed up for treatment. A $2.5 million civil penalty was suspended because the company could not pay.</p><a href="https://www.ftc.gov/news-events/news/press-releases/2024/04/alcohol-addiction-treatment-firm-will-be-banned-disclosing-health-data-advertising-settle-ftc" target="_blank" rel="noopener noreferrer">FTC press release</a></li>
+      </ul>
+    </section>
   </section>
 
 </section>
