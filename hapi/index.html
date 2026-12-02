@@ -771,9 +771,12 @@ button.tile[aria-pressed="true"] { outline: 4px solid var(--ink); outline-offset
       </fieldset>
 
       <h2>About the app</h2>
-      <label class="field" for="rep-service">Name of the app or service</label>
-      <input type="text" id="rep-service" list="rep-apps" autocomplete="off" placeholder="Type a name or pick one from the library">
-      <datalist id="rep-apps"></datalist>
+      <label class="field" for="rep-apps">App or service</label>
+      <select id="rep-apps"><option value="">Choose an app</option></select>
+      <div id="rep-service-box" hidden>
+        <label class="field" for="rep-service">Name of the app or service</label>
+        <input type="text" id="rep-service" autocomplete="off" placeholder="The app's name as it appears in the app store">
+      </div>
       <div id="rep-questions"></div>
 
       <div class="actions"><button type="submit" class="primary">Show where to file</button></div>
@@ -2398,8 +2401,30 @@ const Report = (() => {
   }
   getJSON("data/platforms/index.json").then((d) => {
     apps = d.platforms || [];
-    $("#rep-apps").replaceChildren(...apps.map((p) => el("option", { value: p.name })));
+    $("#rep-apps").append(...[...apps].sort((x, y) => x.name.localeCompare(y.name)).map((p) => el("option", { value: p.name, text: p.name })),
+      el("option", { value: OTHER_APP, text: "An app that isn't listed" }));
+    syncPicker();
   }, () => {});
+  // The dropdown lists the library's apps. "An app that isn't listed" opens a box to type the name.
+  // #rep-service always holds the name the rest of the tool reads.
+  const OTHER_APP = "__other";
+  function syncPicker() {
+    const name = $("#rep-service").value.trim().toLowerCase();
+    const sel = $("#rep-apps");
+    const hit = name && [...sel.options].find((o) => o.value !== OTHER_APP && o.value.toLowerCase() === name);
+    if (hit) sel.value = hit.value;
+    else if (name || sel.value === OTHER_APP) sel.value = sel.options.length > 1 ? OTHER_APP : "";
+    else sel.value = "";
+    $("#rep-service-box").hidden = sel.value !== OTHER_APP;
+  }
+  $("#rep-apps").addEventListener("change", () => {
+    const v = $("#rep-apps").value;
+    $("#rep-service").value = v === OTHER_APP ? "" : v;
+    $("#rep-service-box").hidden = v !== OTHER_APP;
+    $("#rep-service").dispatchEvent(new Event("input", { bubbles: true }));
+    if (v === OTHER_APP) $("#rep-service").focus();
+  });
+  $("#rep-service").addEventListener("input", syncPicker);
 
   function packetFields() {
     const a = answers();
@@ -2494,6 +2519,7 @@ const Report = (() => {
     for (const s of [...(data.states || [])].sort((x, y) => x.name.localeCompare(y.name))) stateSel().append(el("option", { value: s.code, text: s.name }));
     stateSel().append(el("option", { value: "other", text: "Somewhere else, or I'd rather not say" }));
     if (pendingState) { stateSel().value = pendingState; pendingState = null; }
+    else if (!stateSel().value) stateSel().value = "AL"; // start on the first state so the questions show
     if (stateSel().value) showForState();
   }
 
