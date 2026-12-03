@@ -319,8 +319,10 @@ figcaption { font-size: var(--s-small); color: var(--soft); margin-top: .6rem; m
 .grade { margin: .75rem 0 .5rem; padding: .6rem .8rem; background: var(--surface); max-width: 42rem; }
 .grade strong { font-weight: 800; }
 .grade.over strong { color: var(--alert); }
-.missing { color: var(--warn); font-weight: 700; margin: 1rem 0 0; }
-[aria-invalid="true"] { outline: 2px solid var(--warn); outline-offset: 2px; }
+.missing { color: var(--alert); font-weight: 700; margin: 1rem 0 0; }
+[aria-invalid="true"] { outline: 2px solid var(--alert); outline-offset: 2px; border-color: var(--alert); }
+label.unfilled, fieldset.unfilled > legend { color: var(--alert); font-weight: 700; }
+fieldset.unfilled { border-left: 4px solid var(--alert); padding-left: .9rem; }
 .ftc { margin-top: 1rem; font-size: var(--s-small); }
 .ftc > p { font-weight: 700; margin: 0 0 .3rem; }
 .ftc ul { margin: 0; padding-left: 1.1rem; }
@@ -2787,6 +2789,27 @@ const Report = (() => {
   }
   let pendingState = null;
 
+  // Marks the sections still empty in red and says which they are. Returns them, first one first.
+  function markMissing() {
+    const a = answers();
+    const noWhat = !a.categories.length;
+    const noApp = !a.service.trim();
+    const typed = $("#rep-apps").value === OTHER_APP;
+    const need = [];
+    if (noWhat) need.push(["what happened", $("#rep-categories input")]);
+    if (noApp) need.push(["the app or service", typed ? $("#rep-service") : $("#rep-apps")]);
+    $("#rep-categories").closest("fieldset").classList.toggle("unfilled", noWhat);
+    for (const f of [$("#rep-apps"), $("#rep-service")]) {
+      const bad = noApp && f === (typed ? $("#rep-service") : $("#rep-apps"));
+      if (bad) f.setAttribute("aria-invalid", "true"); else f.removeAttribute("aria-invalid");
+      $(`label[for="${f.id}"]`).classList.toggle("unfilled", bad);
+    }
+    const miss = $("#rep-form-missing");
+    miss.hidden = !need.length;
+    if (need.length) miss.textContent = `Fill out all sections to continue. Still needed: ${need.map((n) => n[0]).join(" and ")}.`;
+    return need;
+  }
+
   let started = false;
   async function init() {
     if (started) return;
@@ -2800,16 +2823,8 @@ const Report = (() => {
       e.preventDefault();
       if (!data) return;
       // The form cannot be completed until it names an app and at least one thing that happened.
-      const a = answers();
-      const need = [];
-      if (!a.categories.length) need.push(["what happened", $("#rep-categories input")]);
-      if (!a.service.trim()) need.push(["the app or service", $("#rep-apps").value === OTHER_APP ? $("#rep-service") : $("#rep-apps")]);
-      for (const f of [$("#rep-apps"), $("#rep-service")]) f.removeAttribute("aria-invalid");
-      const miss = $("#rep-form-missing");
-      miss.hidden = !need.length;
+      const need = markMissing();
       if (need.length) {
-        miss.textContent = `Before you can continue, choose ${need.map((n) => n[0]).join(" and ")}.`;
-        for (const [, f] of need) if (f.id) f.setAttribute("aria-invalid", "true");
         $("#rep-results").hidden = true;
         $("#rep-packet-section").hidden = true;
         $("#rep-policy").hidden = true;
@@ -2820,6 +2835,8 @@ const Report = (() => {
       $("#rep-results").scrollIntoView({ block: "start" });
       $("#rep-results-h").focus({ preventScroll: true });
     });
+    // Once the form has been refused, each section loses its red mark as soon as it is filled in.
+    for (const type of ["input", "change"]) $("#rep-form").addEventListener(type, () => { if (!$("#rep-form-missing").hidden) markMissing(); });
     $("#rep-packet-form").addEventListener("input", renderPacket);
     $("#rep-form").addEventListener("input", () => { if (!$("#rep-packet-section").hidden) renderPacket(); });
     // The draft cannot be copied or saved until it says when and what happened.
