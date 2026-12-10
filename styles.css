@@ -99,8 +99,10 @@ p { text-wrap: pretty; }
 .uni-duke { height: clamp(34px, 3.2vw, 45px); }
 .affil:active { transform: scale(0.98); }
 @media (hover: hover) and (pointer: fine) { .affils:hover .affil:not(:hover) { opacity: 0.6; } }
-.motion-toggle { min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font-ui); font-size: var(--step-small); color: var(--plate-muted); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; transition: color var(--t-hover) ease; }
-@media (hover: hover) and (pointer: fine) { .motion-toggle:hover { color: var(--plate-ink); } }
+/* the rings stop when clicked; this button does the same for keyboards and screen readers, and shows only on focus */
+.plate.on-rings { cursor: pointer; }
+.motion-toggle { min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font-ui); font-size: var(--step-small); color: var(--plate-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+.motion-toggle:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 899px) {
   .plate { display: flex; flex-direction: column; }
@@ -145,7 +147,7 @@ em, cite { font-style: italic; }
 .ro-when { min-width: 10.5em; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ro-item { display: inline-flex; align-items: baseline; gap: 0.5em; font-weight: 500; }
 .ro-item::before { content: ""; align-self: center; width: 20px; height: 3px; background: var(--c); }
-.ro-item b { display: inline-block; min-width: 3.2ch; font-size: var(--step-lead); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.ro-item b { display: inline-block; min-width: 3.2ch; font-weight: 500; font-variant-numeric: tabular-nums; }
 .chart-frame { padding: 0 6.75rem 0 2.5rem; }
 .chart-plot { position: relative; height: clamp(250px, 27vw, 390px); touch-action: pan-y; cursor: crosshair; }
 .chart-plot:focus-visible { outline-offset: 8px; }
@@ -177,10 +179,9 @@ em, cite { font-style: italic; }
 .social-own .link { color: var(--plate-ink); }
 #social { padding-bottom: 16px; }
 
-/* in the news: two columns of dated items, the date in its own column */
+/* in the news: two columns, newest first, each item the outlet and its headline */
 .news { columns: 2; column-gap: var(--gutter); }
-.news li { break-inside: avoid; display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); align-items: baseline; gap: 4px 16px; padding-bottom: 18px; }
-.news time { font-family: var(--font-ui); font-size: var(--step-small); color: var(--plate-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.news li { break-inside: avoid; padding-bottom: 18px; }
 .news-item { line-height: 1.45; }
 .news-item cite { margin-right: 0.4em; font-family: var(--font-ui); font-style: normal; font-weight: 600; }
 
@@ -207,7 +208,4 @@ em, cite { font-style: italic; }
   .chart-years .is-minor { display: none; }
   .social-lead { font-size: 1.5rem; }
   .ro-when { min-width: 0; flex-basis: 100%; }
-  .news li { display: block; }
-  .news li > div, .news-item { display: inline; }
-  .news time { margin-right: 0.5em; }
 }

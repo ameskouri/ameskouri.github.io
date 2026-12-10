@@ -13,8 +13,9 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 // the inner ring, which carries an axle through a black lacquer core. Each ring is engraved with a scale. It is
 // ray-marched on the GPU under a drawn studio light and drawn into the space the stylesheet leaves for it
 // (.object-slot). On first view the rings swing open from one plane; after that they turn slowly, lean toward the
-// pointer and spin faster while the page scrolls. It stops off screen and in hidden tabs, has a pause switch
-// (remembered), and holds still, already open, under reduced motion. Without WebGL 2 the plate keeps its plain ground.
+// pointer and spin faster while the page scrolls. It stops off screen and in hidden tabs, coasts to a stop when
+// clicked or tapped (or from a keyboard button that shows only on focus) for the rest of the visit, and holds still,
+// already open, under reduced motion. Without WebGL 2 the plate keeps its plain ground.
 (() => {
   const plate = document.querySelector('.plate');
   const canvas = document.getElementById('object');
@@ -243,14 +244,17 @@ void main() {
     const dt = last && now - last < 200 ? (now - last) / 1000 : 0;
     pace(now); last = now;
     open = Math.min(1, open + dt / 2.8);
-    clock += dt * (1 + boost); boost *= Math.exp(-dt * 2.2);
-    lean.x += (pointer.x - lean.x) * 0.05; lean.y += (pointer.y - lean.y) * 0.05;
+    drive += (goal - drive) * (1 - Math.exp(-dt * 4)); if (goal === 0 && drive < 0.004) drive = 0;
+    clock += dt * (1 + boost) * drive; boost *= Math.exp(-dt * 2.2);
+    lean.x += (pointer.x - lean.x) * 0.05 * drive; lean.y += (pointer.y - lean.y) * 0.05 * drive;
     if (++tick % every === 0) draw();
   };
 
+  // stopped by the visitor earlier in this visit? (the old switch kept its state in localStorage; that is cleared)
   let paused = false;
-  try { paused = localStorage.getItem('motion') === 'paused'; } catch {}
+  try { localStorage.removeItem('motion'); paused = sessionStorage.getItem('motion') === 'stopped'; } catch {}
   if (calm || paused) { open = 1; clock = 12; }
+  let drive = paused ? 0 : 1, goal = drive;
   size(); draw();
   canvas.classList.add('is-live');
   new ResizeObserver(() => { size(); draw(); }).observe(plate);
@@ -261,21 +265,32 @@ void main() {
   let lastY = scrollY;
   addEventListener('scroll', () => { boost = Math.min(5, boost + Math.abs(scrollY - lastY) * 0.012); lastY = scrollY; }, { passive: true });
 
-  // the loop runs only while the plate is on screen, the tab is visible and the visitor hasn't paused it
+  // the loop runs only while the plate is on screen and the tab is visible, and ends once a stop has coasted out
   let raf = 0, visible = true;
-  const loop = (now) => { frame(now); raf = requestAnimationFrame(loop); };
-  const run = () => { cancelAnimationFrame(raf); last = 0; if (visible && !paused && !document.hidden) raf = requestAnimationFrame(loop); };
+  const still = () => goal === 0 && drive === 0 && open === 1;
+  const loop = (now) => { frame(now); if (still()) { draw(); raf = 0; } else raf = requestAnimationFrame(loop); };
+  const run = () => { cancelAnimationFrame(raf); raf = 0; last = 0; if (visible && !document.hidden && !still()) raf = requestAnimationFrame(loop); };
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(canvas);
   document.addEventListener('visibilitychange', run);
+
+  // clicking or tapping the rings stops them, and again starts them; the button is for keyboards and screen readers
   const toggle = document.querySelector('.motion-toggle');
-  const set = (on) => {
-    paused = on;
-    if (toggle) { toggle.setAttribute('aria-pressed', String(paused)); toggle.textContent = paused ? 'Play motion' : 'Pause motion'; }
-    try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch {}
+  const set = (stop) => {
+    paused = stop; goal = stop ? 0 : 1;
+    if (toggle) { toggle.setAttribute('aria-pressed', String(stop)); toggle.textContent = stop ? 'Start the animation' : 'Stop the animation'; }
+    try { sessionStorage.setItem('motion', stop ? 'stopped' : 'on'); } catch {}
     run();
   };
   set(paused);
-  if (toggle) { toggle.hidden = false; toggle.addEventListener('click', () => { if (!paused) open = 1; set(!paused); }); }
+  if (toggle) { toggle.hidden = false; toggle.addEventListener('click', () => set(!paused)); }
+  const onRings = (e) => {
+    if (e.target !== plate && e.target !== canvas && !e.target.matches('.plate-text, .plate-foot, .affils, .object-slot')) return false;
+    const s = slot.getBoundingClientRect(), r = Math.min(s.width, s.height) / 2 * 0.92;
+    return Math.hypot(e.clientX - (s.left + s.width / 2), e.clientY - (s.top + s.height / 2)) < r;
+  };
+  plate.addEventListener('click', (e) => { if (onRings(e) && !String(getSelection())) set(!paused); });
+  plate.addEventListener('pointermove', (e) => plate.classList.toggle('on-rings', onRings(e)), { passive: true });
+  plate.addEventListener('pointerleave', () => plate.classList.remove('on-rings'));
 })();
 
 // Figure 1: the readout above the chart shows the overall rates; moving along the chart, or the arrow keys, shows one year's
