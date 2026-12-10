@@ -32,6 +32,7 @@ uniform vec3 slot;      // centre of the object's space (buffer pixels from the 
 uniform vec2 lean;      // the turn toward the pointer
 uniform vec3 gimbal;    // the outer, middle and inner rings' angles
 uniform vec3 ground;    // the plate's colour, read from the stylesheet
+uniform float light;    // how light that colour is, 0 to 1: the studio darkens as the page lightens, so the metal stands out
 uniform float fine;     // samples per pixel along each side: 1, or 2 on screens of ordinary density
 out vec4 color;
 
@@ -103,9 +104,10 @@ float panel(vec2 at, vec2 centre, vec2 size) {
 }
 vec3 studio(vec3 d) {
   vec2 at = vec2(atan(d.x, d.z), asin(clamp(d.y, -1.0, 1.0)));
-  // the room takes the plate's colour, so the metal carries it
-  vec3 c = mix(ground * 1.5 + 0.02, ground * 0.5 + 0.006, smoothstep(-0.05, 0.45, at.y));
-  c += (ground * 0.6 + 0.04) * smoothstep(-0.1, -0.9, at.y);
+  // a neutral room, grey on a dark page and near black on a light one, so the rings always stand off the page
+  float wall = mix(0.34, 0.012, light);
+  vec3 c = vec3(mix(wall * 1.3, wall * 0.35, smoothstep(-0.05, 0.45, at.y)));
+  c += vec3(wall * 0.8 + 0.02) * smoothstep(-0.1, -0.9, at.y);
   c += vec3(0.5, 0.53, 0.6) * exp(-abs(at.y + 0.02) * 13.0);
   c += vec3(1.0, 0.99, 0.97) * 2.6 * panel(at, vec2(-0.3, 1.15), vec2(1.5, 0.38));
   c += vec3(1.0, 0.98, 0.95) * 3.0 * panel(at, vec2(-0.95, 0.42), vec2(0.36, 0.3));
@@ -118,7 +120,7 @@ vec3 studio(vec3 d) {
 
 vec3 shade(vec2 frag) {
   vec2 uv = (frag - slot.xy) / slot.z;
-  vec3 bg = ground * (1.0 + 0.22 * exp(-dot(uv, uv) * 0.9));   // a faint pool of light behind the object
+  vec3 bg = ground;   // the page's own colour around the object: no glow behind it
   vec3 ro = vec3(0.0, 0.0, 4.6), rd = normalize(vec3(uv * 0.4, -1.0));
   mat3 turn = rotY(lean.x * 0.6) * rotX(-lean.y * 0.4);
   ro = turn * ro; rd = turn * rd;
@@ -144,7 +146,7 @@ vec3 shade(vec2 frag) {
   float nv = clamp(dot(n, v), 0.0, 1.0);
   float ao = clamp(scene(p + n * 0.09) / 0.09, 0.3, 1.0);
   vec3 key = normalize(vec3(-0.55, 0.75, 0.45));
-  vec3 fill = (ground * 0.45 + 0.012) * (0.6 + 0.4 * n.y) + vec3(0.06, 0.06, 0.058) * clamp(dot(n, key), 0.0, 1.0);
+  vec3 fill = vec3(mix(0.13, 0.006, light)) * (0.6 + 0.4 * n.y) + vec3(0.06, 0.06, 0.058) * clamp(dot(n, key), 0.0, 1.0);
   vec3 lit;
   if (m > 4.5) {
     // the core: black lacquer, dark except for the studio's reflections
@@ -194,7 +196,7 @@ void main() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one triangle covers the plate
   const at = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['slot', 'lean', 'gimbal', 'ground', 'fine'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['slot', 'lean', 'gimbal', 'ground', 'light', 'fine'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
   // drawn at the screen's own pixel density, with four samples a pixel on screens of ordinary density; a device whose
   // frames run long (typical gap over 90 frames past 24ms) draws every other frame first, and only then fewer pixels
@@ -208,6 +210,8 @@ void main() {
     gl.viewport(0, 0, w, h);
     const m = getComputedStyle(plate).backgroundColor.match(/[\d.]+/g) || [7, 9, 14];
     gl.uniform3f(u.ground, m[0] / 255, m[1] / 255, m[2] / 255);
+    const lum = (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255;
+    gl.uniform1f(u.light, Math.min(1, Math.max(0, (lum - 0.15) / 0.6)));
     gl.uniform1f(u.fine, fine);
     const box = canvas.getBoundingClientRect(), s = slot.getBoundingClientRect();
     const cx = (s.left + s.width / 2 - box.left) * (w / box.width), cy = h - (s.top + s.height / 2 - box.top) * (h / box.height);
