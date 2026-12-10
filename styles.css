@@ -1,8 +1,8 @@
-/* Adam Meskouri. The first screen is a dark plate with a polished silver armillary turning beside the name.
-   The rest reads like a working paper: section titles in the margin, everything written set in a serif for
-   news text (Newsreader), numbered figures with captions, and Archivo for small labels and the figures' numbers.
-   The social media section is the one loud part: its two sentences are set in Archivo, wide and heavy.
-   One signal orange marks measured data. */
+/* Adam Meskouri. The first screen is a dark plate: the name on two lines in Libre Franklin, the sentence and the
+   affiliations under it, and a polished silver armillary filling the right half. The rest reads like a working
+   paper: section titles in the margin in Franklin, the writing in Source Serif 4, numbered figures with captions.
+   The social media section is the one loud part, set in heavy Franklin. One signal orange marks measured data.
+   Space groups things; nothing is separated by more than it needs. */
 
 :root {
   --bg: #ffffff;
@@ -18,19 +18,23 @@
   --light-a: 205 218 255;
   --light-b: 120 148 235;
 
-  --font-text: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-ui: "Archivo", system-ui, sans-serif;
+  --font-text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: var(--font-display);
+  --display-weight: 700;
+  --display-track: -0.045em;
+  --title-weight: 600;
 
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --step-body: clamp(1.1875rem, 1.1rem + 0.3vw, 1.3125rem);
-  --step-lead: clamp(1.375rem, 1.18rem + 0.85vw, 1.875rem);
-  --step-title: clamp(1.375rem, 1.05rem + 1.1vw, 2.125rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-title: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
   --step-mid: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
-  --step-display: clamp(3.25rem, 10vw, 11.5rem);
+  --step-display: clamp(3.5rem, 8.2vw, 9.5rem);
 
   --margin: clamp(20px, 2.4vw, 36px);
   --gutter: clamp(20px, 2.2vw, 36px);
-  --section: clamp(88px, 8vw, 128px);
+  --section: clamp(56px, 4.6vw, 72px);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-press: 140ms;
@@ -60,27 +64,28 @@ p { text-wrap: pretty; }
 
 /* ---------- the plate: the name over a slow field of light, the affiliations at its foot ---------- */
 .plate {
-  position: relative; isolation: isolate; min-height: 100svh; overflow: hidden;
-  display: flex; flex-direction: column;
-  padding: 6px var(--margin) clamp(24px, 3vw, 40px);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter);
+  padding: 6px var(--margin) clamp(24px, 2.6vw, 36px);
   background: var(--plate); color: var(--plate-ink);
   font-family: var(--font-ui);
 }
 .stage { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; background: var(--plate); pointer-events: none; }
 .plate ::selection { background: var(--plate-ink); color: var(--plate); }
 
-.nav { align-self: flex-end; display: flex; flex-wrap: wrap; column-gap: clamp(18px, 2.2vw, 36px); font-size: var(--step-small); font-weight: 500; letter-spacing: 0.01em; }
+.nav { grid-column: 1 / -1; grid-row: 1; justify-self: end; display: flex; flex-wrap: wrap; column-gap: clamp(18px, 2.2vw, 36px); font-size: var(--step-small); font-weight: 500; letter-spacing: 0.01em; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 0.35em; }
 @media (hover: hover) and (pointer: fine) { .nav a:hover { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; } }
 
-.name { margin-top: clamp(0px, 1.2svh, 16px); font-family: var(--font-text); font-size: var(--step-display); font-weight: 400; line-height: 0.95; letter-spacing: -0.025em; white-space: nowrap; }
-.intro { margin-top: clamp(24px, 4svh, 48px); max-width: 25ch; font-family: var(--font-text); font-size: var(--step-lead); line-height: 1.3; }
+.plate-text { grid-column: 1; grid-row: 2; align-self: start; padding-top: clamp(8px, 2svh, 24px); }
+.name { margin-left: -0.04em; font-family: var(--font-display); font-size: var(--step-display); font-weight: var(--display-weight); line-height: 0.9; letter-spacing: var(--display-track); white-space: nowrap; }
+.name span { display: block; }
+.intro { margin-top: clamp(20px, 3svh, 32px); max-width: 27ch; font-family: var(--font-text); font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); line-height: 1.28; }
 
-/* the middle of the plate: the sentence on the left, and on the right the space the object is drawn into */
-.plate-mid { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter); }
-.object-slot { min-height: clamp(320px, 52svh, 720px); margin-bottom: -48px; pointer-events: none; }
+/* the right half of the plate, top to bottom, is the space the object is drawn into */
+.object-slot { grid-column: 2; grid-row: 1 / -1; min-height: clamp(420px, 70svh, 760px); margin-block: clamp(8px, 2svh, 24px); pointer-events: none; }
 
-.plate-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: auto; padding-top: 48px; }
+.plate-foot { grid-column: 1 / -1; grid-row: 3; align-self: end; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: clamp(28px, 4svh, 44px); }
 .affils { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px clamp(28px, 3vw, 48px); }
 .affil { display: block; text-decoration: none; transition: transform var(--t-press) var(--ease-out), opacity var(--t-hover) ease; }
 .affil img { width: auto; height: clamp(56px, 5.6vw, 76px); }
@@ -90,37 +95,39 @@ p { text-wrap: pretty; }
 @media (hover: hover) and (pointer: fine) { .motion-toggle:hover { color: var(--plate-ink); text-decoration-color: var(--signal); } }
 
 @media (max-width: 899px) {
+  .plate { display: flex; flex-direction: column; }
   .nav { align-self: flex-start; }
-  .name { white-space: normal; }
+  .plate-text { padding-top: 4px; }
   .intro { margin-top: 18px; }
-  .plate-mid { display: block; }
   .object-slot { min-height: min(92vw, 44svh); margin: 8px 0 -24px; }
 }
 
 /* ---------- the paper: each section's title in the margin, its body on the nine columns beside it ---------- */
 main { padding: 0 var(--margin); }
 .section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: var(--section); }
-.section-title { grid-column: 1 / span 3; align-self: start; position: sticky; top: 28px; font-family: var(--font-text); font-size: var(--step-title); font-weight: 400; line-height: 1.1; letter-spacing: -0.012em; }
+.section-title { grid-column: 1 / span 3; align-self: start; position: sticky; top: 28px; font-family: var(--font-display); font-size: var(--step-title); font-weight: var(--title-weight); line-height: 1.1; letter-spacing: -0.02em; }
 .section-body { grid-column: 4 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
 .section-body > * { grid-column: 1 / span 6; }
 
+.prose { max-width: 64ch; }
+.prose p { text-wrap: wrap; }
 .prose p + p { margin-top: 0.85em; }
 .lead { font-size: var(--step-lead); line-height: 1.38; }
 .lead p + p { margin-top: 0.7em; }
 em, cite { font-style: italic; }
 
 /* background: the two paragraphs, the headshot in the outer columns */
-#background .section-body > .portrait { grid-column: 7 / span 3; grid-row: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface); }
+#background .section-body > .portrait { grid-column: 8 / span 2; grid-row: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface); }
 #background .prose { grid-row: 1; }
 
 /* research: a project is its title, its dates, its writing and its figure */
-.project { margin-top: clamp(72px, 8vw, 128px); display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: start; }
+.project { margin-top: clamp(40px, 3.6vw, 56px); display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: start; }
 .project > * { grid-column: 1 / span 6; }
-.project-title { font-family: var(--font-text); font-size: var(--step-lead); font-weight: 500; line-height: 1.22; letter-spacing: -0.008em; }
+.project-title { font-family: var(--font-display); font-size: var(--step-lead); font-weight: var(--title-weight); line-height: 1.22; letter-spacing: -0.008em; }
 .project-title { margin-bottom: 18px; }
 
 /* the cable news figure: each network named beside its bar on a 0 to 150 minute scale, the value at the bar's end */
-.chart { grid-column: 1 / span 8; margin: 40px 0; --name: 6.5rem; --gap: 20px; font-family: var(--font-ui); }
+.chart { grid-column: 1 / span 8; margin: 28px 0; --name: 6.5rem; --gap: 20px; font-family: var(--font-ui); }
 .chart-rows li { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; column-gap: var(--gap); padding-block: 10px; }
 .chart-name { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); font-weight: 500; }
 .chart-track { position: relative; height: 32px; background: var(--surface); }
@@ -138,12 +145,12 @@ em, cite { font-style: italic; }
 .caption .fig-no { color: var(--ink); }
 @media (max-width: 559px) { .chart { --name: 5rem; --gap: 12px; } }
 
-/* social media, the one loud section: two sentences set in Archivo, wide and heavy, the main account first */
+/* social media, the one loud section: two sentences in heavy Franklin, the main account first */
 .social-body > * { grid-column: 1 / span 8; }
-.social-lead { font-family: var(--font-ui); font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 750; font-stretch: 125%; line-height: 1.12; letter-spacing: -0.02em; }
-.social-more { margin-top: 0.9em; font-family: var(--font-ui); font-size: var(--step-lead); font-weight: 500; font-stretch: 112%; line-height: 1.25; letter-spacing: -0.01em; }
+.social-lead { font-family: var(--font-display); font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+.social-more { margin-top: 0.7em; font-family: var(--font-display); font-size: var(--step-lead); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
 .social-lead .link, .social-more .link { text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; }
-.others { margin-top: clamp(40px, 4vw, 64px); font-family: var(--font-ui); }
+.others { margin-top: clamp(28px, 2.6vw, 40px); font-family: var(--font-ui); }
 .others-title { font-size: var(--step-small); font-weight: 600; }
 .socials { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 6px; }
 .social { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; }
@@ -160,10 +167,10 @@ em, cite { font-style: italic; }
 .news-item { line-height: 1.45; }
 
 /* contact: the address set large on the plate's dark ground, closing the page as the figure opens it */
-.contact { margin: var(--section) calc(-1 * var(--margin)) 0; padding: clamp(72px, 8vw, 128px) var(--margin) clamp(120px, 22svh, 220px); background: var(--plate); color: var(--plate-ink); }
+.contact { margin: var(--section) calc(-1 * var(--margin)) 0; padding: clamp(44px, 4vw, 60px) var(--margin) clamp(48px, 5vw, 72px); background: var(--plate); color: var(--plate-ink); }
 .contact ::selection { background: var(--plate-ink); color: var(--plate); }
 @media (hover: hover) and (pointer: fine) { .contact .link:hover { color: var(--plate-ink); } }
-.contact-list { grid-column: 1 / -1; font-size: var(--step-mid); line-height: 1.15; letter-spacing: -0.01em; }
+.contact-list { grid-column: 1 / -1; font-size: min(var(--step-mid), 7vw); line-height: 1.15; letter-spacing: -0.01em; }
 .contact-list li + li { margin-top: 0.25em; }
 .contact-list a { display: inline-block; padding-block: 4px; overflow-wrap: anywhere; }
 
@@ -174,10 +181,10 @@ em, cite { font-style: italic; }
   .section-body { display: block; }
   .project { display: block; }
   .chart { margin: 32px 0; }
-  #background .section-body > .portrait { max-width: 300px; margin-top: 32px; }
+  #background .section-body > .portrait { max-width: 240px; margin-top: 28px; }
 }
 @media (max-width: 599px) {
-  .social-lead { font-size: 1.5rem; font-stretch: 108%; }
+  .social-lead { font-size: 1.5rem; }
   .news li { display: block; }
   .news li > div, .news-item { display: inline; }
   .news time { margin-right: 0.5em; }
