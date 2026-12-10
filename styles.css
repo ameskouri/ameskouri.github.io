@@ -1,8 +1,9 @@
-/* Adam Meskouri. The first screen is a dark plate: the name on two lines in Libre Franklin, the sentence and the
-   affiliations under it, and a polished silver armillary filling the right half. The rest reads like a working
-   paper: section titles in the margin in Franklin, the writing in Source Serif 4, numbered figures with captions.
-   The social media section is the one loud part, set in heavy Franklin. One signal orange marks measured data.
-   Space groups things; nothing is separated by more than it needs. */
+/* Adam Meskouri. The page opens and closes on a dark plate. The first screen is the name on two lines in Libre
+   Franklin, the sentence and the affiliations under it, and a polished silver armillary filling the right half.
+   Between the plates the research reads like a working paper on white: titles across the top in Franklin, the
+   writing in Source Serif 4 in one or two columns, and Figure 1, the yearly EID rates, across the full width.
+   Social media, the news and contact sit on the closing plate; social media is the one loud part, in heavy
+   Franklin. One signal orange marks measured data: the Fox News line and hover states. */
 
 :root {
   --bg: #ffffff;
@@ -10,6 +11,7 @@
   --muted: #596070;
   --rule: #d9dde4;
   --surface: #eef0f3;
+  --cnn: #6f7787;
   --signal: #e2440c;
   --plate: #07090e;
   --plate-ink: #eef1f5;
@@ -28,8 +30,7 @@
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --step-title: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
-  --step-mid: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  --step-title: clamp(1.875rem, 1.2rem + 1.9vw, 2.875rem);
   --step-display: clamp(3.5rem, 8.2vw, 9.5rem);
 
   --margin: clamp(20px, 2.4vw, 36px);
@@ -102,89 +103,100 @@ p { text-wrap: pretty; }
   .object-slot { min-height: min(92vw, 44svh); margin: 8px 0 -24px; }
 }
 
-/* ---------- the paper: each section's title in the margin, its body on the nine columns beside it ---------- */
+/* ---------- the paper: each section's title across the top, its writing in one or two columns under it ---------- */
 main { padding: 0 var(--margin); }
-.section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); padding-top: var(--section); }
-.section-title { grid-column: 1 / span 3; align-self: start; position: sticky; top: 28px; font-family: var(--font-display); font-size: var(--step-title); font-weight: var(--title-weight); line-height: 1.1; letter-spacing: -0.02em; }
-.section-body { grid-column: 4 / -1; display: grid; grid-template-columns: subgrid; align-items: start; }
-.section-body > * { grid-column: 1 / span 6; }
-
-.prose { max-width: 64ch; }
-.prose p { text-wrap: wrap; }
-.prose p + p { margin-top: 0.85em; }
+.section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-top: var(--section); }
+.section-title { grid-column: 1 / -1; margin-bottom: clamp(18px, 1.8vw, 28px); font-family: var(--font-display); font-size: var(--step-title); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; }
+.section-body { grid-column: 1 / -1; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
 .lead { font-size: var(--step-lead); line-height: 1.38; }
-.lead p + p { margin-top: 0.7em; }
+.section-body p { text-wrap: wrap; }
 em, cite { font-style: italic; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* background: the two paragraphs, the headshot in the outer columns */
-#background .section-body > .portrait { grid-column: 8 / span 2; grid-row: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--surface); }
-#background .prose { grid-row: 1; }
+/* background: the paragraph beside the headshot */
+#background { grid-template-rows: auto 1fr; }
+#background .section-title, #background .section-body { grid-column: 1 / span 8; }
+#background .portrait { grid-column: 10 / -1; grid-row: 1 / span 2; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; background: var(--surface); }
 
-/* research: a project is its title, its dates, its writing and its figure */
-.project { margin-top: clamp(40px, 3.6vw, 56px); display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: start; }
-.project > * { grid-column: 1 / span 6; }
-.project-title { font-family: var(--font-display); font-size: var(--step-lead); font-weight: var(--title-weight); line-height: 1.22; letter-spacing: -0.008em; }
-.project-title { margin-bottom: 18px; }
+/* research: two columns of method, then each project with its writing side by side and its figure across */
+.project { margin-top: clamp(40px, 3.6vw, 56px); }
+.project-title { margin-bottom: 14px; font-family: var(--font-display); font-size: var(--step-lead); font-weight: var(--title-weight); line-height: 1.2; letter-spacing: -0.015em; }
+.projects { margin-top: clamp(40px, 3.6vw, 56px); }
+.projects .project { margin-top: 0; }
+.project p { max-width: 68ch; }
 
-/* the cable news figure: each network named beside its bar on a 0 to 150 minute scale, the value at the bar's end */
-.chart { grid-column: 1 / span 8; margin: 28px 0; --name: 6.5rem; --gap: 20px; font-family: var(--font-ui); }
-.chart-rows li { display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; column-gap: var(--gap); padding-block: 10px; }
-.chart-name { font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); font-weight: 500; }
-.chart-track { position: relative; height: 32px; background: var(--surface); }
-.chart-bar { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) / 150 * 100%); background: var(--signal); }
-.chart-num { position: absolute; top: 50%; left: calc(var(--v) / 150 * 100%); padding-left: 10px; transform: translateY(-50%); font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.chart-num.is-inside { left: auto; right: calc(100% - var(--v) / 150 * 100%); padding: 0 10px 0 0; color: #ffffff; }
-.chart-axis { position: relative; height: 2.4em; margin-left: calc(var(--name) + var(--gap)); font-size: var(--step-small); color: var(--muted); font-variant-numeric: tabular-nums; }
-.chart-axis span { position: absolute; top: 0; left: calc(var(--t) / 150 * 100%); padding-top: 10px; white-space: nowrap; transform: translateX(-50%); }
-.chart-axis span::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 6px; background: var(--muted); }
-.chart-axis span:first-child { transform: none; }
-.chart-axis span:first-child::before { left: 0; }
-.chart-axis span:last-child { transform: translateX(-100%); }
-.chart-axis span:last-child::before { left: auto; right: 0; }
-.caption { margin-top: 12px; max-width: 40em; font-family: var(--font-text); font-size: var(--step-small); line-height: 1.45; color: var(--muted); }
+/* figure 1: EID per 1,000 words by year; the readout above shows the overall rates, or one year's under the pointer */
+.chart { margin-top: clamp(28px, 2.8vw, 40px); font-family: var(--font-ui); }
+.is-fox { --c: var(--signal); }
+.is-msnbc { --c: var(--ink); }
+.is-cnn { --c: var(--cnn); }
+.chart-readout { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(20px, 2.6vw, 40px); margin-bottom: 20px; font-size: var(--step-body); }
+.ro-when { min-width: 10.5em; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ro-item { display: inline-flex; align-items: baseline; gap: 0.5em; font-weight: 500; }
+.ro-item::before { content: ""; align-self: center; width: 20px; height: 3px; background: var(--c); }
+.ro-item b { display: inline-block; min-width: 3.2ch; font-size: var(--step-lead); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.chart-frame { padding: 0 6.75rem 0 2.5rem; }
+.chart-plot { position: relative; height: clamp(250px, 27vw, 390px); touch-action: pan-y; cursor: crosshair; }
+.chart-plot:focus-visible { outline-offset: 8px; }
+.chart-grid span { position: absolute; left: 0; top: var(--y); }
+.chart-grid i { position: absolute; right: calc(100% + 12px); top: 0; transform: translateY(-50%); font-style: normal; font-size: var(--step-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.line.is-fox { stroke-width: 3.5; }
+.chart-end { position: absolute; left: calc(var(--x) + 12px); top: var(--y); transform: translateY(-50%); font-size: var(--step-small); font-weight: 600; color: var(--c); white-space: nowrap; pointer-events: none; }
+.chart-years { position: relative; height: 2.2em; margin-top: 10px; font-size: var(--step-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.chart-years span { position: absolute; top: 0; left: var(--x); transform: translateX(-50%); }
+.chart-guide { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--ink); opacity: 0.3; pointer-events: none; }
+.chart-dot { position: absolute; left: var(--x); top: var(--y); width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--bg); border-radius: 50%; background: var(--c); pointer-events: none; }
+.caption { margin-top: 10px; max-width: 46em; font-family: var(--font-text); font-size: var(--step-small); line-height: 1.45; color: var(--muted); }
 .caption .fig-no { color: var(--ink); }
-@media (max-width: 559px) { .chart { --name: 5rem; --gap: 12px; } }
+
+/* ---------- the closing plate: social media, the news and contact on the dark ground ---------- */
+.night { margin: var(--section) calc(-1 * var(--margin)) 0; padding: 0 var(--margin) clamp(48px, 5vw, 72px); background: var(--plate); color: var(--plate-ink); }
+.night ::selection { background: var(--plate-ink); color: var(--plate); }
+.night .link { text-decoration-color: rgb(238 241 245 / 0.4); }
+@media (hover: hover) and (pointer: fine) { .night .link:hover { color: var(--plate-ink); text-decoration-color: var(--signal); } }
 
 /* social media, the one loud section: two sentences in heavy Franklin, the main account first */
-.social-body > * { grid-column: 1 / span 8; }
-.social-lead { font-family: var(--font-display); font-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
-.social-more { margin-top: 0.7em; font-family: var(--font-display); font-size: var(--step-lead); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; }
+.social-lead { max-width: 30ch; font-family: var(--font-display); font-size: var(--step-title); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; }
+.social-more { margin-top: 0.6em; max-width: 52ch; font-family: var(--font-display); font-size: var(--step-lead); font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
 .social-lead .link, .social-more .link { text-decoration-thickness: 0.07em; text-underline-offset: 0.14em; }
-.others { margin-top: clamp(28px, 2.6vw, 40px); font-family: var(--font-ui); }
-.others-title { font-size: var(--step-small); font-weight: 600; }
-.socials { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 6px; }
-.social { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; }
+#social .section-title { color: var(--plate-muted); }
+.others { margin-top: clamp(22px, 2.2vw, 32px); font-family: var(--font-ui); }
+#social { padding-bottom: 16px; }
+.socials { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.social { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--plate-ink); text-decoration: none; }
 .social-icon { display: grid; place-items: center; width: 24px; height: 24px; }
 .social-icon svg { width: 20px; height: 20px; fill: currentColor; }
 .social-name { font-size: var(--step-small); }
 @media (hover: hover) and (pointer: fine) { .social:hover { color: var(--signal); } }
 
-/* in the news: the date, then the headline and the outlet */
-.news { grid-column: 1 / span 8; }
-.news li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; gap: 4px var(--gutter); }
-.news li + li { margin-top: 30px; }
-.news time { font-family: var(--font-ui); font-size: var(--step-small); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* in the news: two columns of dated items, the date in its own column */
+.news { columns: 2; column-gap: var(--gutter); }
+.news li { break-inside: avoid; display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); align-items: baseline; gap: 4px 16px; padding-bottom: 18px; }
+.news time { font-family: var(--font-ui); font-size: var(--step-small); color: var(--plate-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .news-item { line-height: 1.45; }
 
-/* contact: the address set large on the plate's dark ground, closing the page as the figure opens it */
-.contact { margin: var(--section) calc(-1 * var(--margin)) 0; padding: clamp(44px, 4vw, 60px) var(--margin) clamp(48px, 5vw, 72px); background: var(--plate); color: var(--plate-ink); }
-.contact ::selection { background: var(--plate-ink); color: var(--plate); }
-@media (hover: hover) and (pointer: fine) { .contact .link:hover { color: var(--plate-ink); } }
-.contact-list { grid-column: 1 / -1; font-size: min(var(--step-mid), 7vw); line-height: 1.15; letter-spacing: -0.01em; }
-.contact-list li + li { margin-top: 0.25em; }
-.contact-list a { display: inline-block; padding-block: 4px; overflow-wrap: anywhere; }
+/* contact: the address and LinkedIn on one line */
+.contact-list { display: flex; flex-wrap: wrap; gap: 4px clamp(24px, 3vw, 48px); font-size: var(--step-lead); line-height: 1.3; }
+.contact-list a { display: inline-block; padding-block: 6px; overflow-wrap: anywhere; }
 
-/* ---------- narrower screens: one column, the titles above their sections ---------- */
+/* ---------- narrower screens: one column ---------- */
 @media (max-width: 899px) {
   .section { display: block; }
-  .section-title { position: static; margin-bottom: 28px; }
-  .section-body { display: block; }
-  .project { display: block; }
-  .chart { margin: 32px 0; }
-  #background .section-body > .portrait { max-width: 240px; margin-top: 28px; }
+  #background .portrait { width: min(62%, 260px); margin-top: 24px; aspect-ratio: 4 / 5; }
+  .pair { display: block; }
+  .pair > * + * { margin-top: 0.85em; }
+  .projects > .project + .project { margin-top: clamp(32px, 6vw, 44px); }
+  .news { columns: 1; }
 }
 @media (max-width: 599px) {
+  .chart-frame { padding: 0 4.5rem 0 2rem; }
+  .chart-plot { height: 240px; }
+  .chart-years .is-minor { display: none; }
   .social-lead { font-size: 1.5rem; }
+  .ro-when { min-width: 0; flex-basis: 100%; }
   .news li { display: block; }
   .news li > div, .news-item { display: inline; }
   .news time { margin-right: 0.5em; }

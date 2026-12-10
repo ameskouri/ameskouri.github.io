@@ -212,3 +212,46 @@ void main() {
   set(saved === 'paused');
   if (toggle) { toggle.hidden = false; toggle.addEventListener('click', () => set(!paused)); }
 })();
+
+// Figure 1: the readout above the chart shows the overall rates; moving along the chart, or the arrow keys, shows one year's
+(() => {
+  const fig = document.getElementById('eid');
+  if (!fig) return;
+  const data = JSON.parse(fig.querySelector('.chart-data').textContent);
+  const plot = fig.querySelector('.chart-plot');
+  const when = fig.querySelector('.ro-when');
+  const keys = Object.keys(data.series);
+  const n = data.series[keys[0]].length;
+  const vals = {}, dots = {};
+  const guide = document.createElement('span');
+  guide.className = 'chart-guide'; guide.hidden = true; plot.append(guide);
+  for (const k of keys) {
+    vals[k] = fig.querySelector(`b[data-net="${k}"]`);
+    const d = document.createElement('span');
+    d.className = `chart-dot is-${k}`; d.hidden = true; plot.append(d); dots[k] = d;
+  }
+  let at = -1;
+  const show = (i) => {
+    at = i;
+    guide.hidden = i < 0;
+    when.textContent = i < 0 ? 'Overall, 2011–2025' : String(data.start + i);
+    for (const k of keys) {
+      const v = i < 0 ? data.overall[k] : data.series[k][i];
+      vals[k].textContent = v == null ? 'no data' : v.toFixed(3);
+      dots[k].hidden = i < 0 || v == null;
+      if (i >= 0 && v != null) { dots[k].style.setProperty('--x', `${(i / (n - 1)) * 100}%`); dots[k].style.setProperty('--y', `${(1 - v / data.ymax) * 100}%`); }
+    }
+    if (i >= 0) guide.style.setProperty('--x', `${(i / (n - 1)) * 100}%`);
+  };
+  const year = (e) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width) * (n - 1)))); };
+  plot.addEventListener('pointermove', (e) => { const i = year(e); if (i !== at) show(i); });
+  plot.addEventListener('pointerdown', (e) => show(year(e)));
+  plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(-1); });
+  plot.addEventListener('blur', () => show(-1));
+  plot.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step) { e.preventDefault(); show(at < 0 ? (step > 0 ? 0 : n - 1) : Math.max(0, Math.min(n - 1, at + step))); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : n - 1); }
+    else if (e.key === 'Escape') show(-1);
+  });
+})();
