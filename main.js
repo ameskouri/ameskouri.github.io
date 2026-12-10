@@ -1,4 +1,4 @@
-// Adam Meskouri: the script behind the first screen's object. The page reads in full without it.
+// Adam Meskouri: the script behind the first screen's object, Figure 1 and the small figures beside the Background links. The page reads in full without it.
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -374,4 +374,111 @@ void main() {
     else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : n - 1); }
     else if (e.key === 'Escape') show(-1);
   });
+})();
+
+/* Small live figures beside the three Background links. Each canvas[data-fig] draws from its project's own data:
+   eid   = the yearly EID rates from Figure 1 (Fox red, MSNBC ink, CNN grey) drawing in, holding, clearing
+   db    = one city's record in the database, 53 years by 14 variables, filling to 95% (2,806,605 of 2,953,902 cells)
+   story = five Snapchat story frames playing in turn, each with its progress bar, a ball's arc passing through them
+   Runs only on screen, holds a finished frame under reduced motion. */
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cs = getComputedStyle(document.documentElement);
+  const ink = cs.getPropertyValue('--ink').trim() || '#eceef1';
+  const muted = cs.getPropertyValue('--muted').trim() || '#a0a6af';
+  const red = cs.getPropertyValue('--signal').trim() || '#ef4057';
+  const EID = {
+    fox: [0.293, 0.468, 0.524, 0.305, 0.217, 0.222, 0.342, 0.454, 0.507, 0.448, 0.536, 0.601, 0.307, 0.314, 0.524],
+    msnbc: [0.125, 0.168, 0.177, 0.084, 0.088, 0.081, 0.052, 0.056, 0.044, 0.024, 0.131, 0.079, 0.137],
+    cnn: [0.047, 0.046, 0.019, 0.027, 0.016, 0.035, 0.046, 0.036, 0.038, 0.042, 0.106, 0.096, 0.059, 0.040, 0.015],
+  };
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
+  const rng = (seed) => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+
+  function eid(ctx, w, h, t) {
+    const T = 9, k = t % T;
+    let from = 0, to;
+    if (k < 2.4) to = ease(k / 2.4); else if (k < 7.6) to = 1; else { to = 1; from = ease((k - 7.6) / 0.9); }
+    if (calm) { from = 0; to = 1; }
+    const pad = Math.max(2, h * 0.08), lw = h > 40 ? 1.75 : 1.35;
+    const X = (i) => pad + (i / 14) * (w - 2 * pad), Y = (v) => h - pad - (v / 0.65) * (h - 2 * pad);
+    for (const [key, col] of [['cnn', muted], ['msnbc', ink], ['fox', red]]) {
+      const s = EID[key], last = s.length - 1;
+      const a = from * 14, b = Math.min(to * 14, last);
+      if (b <= a) continue;
+      const at = (f) => { const i = Math.min(Math.floor(f), last - 1), r = f - i; return [X(i + r), Y(s[i] + (s[i + 1] - s[i]) * r)]; };
+      ctx.beginPath(); ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = col;
+      let [x, y] = at(a); ctx.moveTo(x, y);
+      for (let i = Math.ceil(a); i < b; i++) ctx.lineTo(X(i), Y(s[i]));
+      [x, y] = at(b); ctx.lineTo(x, y); ctx.stroke();
+      if (key === 'fox' && to < 1 && !calm) { ctx.fillStyle = red; ctx.beginPath(); ctx.arc(x, y, lw * 1.6, 0, 7); ctx.fill(); }
+    }
+  }
+
+  const COLS = 53, ROWS = 14, N = COLS * ROWS, PASS = 3.8;
+  const passes = new Map();
+  const pass = (n) => {
+    if (!passes.has(n)) {
+      const r = rng(n * 7919 + 17), key = new Float32Array(N), gap = new Uint8Array(N);
+      for (let i = 0; i < N; i++) { key[i] = (Math.floor(i / ROWS) / COLS) * 0.75 + r() * 0.25; gap[i] = r() < 0.0499 ? 1 : 0; }
+      passes.set(n, { key, gap }); if (passes.size > 4) passes.delete(passes.keys().next().value);
+    }
+    return passes.get(n);
+  };
+  function db(ctx, w, h, t) {
+    const n = Math.floor(t / PASS), k = t - n * PASS, { key, gap } = pass(calm ? 3 : n);
+    const fill = calm ? 1.2 : k / 2.5, out = calm ? 0 : k < 3.2 ? 0 : (k - 3.2) / 0.6, fade = 1 - ease(out);
+    const g = h / ROWS >= 4 ? 1 : 0, cw = (w - g * (COLS - 1)) / COLS, ch = (h - g * (ROWS - 1)) / ROWS;
+    const cell = (i) => { const c = Math.floor(i / ROWS), r = i % ROWS; ctx.fillRect(c * (cw + g), r * (ch + g), g ? cw : cw + 0.4, g ? ch : ch + 0.4); };
+    ctx.fillStyle = rgba(ink, 0.09);
+    if (!g) ctx.fillRect(0, 0, w, h); else for (let i = 0; i < N; i++) cell(i);
+    for (let i = 0; i < N; i++) {
+      if (gap[i] || key[i] > fill) continue;
+      const age = (fill - key[i]) * 2.5;            /* seconds since this cell was written */
+      const a = 0.4 + 0.55 * Math.max(0, 1 - age / 0.45);
+      ctx.fillStyle = rgba(ink, a * fade); cell(i);
+    }
+  }
+
+  function story(ctx, w, h, t) {
+    const F = 5, D = 1.5, L = F * D, gap = Math.max(3, h * 0.08);
+    const fw = Math.min((w - gap * (F - 1)) / F, h * 9 / 16), fh = h, span = fw * F + gap * (F - 1);
+    const u = calm ? 0.999 : (t % L) / L, cur = Math.min(F - 1, Math.floor(u * F)), prog = u * F - cur;
+    const bar = Math.max(1.5, h * 0.04), inset = Math.max(1.5, fw * 0.1);
+    for (let i = 0; i < F; i++) {
+      const x = i * (fw + gap);
+      ctx.fillStyle = rgba(ink, i === cur && !calm ? 0.13 : 0.06); ctx.fillRect(x, 0, fw, fh);
+      ctx.fillStyle = rgba(ink, 0.22); ctx.fillRect(x + inset, inset, fw - 2 * inset, bar);
+      const p = calm ? 1 : i < cur ? 1 : i === cur ? prog : 0;
+      if (p > 0) { ctx.fillStyle = ink; ctx.fillRect(x + inset, inset, (fw - 2 * inset) * p, bar); }
+    }
+    /* a shot's arc across the five frames, with the last few positions left behind as in a chronophotograph */
+    const r = Math.max(1.4, fw * 0.085), lo = fh * 0.86, hi = fh * 0.3;
+    const pos = (v) => [fw * 0.25 + v * (span - fw * 0.5), lo - (lo - hi) * 4 * v * (1 - v)];
+    const trail = calm ? 11 : 7, step = calm ? 0.1 : 0.03;
+    for (let j = trail - 1; j >= 0; j--) {
+      const v = calm ? j * step : u - j * step; if (v < 0) continue;
+      const [x, y] = pos(v); ctx.fillStyle = rgba(ink, calm ? 0.85 : j === 0 ? 1 : 0.5 * (1 - j / trail));
+      ctx.beginPath(); ctx.arc(x, y, j === 0 || calm ? r : r * 0.8, 0, 7); ctx.fill();
+    }
+  }
+
+  const draw = { eid, db, story };
+  for (const cv of document.querySelectorAll('canvas[data-fig]')) {
+    const ctx = cv.getContext('2d'), fn = draw[cv.dataset.fig];
+    let w = 0, h = 0, raf = 0, on = false, start = 0, t = 0;
+    const size = () => {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; cv.width = Math.round(w * d); cv.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    };
+    const paint = () => { ctx.clearRect(0, 0, w, h); fn(ctx, w, h, t); };
+    const loop = (now) => { if (!start) start = now - t * 1000; t = (now - start) / 1000; paint(); raf = on ? requestAnimationFrame(loop) : 0; };
+    const run = () => { cancelAnimationFrame(raf); raf = 0; start = 0; if (on && !calm && !document.hidden) raf = requestAnimationFrame(loop); };
+    new ResizeObserver(() => { size(); paint(); }).observe(cv);
+    if (!calm) {
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; run(); }).observe(cv);
+      document.addEventListener('visibilitychange', run);
+    }
+  }
 })();

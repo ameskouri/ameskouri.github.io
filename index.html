@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261216o">
+  <link rel="stylesheet" href="styles.css?v=20261216p">
 </head>
 <body>
   <header class="plate" id="top">
@@ -43,16 +43,24 @@
       <div class="section-body lead">
         <p>I study digital and American politics as a Master of Public Policy candidate at Duke University. I hold a BA in Political Science from the University of Michigan. Outside research, I run accounts on Snapchat and Instagram.</p>
       </div>
+      <ul class="outputs">
+        <li><canvas class="fig" data-fig="eid" aria-hidden="true"></canvas><p><a class="link" href="https://doi.org/10.2139/ssrn.7525940"><cite>Attacks from Within</cite></a>, my working paper on 19 million words of cable news</p></li>
+        <li><canvas class="fig" data-fig="db" aria-hidden="true"></canvas><p>A <a class="link" href="#harvard">city government database</a> with 14 variables and 2,806,605 data points</p></li>
+        <li><canvas class="fig" data-fig="story" aria-hidden="true"></canvas><p>Sports videos for 109K followers as <a class="link" href="https://www.snapchat.com/@goats">@goats</a> on Snapchat</p></li>
+      </ul>
       <img class="portrait" src="assets/headshot.jpg?v=3" width="800" height="1120" alt="Adam Meskouri in a dark blazer and grey shirt, outdoors beside a stone wall" decoding="async">
     </section>
 
     <section class="section" id="research" aria-labelledby="research-title">
       <h2 class="section-title" id="research-title">Research</h2>
       <div class="section-body">
-        <div class="pair lead">
-          <p>Since 2025, I’ve trained commercial AI models to code large bodies of text for research, such as 19 million words of cable news transcripts. The training happens in context, through system prompts as long as 50 pages, and brings the models to about 99% accuracy on complex content analysis.</p>
-          <p>I test each prompt with adversarial inputs, reworded and reordered inputs, ablations that remove one part at a time, accuracy comparisons across subgroups, calibration checks, and repeat runs.</p>
-        </div>
+        <article class="project" id="methods">
+          <h3 class="project-title">Methods</h3>
+          <div class="pair">
+            <p>Since 2025, I’ve designed system prompts that train commercial AI models, in context, to code large bodies of text for research, such as 19 million words of cable news transcripts. The prompts run as long as 50 pages and bring the models to about 99% accuracy on complex content analysis.</p>
+            <p>I validate the models’ coding with adversarial inputs, reworded and reordered inputs, ablations that remove one part of the prompt at a time, accuracy comparisons across subgroups, calibration checks, and repeat runs.</p>
+          </div>
+        </article>
 
         <article class="project" id="dewitt">
           <h3 class="project-title">DeWitt Wallace Center for Media&nbsp;&amp;&nbsp;Democracy, Duke University</h3>
@@ -144,6 +152,6 @@
     </div>
   </main>
 
-  <script src="main.js?v=20261216o" defer></script>
+  <script src="main.js?v=20261216p" defer></script>
 </body>
 </html>
