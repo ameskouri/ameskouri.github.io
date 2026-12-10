@@ -8,10 +8,13 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = 0.5 - e.clientY / innerHeight; }, { passive: true });
 }
 
-// The object on the plate: a polished silver armillary under studio light, ray-marched on the GPU and drawn into
-// the space the stylesheet leaves for it (.object-slot). It turns slowly, leans
-// toward the pointer, stops off screen and in hidden tabs, has a pause switch (remembered), and holds still
-// under reduced motion. Without WebGL 2 the plate keeps its plain dark ground.
+// The object on the plate: a polished silver armillary, built as a working gimbal. A fixed meridian holds the
+// outer ring on pins at its poles; that ring holds the middle ring on pins at its sides, and the middle ring holds
+// the inner ring, which carries an axle through a black lacquer core. Each ring is engraved with a scale. It is
+// ray-marched on the GPU under a drawn studio light and drawn into the space the stylesheet leaves for it
+// (.object-slot). On first view the rings swing open from one plane; after that they turn slowly, lean toward the
+// pointer and spin faster while the page scrolls. It stops off screen and in hidden tabs, has a pause switch
+// (remembered), and holds still, already open, under reduced motion. Without WebGL 2 the plate keeps its plain ground.
 (() => {
   const plate = document.querySelector('.plate');
   const canvas = document.getElementById('object');
@@ -25,119 +28,162 @@ in vec2 p;
 void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
   const fragment = `#version 300 es
 precision highp float;
-uniform vec2 res;       // drawing buffer, in pixels
-uniform vec3 slot;      // centre of the object's space (pixels from the lower left) and its radius
-uniform vec2 lean;
-uniform float time;
+uniform vec3 slot;      // centre of the object's space (buffer pixels from the lower left) and its radius
+uniform vec2 lean;      // the turn toward the pointer
+uniform vec3 gimbal;    // the outer, middle and inner rings' angles
+uniform vec3 ground;    // the plate's colour, read from the stylesheet
+uniform float fine;     // samples per pixel along each side: 1, or 2 on screens of ordinary density
 out vec4 color;
-const vec3 GROUND = vec3(0.027, 0.035, 0.055);
+
+// radius, and half the thickness and half the width, of the meridian and the three moving rings
+const float RM = 1.6, RA = 1.36, RB = 1.12, RC = 0.88;
+const vec2 HM = vec2(0.017, 0.05), HA = vec2(0.02, 0.072), HB = vec2(0.02, 0.066), HC = vec2(0.018, 0.058);
+const float EDGE = 0.011;   // the rounding of every ring's edges, wider than a pixel so highlights stay smooth
+mat3 TM, TA, TB, TC;        // from the world into each ring's own frame
 
 mat3 rotX(float a) { float c = cos(a), s = sin(a); return mat3(1.0, 0.0, 0.0, 0.0, c, s, 0.0, -s, c); }
 mat3 rotY(float a) { float c = cos(a), s = sin(a); return mat3(c, 0.0, -s, 0.0, 1.0, 0.0, s, 0.0, c); }
 mat3 rotZ(float a) { float c = cos(a), s = sin(a); return mat3(c, s, 0.0, -s, c, 0.0, 0.0, 0.0, 1.0); }
 
-// a flat band bent into a ring of radius R in the xz plane: a rounded rectangle swept around the circle
-float band(vec3 p, float R, vec2 hs) {
-  vec2 q = vec2(length(p.xz) - R, p.y);
-  return length(max(abs(q) - hs, 0.0)) + min(max(abs(q).x - hs.x, abs(q).y - hs.y), 0.0) - 0.008;
+// a flat band bent into a ring of radius R in its own xy plane
+float ring(vec3 p, float R, vec2 h) {
+  vec2 d = abs(vec2(length(p.xy) - R, p.z)) - h + EDGE;
+  return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - EDGE;
+}
+// a pair of pins along the y axis, joining radius a to radius b on both sides of the centre
+float pins(vec3 p, float a, float b, float r) {
+  vec3 q = vec3(p.x, abs(p.y) - 0.5 * (a + b), p.z);
+  vec2 d = abs(vec2(length(q.xz), q.y)) - vec2(r, 0.5 * (b - a));
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0));
 }
 
-// the scene: returns the distance, and in m which material was hit (0 metal, 1 the signal core)
+// the scene: the distance to the nearest surface, and in m what it is (0-3 the rings, 4 the pins, 5 the core)
 float scene(vec3 p, out float m) {
-  m = 0.0;
-  float t = time;
-  // armillary: three nested bands, each turning on its own axis, inside a fixed meridian, around a small core
-  float d = band(rotX(0.35 + t * 0.13) * rotZ(0.6) * p, 1.42, vec2(0.022, 0.075));
-  d = min(d, band(rotZ(1.1 + t * 0.1) * rotX(1.3) * p, 1.17, vec2(0.022, 0.07)));
-  d = min(d, band(rotX(-0.9 - t * 0.17) * rotY(t * 0.06) * p, 0.93, vec2(0.022, 0.065)));
-  d = min(d, band(rotZ(-0.4) * rotX(1.5708) * p, 1.62, vec2(0.018, 0.04)));
-  float core = length(p) - 0.3;
-  if (core < d) { m = 1.0; return core; }
+  vec3 pa = TA * p, pb = TB * p, pc = TC * p;
+  float d = ring(TM * p, RM, HM); m = 0.0;
+  float e = ring(pa, RA, HA); if (e < d) { d = e; m = 1.0; }
+  e = ring(pb, RB, HB); if (e < d) { d = e; m = 2.0; }
+  e = ring(pc, RC, HC); if (e < d) { d = e; m = 3.0; }
+  e = min(min(pins(pa, RA, RM, 0.03), pins(pa.yxz, RB, RA, 0.028)), min(pins(pb, RC, RB, 0.026), pins(pc.yxz, 0.0, RC, 0.012)));
+  if (e < d) { d = e; m = 4.0; }
+  e = length(p) - 0.24; if (e < d) { d = e; m = 5.0; }
   return d;
 }
 float scene(vec3 p) { float m; return scene(p, m); }
 
 vec3 normalAt(vec3 p) {
-  const vec2 k = vec2(1.0, -1.0) * 0.0008;
+  const vec2 k = vec2(1.0, -1.0) * 0.0006;
   return normalize(k.xyy * scene(p + k.xyy) + k.yyx * scene(p + k.yyx) + k.yxy * scene(p + k.yxy) + k.xxx * scene(p + k.xxx));
 }
 
-// the studio, as the metal sees it: a dark room with a large softbox above and to the left, a tall strip light
-// on the right, a thin rim light behind on the left, and a faint horizon where the floor meets the dark
+// the scale cut into each ring's outer face: a line every 5 degrees across the upper part of the band, a longer
+// one every 30, and a groove running round it; returns how much of this point is cut (0 to 1)
+float scale(vec3 p, float m, float px) {
+  vec3 l; float R; vec2 h;
+  if (m < 0.5) { l = TM * p; R = RM; h = HM; }
+  else if (m < 1.5) { l = TA * p; R = RA; h = HA; }
+  else if (m < 2.5) { l = TB * p; R = RB; h = HB; }
+  else { l = TC * p; R = RC; h = HC; }
+  if (length(l.xy) < R + h.x * 0.5) return 0.0;
+  float s = atan(l.y, l.x) * R, z = l.z / h.y;
+  float s5 = 6.2831853 * R / 72.0, s30 = s5 * 6.0;
+  float f5 = abs(mod(s + 0.5 * s5, s5) - 0.5 * s5), f30 = abs(mod(s + 0.5 * s30, s30) - 0.5 * s30);
+  float w = 0.0035, a = px + 0.0008, zf = px / h.y + 0.02;
+  float tick = (1.0 - smoothstep(w - a, w + a, f5)) * smoothstep(0.15 - zf, 0.15 + zf, z);
+  tick = max(tick, (1.0 - smoothstep(w * 1.5 - a, w * 1.5 + a, f30)) * smoothstep(-0.45 - zf, -0.45 + zf, z));
+  float groove = 1.0 - smoothstep(0.004 - a, 0.004 + a, abs(z + 0.62) * h.y);
+  return max(tick, groove) * smoothstep(0.98, 0.8, abs(z));
+}
+
+// the studio, as the metal sees it: a dark room with a broad softbox overhead, a key light above left, a tall strip
+// on the right, two rim strips behind, a low fill card by the camera and a bright horizon where the floor meets the dark
 float panel(vec2 at, vec2 centre, vec2 size) {
   vec2 q = abs(at - centre) / size;
-  return smoothstep(1.0, 0.75, q.x) * smoothstep(1.0, 0.8, q.y);
+  return smoothstep(1.0, 0.7, q.x) * smoothstep(1.0, 0.72, q.y);
 }
 vec3 studio(vec3 d) {
   vec2 at = vec2(atan(d.x, d.z), asin(clamp(d.y, -1.0, 1.0)));
-  // the room: a soft glow overhead, a dim grey floor, and a bright band where the two meet
-  vec3 c = vec3(0.012, 0.014, 0.019) + vec3(0.05, 0.055, 0.065) * smoothstep(0.05, -0.6, at.y);
-  c += vec3(0.42, 0.45, 0.52) * smoothstep(0.3, 1.3, at.y);
-  c += vec3(0.38, 0.41, 0.48) * exp(-abs(at.y + 0.03) * 11.0);
-  // the lights: a large softbox above left, a strip on the right, a rim behind left, a broad fill behind the camera
-  c += vec3(1.0, 0.98, 0.95) * 2.4 * panel(at, vec2(-0.8, 0.62), vec2(0.85, 0.42)) * (0.45 + 0.55 * smoothstep(0.2, 1.0, at.y));
-  c += vec3(0.8, 0.87, 1.0) * 2.2 * panel(at, vec2(1.3, 0.15), vec2(0.11, 0.7));
-  c += vec3(0.92, 0.95, 1.0) * 1.6 * panel(at, vec2(-2.3, 0.1), vec2(0.09, 0.6));
-  c += vec3(0.55, 0.6, 0.7) * 0.32 * panel(at, vec2(0.15, 0.1), vec2(0.9, 0.55));
-  c += vec3(0.6, 0.65, 0.75) * 0.7 * panel(at, vec2(2.55, 0.5), vec2(0.4, 0.22));
+  // the room takes the plate's colour, so the metal carries it
+  vec3 c = mix(ground * 1.5 + 0.02, ground * 0.5 + 0.006, smoothstep(-0.05, 0.45, at.y));
+  c += (ground * 0.6 + 0.04) * smoothstep(-0.1, -0.9, at.y);
+  c += vec3(0.5, 0.53, 0.6) * exp(-abs(at.y + 0.02) * 13.0);
+  c += vec3(1.0, 0.99, 0.97) * 2.6 * panel(at, vec2(-0.3, 1.15), vec2(1.5, 0.38));
+  c += vec3(1.0, 0.98, 0.95) * 3.0 * panel(at, vec2(-0.95, 0.42), vec2(0.36, 0.3));
+  c += vec3(0.86, 0.91, 1.0) * 2.6 * panel(at, vec2(1.2, 0.12), vec2(0.075, 0.78));
+  c += vec3(0.92, 0.95, 1.0) * 2.0 * panel(at, vec2(2.55, 0.25), vec2(0.1, 0.6));
+  c += vec3(0.92, 0.95, 1.0) * 1.7 * panel(at, vec2(-2.45, 0.05), vec2(0.09, 0.55));
+  c += vec3(0.55, 0.6, 0.68) * 0.5 * panel(at, vec2(0.25, -0.05), vec2(0.75, 0.32));
   return c;
 }
 
-void main() {
-  vec2 frag = gl_FragCoord.xy;
+vec3 shade(vec2 frag) {
   vec2 uv = (frag - slot.xy) / slot.z;
-  vec3 bg = GROUND * (1.0 + 0.5 * exp(-dot(uv, uv) * 0.9));   // a faint pool of light behind the object
-  vec3 ro = vec3(0.0, 0.0, 4.6);
-  vec3 rd = normalize(vec3(uv * 0.4, -1.0));
+  vec3 bg = ground * (1.0 + 0.22 * exp(-dot(uv, uv) * 0.9));   // a faint pool of light behind the object
+  vec3 ro = vec3(0.0, 0.0, 4.6), rd = normalize(vec3(uv * 0.4, -1.0));
   mat3 turn = rotY(lean.x * 0.6) * rotX(-lean.y * 0.4);
   ro = turn * ro; rd = turn * rd;
-  // skip the march for rays that miss the object's bounding sphere
-  float b = dot(ro, rd), c = dot(ro, ro) - 1.9 * 1.9, disc = b * b - c;
-  vec3 col = bg;
-  if (disc > 0.0) {
-    // march, remembering where the ray passed closest to the surface (in pixels), so edges can be smoothed
-    float pix = 0.4 / slot.z;
-    float t = max(0.0, -b - sqrt(disc)), far = -b + sqrt(disc), m = 0.0;
-    float near = 1e9, nearT = t;
-    for (int i = 0; i < 120; i++) {
-      float d = scene(ro + rd * t, m);
-      float a = d / (t * pix);
-      if (a < near) { near = a; nearT = t; }
-      if (a < 0.02) break;
-      t += d * 0.85;
-      if (t > far) break;
-    }
-    float cover = clamp(1.0 - near, 0.0, 1.0);
-    if (cover > 0.0) {
-      t = nearT;
-      vec3 p = ro + rd * t;
-      scene(p, m);
-      vec3 n = normalAt(p), v = -rd, r = reflect(rd, n);
-      float nv = clamp(dot(n, v), 0.0, 1.0);
-      float ao = clamp(scene(p + n * 0.08) / 0.08, 0.35, 1.0);
-      vec3 key = normalize(vec3(-0.55, 0.75, 0.45));
-      vec3 lit;
-      // a little diffuse light so faces that reflect only the dark room still show their form
-      vec3 fill = vec3(0.018, 0.021, 0.028) * (0.6 + 0.4 * n.y) + vec3(0.05, 0.05, 0.048) * clamp(dot(n, key), 0.0, 1.0);
-      if (m > 0.5) {
-        // the core: black lacquer, dark except for the studio's reflections
-        float fres = 0.05 + 0.95 * pow(1.0 - nv, 5.0);
-        lit = fill * ao * 0.6 + studio(r) * fres;
-      } else {
-        // polished silver: the studio reflected, a little darker head-on than at the edges
-        vec3 f0 = vec3(0.86, 0.88, 0.92);
-        vec3 fres = f0 + (1.0 - f0) * pow(1.0 - nv, 5.0);
-        lit = (studio(r) * fres + fill) * ao;
-      }
-      lit = 1.0 - exp(-lit * 1.35);   // a gentle tone curve so the highlights roll off
-      col = mix(bg, lit, cover);
-    }
+  float b = dot(ro, rd), c = dot(ro, ro) - 1.7 * 1.7, disc = b * b - c;
+  if (disc <= 0.0) return bg;
+  // march, remembering where the ray passed closest to the surface (in pixels), so edges can be smoothed
+  float pix = 0.4 / (slot.z * fine);
+  float t = max(0.0, -b - sqrt(disc)), far = -b + sqrt(disc), m = 0.0, near = 1e9, nearT = t;
+  for (int i = 0; i < 140; i++) {
+    float d = scene(ro + rd * t, m);
+    float a = d / (t * pix);
+    if (a < near) { near = a; nearT = t; }
+    if (a < 0.05) break;
+    t += d * 0.9;
+    if (t > far) break;
   }
-  col += (fract(sin(dot(frag, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
+  float cover = clamp(1.0 - near, 0.0, 1.0);
+  if (cover <= 0.0) return bg;
+  t = nearT;
+  vec3 p = ro + rd * t;
+  scene(p, m);
+  vec3 n = normalAt(p), v = -rd, r = reflect(rd, n);
+  float nv = clamp(dot(n, v), 0.0, 1.0);
+  float ao = clamp(scene(p + n * 0.09) / 0.09, 0.3, 1.0);
+  vec3 key = normalize(vec3(-0.55, 0.75, 0.45));
+  vec3 fill = (ground * 0.45 + 0.012) * (0.6 + 0.4 * n.y) + vec3(0.06, 0.06, 0.058) * clamp(dot(n, key), 0.0, 1.0);
+  vec3 lit;
+  if (m > 4.5) {
+    // the core: black lacquer, dark except for the studio's reflections
+    float fres = 0.04 + 0.96 * pow(1.0 - nv, 5.0);
+    lit = fill * ao * 0.5 + studio(r) * fres;
+  } else {
+    // polished silver: the studio reflected, the engraved lines dark
+    vec3 f0 = vec3(0.9, 0.91, 0.93);
+    vec3 fres = f0 + (1.0 - f0) * pow(1.0 - nv, 5.0);
+    float cut = m < 3.5 ? scale(p, m, t * pix) : 0.0;
+    lit = (studio(r) * fres * (1.0 - 0.85 * cut) + fill) * ao;
+  }
+  lit *= mix(1.0, 0.55, smoothstep(3.6, 6.0, t));   // the far side of the instrument a little darker
+  lit = 1.0 - exp(-lit * 1.3);                       // a gentle tone curve so the highlights roll off
+  return mix(bg, lit, cover);
+}
+
+void main() {
+  mat3 tilt = rotX(0.3) * rotZ(-0.41);   // the polar axis leans 23.4 degrees, the instrument tipped toward the viewer
+  TM = rotY(0.95) * tilt;
+  TA = rotY(gimbal.x) * tilt;
+  TB = rotX(gimbal.y) * TA;
+  TC = rotY(gimbal.z) * TB;
+  vec3 col = vec3(0.0);
+  int n = int(fine);
+  for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
+    if (i >= n || j >= n) continue;
+    col += shade(gl_FragCoord.xy + (vec2(float(i), float(j)) + 0.5) / fine - 0.5);
+  }
+  col /= fine * fine;
+  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 300.0;
   color = vec4(col, 1.0);
 }`;
 
-  const compile = (type, src) => { const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null; };
+  const compile = (type, src) => {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return sh;
+    console.warn(gl.getShaderInfoLog(sh)); return null;
+  };
   const vs = compile(gl.VERTEX_SHADER, vertex), fs = compile(gl.FRAGMENT_SHADER, fragment);
   if (!vs || !fs) return;
   const prog = gl.createProgram();
@@ -148,54 +194,71 @@ void main() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one triangle covers the plate
   const at = gl.getAttribLocation(prog, 'p');
   gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['res', 'slot', 'lean', 'time'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['slot', 'lean', 'gimbal', 'ground', 'fine'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
-  // drawn as near the screen's own pixel density as a pixel budget allows, stepped down twice at most on a
-  // device whose frames run long (typical gap over 90 frames past 24ms)
-  const BUDGET = 3.6e6;
-  let quality = 1, scale = 1;
+  // drawn at the screen's own pixel density, with four samples a pixel on screens of ordinary density; a device whose
+  // frames run long (typical gap over 90 frames past 24ms) draws every other frame first, and only then fewer pixels
+  let fine = 1, quality = 1, every = 1, steps = 0;
   const size = () => {
-    const area = Math.max(1, canvas.clientWidth * canvas.clientHeight);
-    scale = Math.max(0.5, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(BUDGET / area)) * quality);
+    const dpr = window.devicePixelRatio || 1;
+    fine = dpr < 1.5 && quality === 1 ? 2 : 1;
+    const scale = Math.max(0.75, Math.min(dpr, 2)) * quality;
     const w = Math.max(1, Math.round(canvas.clientWidth * scale)), h = Math.max(1, Math.round(canvas.clientHeight * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
-    gl.uniform2f(u.res, w, h);
+    const m = getComputedStyle(plate).backgroundColor.match(/[\d.]+/g) || [7, 9, 14];
+    gl.uniform3f(u.ground, m[0] / 255, m[1] / 255, m[2] / 255);
+    gl.uniform1f(u.fine, fine);
     const box = canvas.getBoundingClientRect(), s = slot.getBoundingClientRect();
     const cx = (s.left + s.width / 2 - box.left) * (w / box.width), cy = h - (s.top + s.height / 2 - box.top) * (h / box.height);
     gl.uniform3f(u.slot, cx, cy, Math.min(s.width, s.height) / 2 * (w / box.width));
   };
   const gaps = [];
-  let last = 0, steps = 0;
+  let last = 0, tick = 0;
   const pace = (now) => {
-    if (steps < 2 && last && now - last < 200) {
+    if (steps < 3 && last && now - last < 200) {
       gaps.push(now - last);
       if (gaps.length === 90) {
         gaps.sort((a, b) => a - b);
-        if (gaps[45] > 24) { quality *= 0.75; steps++; size(); } else steps = 2;
+        if (gaps[45] > 24) { if (every === 1) every = 2; else { quality *= 0.75; size(); } steps++; } else steps = 3;
         gaps.length = 0;
       }
     }
-    last = now;
   };
 
+  // the rings' angles: folded into the meridian's plane at first, then each turning or rocking on its own pins
   const lean = { x: 0, y: 0 };
-  let clock = 12;   // open partway into the turn rather than at its zero
-  const draw = () => { gl.uniform2f(u.lean, lean.x, lean.y); gl.uniform1f(u.time, clock); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  const frame = (now) => {
-    if (last && now - last < 200) clock += (now - last) / 1000;
-    pace(now);
-    lean.x += (pointer.x - lean.x) * 0.05; lean.y += (pointer.y - lean.y) * 0.05;
-    draw();
+  let clock = 0, open = 0, boost = 0;
+  const ease = (x) => x * x * (3 - 2 * x);
+  const angles = () => {
+    const e = ease(open), t = clock;
+    return [0.95 + e * (1.3 + 0.17 * t), e * (1.05 + 0.62 * Math.sin(0.21 * t)), e * (0.95 + 0.31 * t)];
   };
+  const draw = () => { gl.uniform2f(u.lean, lean.x, lean.y); gl.uniform3f(u.gimbal, ...angles()); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const frame = (now) => {
+    const dt = last && now - last < 200 ? (now - last) / 1000 : 0;
+    pace(now); last = now;
+    open = Math.min(1, open + dt / 2.8);
+    clock += dt * (1 + boost); boost *= Math.exp(-dt * 2.2);
+    lean.x += (pointer.x - lean.x) * 0.05; lean.y += (pointer.y - lean.y) * 0.05;
+    if (++tick % every === 0) draw();
+  };
+
+  let paused = false;
+  try { paused = localStorage.getItem('motion') === 'paused'; } catch {}
+  if (calm || paused) { open = 1; clock = 12; }
   size(); draw();
   canvas.classList.add('is-live');
   new ResizeObserver(() => { size(); draw(); }).observe(plate);
   if (document.fonts) document.fonts.ready.then(() => { size(); draw(); });
   if (calm) return;
 
+  // scrolling spins the rings a little faster for a moment
+  let lastY = scrollY;
+  addEventListener('scroll', () => { boost = Math.min(5, boost + Math.abs(scrollY - lastY) * 0.012); lastY = scrollY; }, { passive: true });
+
   // the loop runs only while the plate is on screen, the tab is visible and the visitor hasn't paused it
-  let raf = 0, visible = true, paused = false;
+  let raf = 0, visible = true;
   const loop = (now) => { frame(now); raf = requestAnimationFrame(loop); };
   const run = () => { cancelAnimationFrame(raf); last = 0; if (visible && !paused && !document.hidden) raf = requestAnimationFrame(loop); };
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(canvas);
@@ -207,10 +270,8 @@ void main() {
     try { localStorage.setItem('motion', paused ? 'paused' : 'on'); } catch {}
     run();
   };
-  let saved = null;
-  try { saved = localStorage.getItem('motion'); } catch {}
-  set(saved === 'paused');
-  if (toggle) { toggle.hidden = false; toggle.addEventListener('click', () => set(!paused)); }
+  set(paused);
+  if (toggle) { toggle.hidden = false; toggle.addEventListener('click', () => { if (!paused) open = 1; set(!paused); }); }
 })();
 
 // Figure 1: the readout above the chart shows the overall rates; moving along the chart, or the arrow keys, shows one year's
@@ -243,11 +304,51 @@ void main() {
     }
     if (i >= 0) guide.style.setProperty('--x', `${(i / (n - 1)) * 100}%`);
   };
+  // the first time the figure is mostly in view, the lines draw from 2011 to 2025 with a dot riding each line's tip
+  // and the readout counting through the years; then it settles back on the overall rates
+  const svg = plot.querySelector('svg'), ends = [...plot.querySelectorAll('.chart-end')];
+  const endAt = ends.map((e) => parseFloat(e.style.getPropertyValue('--x')) / 100 * (n - 1));
+  let drawing = 0, settle = 0;
+  const finish = () => {
+    if (!fig.classList.contains('is-drawing')) return;
+    cancelAnimationFrame(drawing); clearTimeout(settle);
+    fig.classList.remove('is-drawing'); svg.style.clipPath = ''; ends.forEach((e) => { e.style.opacity = ''; });
+    show(-1);
+  };
+  const tip = (f) => {
+    const i = Math.min(n - 2, Math.floor(f)), fr = f - i, y = Math.round(f);
+    when.textContent = String(data.start + y);
+    for (const k of keys) {
+      const s = data.series[k], a = s[i], b = s[i + 1];
+      vals[k].textContent = s[y] == null ? 'no data' : s[y].toFixed(3);
+      const v = a == null ? null : b == null ? (fr < 0.02 ? a : null) : a + (b - a) * fr;
+      dots[k].hidden = v == null;
+      if (v != null) { dots[k].style.setProperty('--x', `${(f / (n - 1)) * 100}%`); dots[k].style.setProperty('--y', `${(1 - v / data.ymax) * 100}%`); }
+    }
+    svg.style.clipPath = `inset(-12px ${100 - (f / (n - 1)) * 100}% -12px -12px)`;
+    ends.forEach((e, j) => { e.style.opacity = f >= endAt[j] - 0.01 ? '1' : '0'; });
+  };
+  if (!calm && 'IntersectionObserver' in window) {
+    fig.classList.add('is-drawing'); tip(0); show(-1); svg.style.clipPath = 'inset(-12px 100% -12px -12px)';
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), span = 2600;
+      const step = (now) => {
+        const x = Math.min(1, (now - t0) / span), e = x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+        tip(e * (n - 1));
+        if (x < 1) drawing = requestAnimationFrame(step); else settle = setTimeout(finish, 900);
+      };
+      drawing = requestAnimationFrame(step);
+    }, { threshold: 0.55 });
+    io.observe(plot);
+  }
   const year = (e) => { const r = plot.getBoundingClientRect(); return Math.max(0, Math.min(n - 1, Math.round(((e.clientX - r.left) / r.width) * (n - 1)))); };
-  plot.addEventListener('pointermove', (e) => { const i = year(e); if (i !== at) show(i); });
-  plot.addEventListener('pointerdown', (e) => show(year(e)));
+  plot.addEventListener('pointermove', (e) => { finish(); const i = year(e); if (i !== at) show(i); });
+  plot.addEventListener('pointerdown', (e) => { finish(); show(year(e)); });
   plot.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(-1); });
   plot.addEventListener('blur', () => show(-1));
+  plot.addEventListener('focus', finish);
   plot.addEventListener('keydown', (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (step) { e.preventDefault(); show(at < 0 ? (step > 0 ? 0 : n - 1) : Math.max(0, Math.min(n - 1, at + step))); }
