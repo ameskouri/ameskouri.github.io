@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261216r">
+  <link rel="stylesheet" href="styles.css?v=20261211a">
 </head>
 <body>
   <header class="plate" id="top">
@@ -57,7 +57,7 @@
         <article class="project" id="methods">
           <h3 class="project-title">Methods</h3>
           <div class="pair">
-            <p>Since 2025, I’ve designed system prompts that train commercial AI models, in context, to code large bodies of text for research, such as 19 million words of cable news transcripts. The prompts run as long as 50 pages and bring the models to about 99% accuracy on complex content analysis.</p>
+            <p>Since 2025, I’ve designed complex system prompts that let researchers answer questions about the world with commercial AI systems. I keep the designs lean so they scale to large datasets at low cost.</p>
             <p>I validate the models’ coding with adversarial inputs, reworded and reordered inputs, ablations that remove one part of the prompt at a time, accuracy comparisons across subgroups, calibration checks, and repeat runs.</p>
           </div>
         </article>
@@ -65,44 +65,77 @@
         <article class="project" id="dewitt">
           <h3 class="project-title">DeWitt Wallace Center for Media&nbsp;&amp;&nbsp;Democracy, Duke University</h3>
           <div class="pair">
-            <p>I trained GPT-5.5 to code 3,543 cable news transcripts from 2011 to 2025, about 19 million words, for explicit inter-journalism disparagement (EID). An EID is a negative on-air statement about a named news outlet or about the news media as a whole. I’m the lead author of the working paper, <a class="link" href="https://doi.org/10.2139/ssrn.7525940"><cite>Attacks from Within</cite></a>.</p>
+            <p>I trained GPT-5.5 to code about 19 million words in 3,543 cable news transcripts from 2011 to 2025 for explicit inter-journalism disparagement (EID). An EID is a negative on-air statement about a named news outlet or about the news media as a whole. I’m the lead author of the working paper, <a class="link" href="https://doi.org/10.2139/ssrn.7525940"><cite>Attacks from Within</cite></a>.</p>
             <p>Fox News averaged 0.415 EIDs per 1,000 words, nearly ten times CNN’s rate and more than four times MSNBC’s. I’m now investigating the <em>nature</em> of those attacks, including the rhetorical strategies and invocations each network relies on and whether the networks have distinct styles.</p>
           </div>
           <figure class="chart" id="eid">
-              <p class="chart-readout" aria-live="polite"><span class="ro-when">Overall, 2011–2025</span> <span class="ro-item is-fox">Fox News <b data-net="fox">0.415</b></span> <span class="ro-item is-msnbc">MSNBC <b data-net="msnbc">0.098</b></span> <span class="ro-item is-cnn">CNN <b data-net="cnn">0.043</b></span></p>
-              <div class="chart-frame">
-                <div class="chart-plot" tabindex="0" role="group" aria-label="Figure 1. Move along the chart, or use the arrow keys, to read each year’s rates.">
-                  <div class="chart-grid" aria-hidden="true"><span style="--y: 100%"><i>0</i></span><span style="--y: 69.231%"><i>0.2</i></span><span style="--y: 38.462%"><i>0.4</i></span><span style="--y: 7.692%"><i>0.6</i></span></div>
-                  <svg viewBox="0 0 140 65" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                    <polyline class="line is-cnn" vector-effect="non-scaling-stroke" points="0,60.3 10,60.4 20,63.1 30,62.3 40,63.4 50,61.5 60,60.4 70,61.4 80,61.2 90,60.8 100,54.4 110,55.4 120,59.1 130,61.0 140,63.5"/>
-                    <polyline class="line is-msnbc" vector-effect="non-scaling-stroke" points="0,52.5 10,48.2 20,47.3 30,56.6 40,56.2 50,56.9 60,59.8 70,59.4 80,60.6 90,62.6 100,51.9 110,57.1 120,51.3"/>
-                    <polyline class="line is-fox" vector-effect="non-scaling-stroke" points="0,35.7 10,18.2 20,12.6 30,34.5 40,43.3 50,42.8 60,30.8 70,19.6 80,14.3 90,20.2 100,11.4 110,4.9 120,34.3 130,33.6 140,12.6"/>
-                  </svg>
-                  <span class="chart-end is-fox" style="--x: 100%; --y: 19.385%" aria-hidden="true">Fox News</span>
-                  <span class="chart-end is-msnbc" style="--x: 85.714%; --y: 78.923%" aria-hidden="true">MSNBC</span>
-                  <span class="chart-end is-cnn" style="--x: 100%; --y: 97.692%" aria-hidden="true">CNN</span>
-                </div>
-                <div class="chart-years" aria-hidden="true"><span style="--x: 0%">2011</span><span class="is-minor" style="--x: 14.286%">2013</span><span style="--x: 28.571%">2015</span><span class="is-minor" style="--x: 42.857%">2017</span><span style="--x: 57.143%">2019</span><span class="is-minor" style="--x: 71.429%">2021</span><span style="--x: 85.714%">2023</span><span class="is-minor" style="--x: 100%">2025</span></div>
+            <p class="chart-readout" aria-live="polite"><span class="ro-when">Overall, 2011–2025</span> <span class="ro-item is-fox">Fox News <b data-net="fox">0.415</b></span> <span class="ro-item is-msnbc">MSNBC <b data-net="msnbc">0.098</b></span> <span class="ro-item is-cnn">CNN <b data-net="cnn">0.043</b></span></p>
+            <div class="chart-frame">
+              <div class="chart-plot" tabindex="0" role="group" aria-label="Figure 1. Move along the chart, or use the arrow keys, to read each year’s rates.">
+                <div class="chart-grid" aria-hidden="true"><span style="--y: 100%"><i>0</i></span><span style="--y: 69.231%"><i>0.2</i></span><span style="--y: 38.462%"><i>0.4</i></span><span style="--y: 7.692%"><i>0.6</i></span></div>
+                <svg viewBox="0 0 140 65" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <polyline class="line is-cnn" vector-effect="non-scaling-stroke" points="0,60.3 10,60.4 20,63.1 30,62.3 40,63.4 50,61.5 60,60.4 70,61.4 80,61.2 90,60.8 100,54.4 110,55.4 120,59.1 130,61.0 140,63.5"/>
+                  <polyline class="line is-msnbc" vector-effect="non-scaling-stroke" points="0,52.5 10,48.2 20,47.3 30,56.6 40,56.2 50,56.9 60,59.8 70,59.4 80,60.6 90,62.6 100,51.9 110,57.1 120,51.3"/>
+                  <polyline class="line is-fox" vector-effect="non-scaling-stroke" points="0,35.7 10,18.2 20,12.6 30,34.5 40,43.3 50,42.8 60,30.8 70,19.6 80,14.3 90,20.2 100,11.4 110,4.9 120,34.3 130,33.6 140,12.6"/>
+                </svg>
+                <span class="chart-end is-fox" style="--x: 100%; --y: 19.385%" aria-hidden="true">Fox News</span>
+                <span class="chart-end is-msnbc" style="--x: 85.714%; --y: 78.923%" aria-hidden="true">MSNBC</span>
+                <span class="chart-end is-cnn" style="--x: 100%; --y: 97.692%" aria-hidden="true">CNN</span>
               </div>
-              <table class="sr-only"><caption>EID per 1,000 words by year</caption><thead><tr><th scope="col">Year</th><th scope="col">Fox News</th><th scope="col">MSNBC</th><th scope="col">CNN</th></tr></thead><tbody><tr><th scope="row">2011</th><td>0.293</td><td>0.125</td><td>0.047</td></tr><tr><th scope="row">2012</th><td>0.468</td><td>0.168</td><td>0.046</td></tr><tr><th scope="row">2013</th><td>0.524</td><td>0.177</td><td>0.019</td></tr><tr><th scope="row">2014</th><td>0.305</td><td>0.084</td><td>0.027</td></tr><tr><th scope="row">2015</th><td>0.217</td><td>0.088</td><td>0.016</td></tr><tr><th scope="row">2016</th><td>0.222</td><td>0.081</td><td>0.035</td></tr><tr><th scope="row">2017</th><td>0.342</td><td>0.052</td><td>0.046</td></tr><tr><th scope="row">2018</th><td>0.454</td><td>0.056</td><td>0.036</td></tr><tr><th scope="row">2019</th><td>0.507</td><td>0.044</td><td>0.038</td></tr><tr><th scope="row">2020</th><td>0.448</td><td>0.024</td><td>0.042</td></tr><tr><th scope="row">2021</th><td>0.536</td><td>0.131</td><td>0.106</td></tr><tr><th scope="row">2022</th><td>0.601</td><td>0.079</td><td>0.096</td></tr><tr><th scope="row">2023</th><td>0.307</td><td>0.137</td><td>0.059</td></tr><tr><th scope="row">2024</th><td>0.314</td><td>no data</td><td>0.040</td></tr><tr><th scope="row">2025</th><td>0.524</td><td>no data</td><td>0.015</td></tr></tbody></table>
-              <script type="application/json" class="chart-data">{"start":2011,"ymax":0.65,"overall":{"fox":0.415,"msnbc":0.098,"cnn":0.043},"series":{"fox":[0.293,0.468,0.524,0.305,0.217,0.222,0.342,0.454,0.507,0.448,0.536,0.601,0.307,0.314,0.524],"msnbc":[0.125,0.168,0.177,0.084,0.088,0.081,0.052,0.056,0.044,0.024,0.131,0.079,0.137],"cnn":[0.047,0.046,0.019,0.027,0.016,0.035,0.046,0.036,0.038,0.042,0.106,0.096,0.059,0.04,0.015]}}</script>
-              <figcaption class="caption"><span class="fig-no">Figure 1.</span> Explicit inter-journalism disparagement (EID) per 1,000 words of transcript, by year, with each network’s rate for 2011–2025 above the lines. MSNBC transcripts end in 2023.</figcaption>
+              <div class="chart-years" aria-hidden="true"><span style="--x: 0%">2011</span><span class="is-minor" style="--x: 14.286%">2013</span><span style="--x: 28.571%">2015</span><span class="is-minor" style="--x: 42.857%">2017</span><span style="--x: 57.143%">2019</span><span class="is-minor" style="--x: 71.429%">2021</span><span style="--x: 85.714%">2023</span><span class="is-minor" style="--x: 100%">2025</span></div>
+            </div>
+            <table class="sr-only"><caption>EID per 1,000 words by year</caption><thead><tr><th scope="col">Year</th><th scope="col">Fox News</th><th scope="col">MSNBC</th><th scope="col">CNN</th></tr></thead><tbody><tr><th scope="row">2011</th><td>0.293</td><td>0.125</td><td>0.047</td></tr><tr><th scope="row">2012</th><td>0.468</td><td>0.168</td><td>0.046</td></tr><tr><th scope="row">2013</th><td>0.524</td><td>0.177</td><td>0.019</td></tr><tr><th scope="row">2014</th><td>0.305</td><td>0.084</td><td>0.027</td></tr><tr><th scope="row">2015</th><td>0.217</td><td>0.088</td><td>0.016</td></tr><tr><th scope="row">2016</th><td>0.222</td><td>0.081</td><td>0.035</td></tr><tr><th scope="row">2017</th><td>0.342</td><td>0.052</td><td>0.046</td></tr><tr><th scope="row">2018</th><td>0.454</td><td>0.056</td><td>0.036</td></tr><tr><th scope="row">2019</th><td>0.507</td><td>0.044</td><td>0.038</td></tr><tr><th scope="row">2020</th><td>0.448</td><td>0.024</td><td>0.042</td></tr><tr><th scope="row">2021</th><td>0.536</td><td>0.131</td><td>0.106</td></tr><tr><th scope="row">2022</th><td>0.601</td><td>0.079</td><td>0.096</td></tr><tr><th scope="row">2023</th><td>0.307</td><td>0.137</td><td>0.059</td></tr><tr><th scope="row">2024</th><td>0.314</td><td>no data</td><td>0.040</td></tr><tr><th scope="row">2025</th><td>0.524</td><td>no data</td><td>0.015</td></tr></tbody></table>
+            <script type="application/json" class="chart-data">{"start":2011,"ymax":0.65,"overall":{"fox":0.415,"msnbc":0.098,"cnn":0.043},"series":{"fox":[0.293,0.468,0.524,0.305,0.217,0.222,0.342,0.454,0.507,0.448,0.536,0.601,0.307,0.314,0.524],"msnbc":[0.125,0.168,0.177,0.084,0.088,0.081,0.052,0.056,0.044,0.024,0.131,0.079,0.137],"cnn":[0.047,0.046,0.019,0.027,0.016,0.035,0.046,0.036,0.038,0.042,0.106,0.096,0.059,0.04,0.015]}}</script>
+            <figcaption class="caption"><span class="fig-no">Figure 1.</span> Explicit inter-journalism disparagement (EID) per 1,000 words of transcript, by year, with each network’s rate for 2011–2025 above the lines. MSNBC transcripts end in 2023.</figcaption>
             </figure>
         </article>
 
         <article class="project" id="harvard">
-        <h3 class="project-title">Local Politics Lab, Harvard University</h3>
-        <div class="prose">
-          <p>With the lab, I’m building a database of American city government that covers 14 variables for 3,981 cities over 53 years, 2,806,605 data points. I train and test the models that do the research.</p>
-        </div>
-      </article>
+          <h3 class="project-title">Local Politics Lab, Harvard University</h3>
+          <div class="pair">
+            <p>With the lab, I’m building a database of American local government that tracks 14 variables in 3,981 cities and townships for every year from 1974 to 2026. The variables include who runs each city, how its officials are elected, what they are paid and how long they may serve.</p>
+            <p>I design the system prompts for the AI models that build it. One model codes each value from an official source, such as a city charter, municipal code or state statute, and quotes the passage it relied on. A second model checks the value against that passage. A later review re-checked every coded value and changed fewer than 1 in 100.</p>
+          </div>
+          <div class="pair lpl-figs">
+            <figure class="dataset-fig">
+              <div class="dataset-wrap">
+                <canvas class="dataset" id="dataset" aria-hidden="true"></canvas>
+                <span class="dataset-label" style="--turn: 30deg" aria-hidden="true">3,981 cities and townships</span>
+                <span class="dataset-label" style="--turn: -30deg" aria-hidden="true">1974–2026</span>
+                <span class="dataset-label dataset-label-side" aria-hidden="true">14 variables</span>
+              </div>
+              <figcaption class="caption"><span class="fig-no">Figure 2.</span> All 2,806,605 data points in the database, one dot for each city, year and variable. The top layer, ranked-choice voting, is coded from 2011 on.</figcaption>
+            </figure>
+            <table class="coded">
+              <caption class="caption"><span class="fig-no">Table 1.</span> New York City’s coded values for 2025, with the main source for each. A 1 means yes, salaries are in thousands of dollars, and NA means no official source gave a value.</caption>
+              <thead>
+                <tr><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">Source</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Form of government</th><td>1 (mayor-council)</td><td>NYC Charter §§&nbsp;3–4</td></tr>
+                <tr><th scope="row">Party labels on council ballots</th><td>1</td><td>NY Election Law §&nbsp;7-104</td></tr>
+                <tr><th scope="row">Party labels on mayoral ballots</th><td>1</td><td>NY Election Law §&nbsp;7-104</td></tr>
+                <tr><th scope="row">Mayor elected directly</th><td>1</td><td>NYC Charter §&nbsp;4</td></tr>
+                <tr><th scope="row">Mayor heads the administration</th><td>1</td><td>NYC Charter §§&nbsp;3, 8</td></tr>
+                <tr><th scope="row">Mayor’s salary</th><td>258.75</td><td>Local Law 19 of 2016</td></tr>
+                <tr><th scope="row">Council member’s salary</th><td>148.5</td><td>Local Law 19 of 2016</td></tr>
+                <tr><th scope="row">Staff per council member</th><td>NA</td><td>None found</td></tr>
+                <tr><th scope="row">Residency rule for city employees</th><td>1</td><td>NY Public Officers Law §&nbsp;3</td></tr>
+                <tr><th scope="row">Term limit for mayor</th><td>1</td><td>NYC Charter §§&nbsp;1137–1138</td></tr>
+                <tr><th scope="row">Maximum consecutive terms</th><td>2</td><td>NYC Charter §&nbsp;1138</td></tr>
+                <tr><th scope="row">Mayor’s term in years</th><td>4</td><td>NYC Charter §&nbsp;4</td></tr>
+                <tr><th scope="row">Council elections</th><td>districts</td><td>NYC Charter §&nbsp;22</td></tr>
+                <tr><th scope="row">Ranked-choice voting</th><td>1</td><td>NYC Charter §&nbsp;1057-g</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
       </div>
     </section>
 
-    <div class="night">
-      <section class="section" id="social" aria-labelledby="social-title">
+    <section class="section" id="social" aria-labelledby="social-title">
       <h2 class="section-title" id="social-title">Social media</h2>
-      <div class="section-body social-body">
+      <div class="section-body">
         <p class="social-lead">I post sports videos to 109K followers as <a class="link" href="https://www.snapchat.com/@goats">@goats</a> on Snapchat.</p>
         <div class="social-row">
           <p class="social-more">On Instagram I also run <a class="link" href="https://www.instagram.com/baai/">@baai</a>, with 1.2M followers, and <a class="link" href="https://www.instagram.com/pawthical/">@pawthical</a>, with 140K.</p>
@@ -111,7 +144,7 @@
       </div>
     </section>
 
-      <section class="section" id="news" aria-labelledby="news-title">
+    <section class="section" id="news" aria-labelledby="news-title">
       <h2 class="section-title" id="news-title">In the news</h2>
       <div class="section-body">
         <ol class="news">
@@ -140,7 +173,7 @@
       </div>
     </section>
 
-      <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <h2 class="section-title" id="contact-title">Contact</h2>
       <div class="section-body">
         <ul class="contact-list">
@@ -149,9 +182,8 @@
         </ul>
       </div>
     </section>
-    </div>
   </main>
 
-  <script src="main.js?v=20261216q" defer></script>
+  <script src="main.js?v=20261211a" defer></script>
 </body>
 </html>

@@ -1,10 +1,4 @@
-/* Adam Meskouri. One graphite ground from top to bottom, no bands. The type is IBM Plex: Plex Sans for the name, labels, the
-   chart and the social section, Plex Serif for titles and writing. The first screen is the name on two lines in light
-   Plex Sans, the sentence naming the two research centres, the Duke and Harvard logos, and a polished silver
-   armillary, larger than the screen and cropped, turning behind the end of the name. The research reads like a journal
-   article: titles and writing in Plex Serif, in one or two columns, and Figure 1, the yearly EID rates, across the
-   full width. Social media is the one loud part, a large light statement in Plex Sans. A red marks measured data
-   (the Fox News line) and link hovers; it is Harvard crimson lifted to read on the dark ground. */
+/* adam meskouri: ameskouri.github.io */
 
 :root {
   --bg: #16181b;
@@ -13,19 +7,11 @@
   --rule: #2c3036;
   --surface: #202328;
   --cnn: #8a919b;
-  --signal: #ef4057;
-  --plate: var(--bg);
-  --plate-ink: var(--ink);
-  --plate-muted: var(--muted);
+  --signal: #ef4057;   /* measured data (Fox News) and link hovers only */
   color-scheme: dark;
 
   --font-text: "IBM Plex Serif", Georgia, serif;
-  --font-display: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-ui: var(--font-display);
-  --display-weight: 300;
-  --display-track: -0.045em;
-  --title-weight: 600;
-  --font-title: var(--font-text);
+  --font-ui: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
 
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
   --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
@@ -40,11 +26,10 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --t-press: 140ms;
   --t-hover: 180ms;
-  color-scheme: light;
 }
 @media (max-width: 899px) { :root { --step-display: 15vw; } }
 
-/* ---------- reset ---------- */
+/* Base */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; background: var(--bg); scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -58,95 +43,88 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; }
 p { text-wrap: pretty; }
+em, cite { font-style: italic; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; transition: text-decoration-color var(--t-hover) ease, color var(--t-hover) ease; }
 @media (hover: hover) and (pointer: fine) { .link:hover { text-decoration-color: var(--signal); text-decoration-thickness: 2px; } }
 .fig-no { font-family: var(--font-ui); font-weight: 600; }
 
-/* ---------- the plate: the name over a slow field of light, the affiliations at its foot ---------- */
+/* Header: name, intro, logos; the armillary (main.js) draws into .object-slot */
 .plate {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--gutter);
+  min-height: clamp(560px, 80svh, 780px);
   padding: 6px var(--margin) clamp(24px, 2.6vw, 36px);
-  background: var(--plate); color: var(--plate-ink);
+  background: var(--bg); color: var(--ink);
   font-family: var(--font-ui);
 }
-.stage { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; background: var(--plate); pointer-events: none; }
+.stage { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; background: var(--bg); pointer-events: none; }
+.object-slot { position: absolute; z-index: -1; top: 0; bottom: 0; left: 22%; right: -6%; pointer-events: none; }
 
 .nav { grid-column: 1 / -1; grid-row: 1; justify-self: start; margin-left: -0.02em; display: flex; flex-wrap: wrap; column-gap: clamp(18px, 2.2vw, 36px); font-size: var(--step-small); font-weight: 500; letter-spacing: 0.01em; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; text-underline-offset: 0.35em; }
 @media (hover: hover) and (pointer: fine) { .nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; } }
 
 .plate-text { grid-column: 1; grid-row: 2; align-self: start; padding-top: clamp(8px, 2svh, 24px); }
-.name { margin-left: -0.06em; font-family: var(--font-display); font-size: var(--step-display); font-weight: var(--display-weight); line-height: 0.9; letter-spacing: var(--display-track); white-space: nowrap; }
+.name { margin-left: -0.06em; font-family: var(--font-ui); font-size: var(--step-display); font-weight: 300; line-height: 0.9; letter-spacing: -0.045em; white-space: nowrap; }
 .name span { display: block; }
-/* the sentence names both research centres; 39% of the window wide, it stays left of the rings at every width */
-.intro { margin-top: clamp(20px, 3svh, 32px); max-width: min(100%, 39vw); font-family: var(--font-text); font-size: clamp(1.3125rem, 1rem + 0.9vw, 1.75rem); line-height: 1.3; }
-
-/* the right half of the plate, top to bottom, is the space the object is drawn into; the whole object fits inside it
-   (Adam: the rings cropped at the top and bottom of the plate looked cut off) */
-.plate { min-height: clamp(560px, 80svh, 780px); }
-.object-slot { position: absolute; z-index: -1; top: 0; bottom: 0; left: 22%; right: -6%; pointer-events: none; }
+.intro { margin-top: clamp(20px, 3svh, 32px); max-width: min(100%, 39vw); font-family: var(--font-text); font-size: clamp(1.3125rem, 1rem + 0.9vw, 1.75rem); line-height: 1.3; }   /* 39vw keeps it clear of the rings */
 
 .plate-foot { grid-column: 1 / -1; grid-row: 3; align-self: end; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: clamp(28px, 4svh, 44px); }
 .affils { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 20px clamp(28px, 3vw, 48px); }
-.affil { display: block; text-decoration: none; transition: transform var(--t-press) var(--ease-out), opacity var(--t-hover) ease; }
-.affil { color: var(--plate-ink); }
+.affil { display: block; color: var(--ink); text-decoration: none; transition: transform var(--t-press) var(--ease-out), opacity var(--t-hover) ease; }
+.affil:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) { .affils:hover .affil:not(:hover) { opacity: 0.6; } }
 .uni-logo { display: block; width: auto; height: clamp(46px, 4.4vw, 62px); }
 .uni-harvard { height: clamp(50px, 4.8vw, 68px); }
-/* Duke's emblem beside its wordmark, to match Harvard's shield beside its own */
 .uni-pair { display: flex; align-items: center; gap: clamp(10px, 0.9vw, 14px); }
 .uni-seal { width: auto; height: clamp(50px, 4.8vw, 68px); }
 .uni-duke { height: clamp(34px, 3.2vw, 45px); }
-.affil:active { transform: scale(0.98); }
-@media (hover: hover) and (pointer: fine) { .affils:hover .affil:not(:hover) { opacity: 0.6; } }
-/* the rings stop when clicked; this button does the same for keyboards and screen readers, and shows only on focus */
+
+/* Clicking the rings pauses them; the button does the same from the keyboard and is visible only on focus */
 .plate.on-rings { cursor: pointer; }
-.motion-toggle { min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font-ui); font-size: var(--step-small); color: var(--plate-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
+.motion-toggle { min-height: 44px; padding: 0; border: 0; background: none; font-family: var(--font-ui); font-size: var(--step-small); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; cursor: pointer; }
 .motion-toggle:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 899px) {
-  .plate { display: flex; flex-direction: column; }
+  .plate { display: flex; flex-direction: column; min-height: 0; }
   .nav { align-self: flex-start; }
   .plate-text { padding-top: 4px; }
   .plate-foot { align-self: stretch; }
   .intro { margin-top: 18px; max-width: 34ch; }
-  .plate { min-height: 0; }
   .object-slot { position: relative; inset: auto; z-index: auto; min-height: min(92vw, 44svh); margin: 8px 0 -24px; }
 }
 
-/* ---------- the paper: each section's title across the top, its writing in one or two columns under it ---------- */
-main { padding: 0 var(--margin); }
+/* Sections: 12-column grid, title across the top */
+main { padding: 0 var(--margin) clamp(48px, 5vw, 72px); }
 .section { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-top: var(--section); }
-.section-title { grid-column: 1 / -1; margin-bottom: clamp(20px, 2.2vw, 34px); font-family: var(--font-title); font-size: var(--step-title); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
+.section-title { grid-column: 1 / -1; margin-bottom: clamp(20px, 2.2vw, 34px); font-family: var(--font-text); font-size: var(--step-title); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; }
 .section-body { grid-column: 1 / -1; }
+.section-body p { text-wrap: wrap; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
 .lead { font-size: var(--step-lead); line-height: 1.42; }
-.section-body p { text-wrap: wrap; }
-em, cite { font-style: italic; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* background: the paragraph beside the headshot, then three linked lines, each with a small live figure from its own data */
+/* Background: paragraph and three linked lines beside a 4:5 portrait */
 #background { grid-template-rows: auto auto 1fr; }
 #background .section-title, #background .section-body { grid-column: 1 / span 8; }
-/* a head-and-shoulders portrait at 4:5, never squeezed to the height of the text beside it */
 #background .portrait { grid-column: 10 / -1; grid-row: 1 / span 3; justify-self: end; width: calc(100% + 20px); max-width: 320px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; background: var(--surface); }
-/* the lines sit under the paragraph and end level with the photo; below 1200px the paragraph is already as tall as the photo, so they run full width beneath both */
-.outputs { grid-column: 1 / span 8; grid-row: 3; align-self: end; display: grid; row-gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.outputs { grid-column: 1 / span 8; grid-row: 3; align-self: end; display: grid; row-gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }   /* bottom edge level with the portrait */
 .outputs li { display: grid; grid-template-columns: clamp(96px, 8.5vw, 128px) minmax(0, 1fr); column-gap: clamp(18px, 1.8vw, 28px); align-items: center; }
 .outputs .fig { display: block; width: 100%; height: clamp(28px, 2.4vw, 38px); }
 .outputs p { margin: 0; font-size: var(--step-body); line-height: 1.4; }
+/* 900-1199px: the paragraph is already as tall as the portrait, so the lines run full width below both */
 @media (min-width: 900px) and (max-width: 1199px) { .outputs { grid-column: 1 / -1; align-self: start; } #background .portrait { grid-row: 1 / span 2; } }
 
-/* research: Methods, then each project, each with its writing side by side and any figure across */
+/* Research */
 .project { margin-top: clamp(52px, 5.4vw, 88px); }
 .section-body > .project:first-child { margin-top: 0; }
-.project-title { margin-bottom: 16px; font-family: var(--font-title); font-size: var(--step-lead); font-weight: var(--title-weight); line-height: 1.2; letter-spacing: -0.005em; }
-.projects { margin-top: clamp(52px, 5.4vw, 88px); }
-.projects .project { margin-top: 0; }
+.project-title { margin-bottom: 16px; font-family: var(--font-text); font-size: var(--step-lead); font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; }
 .project p { max-width: 68ch; }
+.caption { margin-top: 16px; max-width: 46em; font-family: var(--font-text); font-size: var(--step-small); line-height: 1.45; color: var(--muted); }
+.caption .fig-no { color: var(--ink); }
 
-/* figure 1: EID per 1,000 words by year; the readout above shows the overall rates, or one year's under the pointer */
+/* Figure 1: EID per 1,000 words by year. The readout shows overall rates, or one year's under the pointer. */
 .chart { margin-top: clamp(36px, 3.6vw, 56px); font-family: var(--font-ui); }
 .is-fox { --c: var(--signal); }
 .is-msnbc { --c: var(--ink); }
@@ -165,48 +143,61 @@ em, cite { font-style: italic; }
 .chart-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .line.is-fox { stroke-width: 3.5; }
-.chart-end { position: absolute; left: calc(var(--x) + 12px); top: var(--y); transform: translateY(-50%); font-size: var(--step-small); font-weight: 600; color: var(--c); white-space: nowrap; pointer-events: none; }
+.chart-end { position: absolute; left: calc(var(--x) + 12px); top: var(--y); transform: translateY(-50%); font-size: var(--step-small); font-weight: 600; color: var(--c); white-space: nowrap; pointer-events: none; transition: opacity 300ms ease-out; }
 .chart-years { position: relative; height: 2.2em; margin-top: 10px; font-size: var(--step-small); color: var(--muted); font-variant-numeric: tabular-nums; }
 .chart-years span { position: absolute; top: 0; left: var(--x); transform: translateX(-50%); }
 .chart-guide { position: absolute; top: 0; bottom: 0; left: var(--x); width: 1px; background: var(--ink); opacity: 0.3; pointer-events: none; transition: left 160ms var(--ease-out); }
 .chart-dot { position: absolute; left: var(--x); top: var(--y); width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 2px solid var(--bg); border-radius: 50%; background: var(--c); pointer-events: none; transition: left 160ms var(--ease-out), top 160ms var(--ease-out); }
-.chart-end { transition: opacity 300ms ease-out; }
 .is-drawing .chart-dot, .is-drawing .chart-guide { transition: none; }
 @media (prefers-reduced-motion: reduce) { .chart-dot, .chart-guide, .chart-end { transition: none; } }
-.caption { margin-top: 16px; max-width: 46em; font-family: var(--font-text); font-size: var(--step-small); line-height: 1.45; color: var(--muted); }
-.caption .fig-no { color: var(--ink); }
 
-/* ---------- the closing plate: social media, the news and contact on the dark ground ---------- */
-.night { margin: 0 calc(-1 * var(--margin)); padding: 0 var(--margin) clamp(48px, 5vw, 72px); }
+/* Figure 2 and Table 1: the Harvard database, and one city-year of it */
+.lpl-figs { margin-top: clamp(36px, 3.6vw, 56px); }
+.dataset-wrap { position: relative; }
+.dataset { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.dataset-label { position: absolute; display: none; font-family: var(--font-ui); font-size: var(--step-small); line-height: 1.2; color: var(--muted); white-space: nowrap; transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); }
+.dataset-label-side { width: min-content; white-space: normal; transform: translate(0, -50%); }   /* starts at its dimension line */
+.dataset-wrap.is-drawn .dataset-label { display: block; }
 
-/* social media, the one loud section: two sentences in heavy Franklin, the main account first */
-.social-lead { font-family: var(--font-display); font-size: clamp(1.75rem, 1.1rem + 2.5vw, 3.5rem); font-weight: 300; line-height: 1.08; letter-spacing: -0.035em; }
-.social-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: clamp(24px, 2.6vw, 40px); }
-.social-more, .social-own { font-family: var(--font-display); font-size: var(--step-lead); font-weight: 400; line-height: 1.32; letter-spacing: -0.01em; }
-.social-own { color: var(--plate-muted); }
+.coded { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: clamp(0.875rem, 0.83rem + 0.15vw, 0.9375rem); line-height: 1.35; }
+.coded caption { margin: 0 0 14px; text-align: left; caption-side: top; }
+.coded th, .coded td { padding: 7px 16px 7px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; font-weight: 400; }
+.coded thead th { padding-top: 0; border-bottom-color: var(--muted); color: var(--muted); font-size: var(--step-small); font-weight: 500; }
+.coded td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.coded td:last-child, .coded thead th:last-child { padding-right: 0; }
+.coded td:last-child { color: var(--muted); font-size: var(--step-small); }
+@media (min-width: 600px) { .coded td:last-child { white-space: nowrap; } }
+@media (min-width: 900px) { .dataset-fig { position: sticky; top: 24px; } }
+@media (min-width: 900px) and (max-width: 1199px) { .lpl-figs { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* Social media: the one large statement */
+.social-lead { font-family: var(--font-ui); font-size: clamp(1.75rem, 1.1rem + 2.5vw, 3.5rem); font-weight: 300; line-height: 1.08; letter-spacing: -0.035em; }
 .social-lead .link { text-decoration-thickness: 0.05em; text-underline-offset: 0.12em; }
-.social-own .link { color: var(--plate-ink); }
+.social-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); margin-top: clamp(24px, 2.6vw, 40px); }
+.social-more, .social-own { font-family: var(--font-ui); font-size: var(--step-lead); font-weight: 400; line-height: 1.32; letter-spacing: -0.01em; }
+.social-own { color: var(--muted); }
+.social-own .link { color: var(--ink); }
 #social { padding-bottom: 16px; }
 
-/* in the news: two columns, newest first, each item the outlet and its headline */
+/* In the news: two columns, newest first */
 .news { columns: 2; column-gap: var(--gutter); }
 .news li { break-inside: avoid; padding-bottom: 24px; }
 .news-item { line-height: 1.45; }
 .news-item cite { margin-right: 0.4em; font-family: var(--font-ui); font-style: normal; font-weight: 600; }
 
-/* contact: the title, the address and LinkedIn on one line */
+/* Contact: title, address and LinkedIn on one line */
 #contact { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: clamp(24px, 3vw, 48px); }
 #contact .section-title { margin-bottom: 0; }
 .contact-list { display: flex; flex-wrap: wrap; gap: 4px clamp(24px, 3vw, 48px); font-size: var(--step-lead); line-height: 1.3; }
 .contact-list a { display: inline-block; padding-block: 6px; overflow-wrap: anywhere; }
 
-/* ---------- narrower screens: one column ---------- */
+/* One column below 900px */
 @media (max-width: 899px) {
   .section { display: block; }
   #background .portrait { justify-self: start; width: min(62%, 260px); margin-top: 28px; }
   .pair { display: block; }
   .pair > * + * { margin-top: 0.85em; }
-  .projects > .project + .project { margin-top: clamp(32px, 6vw, 44px); }
+  .lpl-figs > * + * { margin-top: 40px; }
   .news { columns: 1; }
   .social-row { display: block; }
   .social-own { margin-top: 0.6em; }

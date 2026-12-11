@@ -1,21 +1,16 @@
-// Adam Meskouri: the script behind the first screen's object, Figure 1 and the small figures beside the Background links. The page reads in full without it.
+// ameskouri.github.io: header armillary, Figures 1 and 2, and the Background line figures. The page works without it.
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// The pointer, as an offset from the middle of the window (-0.5 to 0.5 each way). The object turns toward it.
+// Pointer offset from the window centre, -0.5 to 0.5 on each axis.
 const pointer = { x: 0, y: 0 };
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = 0.5 - e.clientY / innerHeight; }, { passive: true });
 }
 
-// The object on the plate: a polished silver armillary, built as a working gimbal. A fixed meridian holds the
-// outer ring on pins at its poles; that ring holds the middle ring on pins at its sides, and the middle ring holds
-// the inner ring, which carries an axle through a black lacquer core. Each ring is engraved with a scale. It is
-// ray-marched on the GPU under a drawn studio light and drawn into the space the stylesheet leaves for it
-// (.object-slot). On first view the rings swing open from one plane; after that they turn slowly, lean toward the
-// pointer and spin faster while the page scrolls. It stops off screen and in hidden tabs, coasts to a stop when
-// clicked or tapped (or from a keyboard button that shows only on focus) for the rest of the visit, and holds still,
-// already open, under reduced motion. Without WebGL 2 the plate keeps its plain ground.
+// Header armillary: a meridian and three nested gimbal rings, ray-marched in a WebGL 2 fragment shader and centred
+// on .object-slot. Pauses off screen, in hidden tabs and on click (state kept in sessionStorage); drawn still under
+// reduced motion. No WebGL 2, no object.
 (() => {
   const plate = document.querySelector('.plate');
   const canvas = document.getElementById('object');
@@ -78,8 +73,7 @@ vec3 normalAt(vec3 p) {
   return normalize(k.xyy * scene(p + k.xyy) + k.yyx * scene(p + k.yyx) + k.yxy * scene(p + k.yxy) + k.xxx * scene(p + k.xxx));
 }
 
-// the scale cut into each ring's outer face: a line every 5 degrees across the upper part of the band, a longer
-// one every 30, and a groove running round it; returns how much of this point is cut (0 to 1)
+// engraved scale: ticks every 5 degrees, long ticks every 30, one groove; returns cut depth 0-1
 float scale(vec3 p, float m, float px) {
   vec3 l; float R; vec2 h;
   if (m < 0.5) { l = TM * p; R = RM; h = HM; }
@@ -97,15 +91,14 @@ float scale(vec3 p, float m, float px) {
   return max(tick, groove) * smoothstep(0.98, 0.8, abs(z));
 }
 
-// the studio, as the metal sees it: a dark room with a broad softbox overhead, a key light above left, a tall strip
-// on the right, two rim strips behind, a low fill card by the camera and a bright horizon where the floor meets the dark
+// environment light: overhead softbox, key upper left, strip right, two rims behind, low fill, horizon band
 float panel(vec2 at, vec2 centre, vec2 size) {
   vec2 q = abs(at - centre) / size;
   return smoothstep(1.0, 0.7, q.x) * smoothstep(1.0, 0.72, q.y);
 }
 vec3 studio(vec3 d) {
   vec2 at = vec2(atan(d.x, d.z), asin(clamp(d.y, -1.0, 1.0)));
-  // a neutral room, grey on a dark page and near black on a light one, so the rings always stand off the page
+  // room tone: grey on a dark page, near black on a light one
   float wall = mix(0.34, 0.012, light);
   vec3 c = vec3(mix(wall * 1.3, wall * 0.35, smoothstep(-0.05, 0.45, at.y)));
   c += vec3(wall * 0.8 + 0.02) * smoothstep(-0.1, -0.9, at.y);
@@ -121,7 +114,7 @@ vec3 studio(vec3 d) {
 
 vec3 shade(vec2 frag) {
   vec2 uv = (frag - slot.xy) / slot.z;
-  vec3 bg = ground;   // the page's own colour around the object: no glow behind it
+  vec3 bg = ground;   // page colour, no glow
   vec3 ro = vec3(0.0, 0.0, 4.6), rd = normalize(vec3(uv * 0.4, -1.0));
   mat3 turn = rotY(lean.x * 0.6) * rotX(-lean.y * 0.4);
   ro = turn * ro; rd = turn * rd;
@@ -199,8 +192,8 @@ void main() {
   gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
   const u = Object.fromEntries(['slot', 'lean', 'gimbal', 'ground', 'light', 'fine'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
-  // drawn at the screen's own pixel density, with four samples a pixel on screens of ordinary density; a device whose
-  // frames run long (typical gap over 90 frames past 24ms) draws every other frame first, and only then fewer pixels
+  // Native density, 2x2 supersampling below 1.5 dpr. If the median frame gap over 90 frames passes 24 ms, draw every
+  // other frame first, then lower the resolution.
   let fine = 1, quality = 1, every = 1, steps = 0;
   const size = () => {
     const dpr = window.devicePixelRatio || 1;
@@ -250,9 +243,8 @@ void main() {
     if (++tick % every === 0) draw();
   };
 
-  // stopped by the visitor earlier in this visit? (the old switch kept its state in localStorage; that is cleared)
   let paused = false;
-  try { localStorage.removeItem('motion'); paused = sessionStorage.getItem('motion') === 'stopped'; } catch {}
+  try { paused = sessionStorage.getItem('motion') === 'stopped'; } catch {}
   if (calm || paused) { open = 1; clock = 12; }
   let drive = paused ? 0 : 1, goal = drive;
   size(); draw();
@@ -265,7 +257,7 @@ void main() {
   let lastY = scrollY;
   addEventListener('scroll', () => { boost = Math.min(5, boost + Math.abs(scrollY - lastY) * 0.012); lastY = scrollY; }, { passive: true });
 
-  // the loop runs only while the plate is on screen and the tab is visible, and ends once a stop has coasted out
+  // runs only while visible; ends once a pause has coasted to a stop
   let raf = 0, visible = true;
   const still = () => goal === 0 && drive === 0 && open === 1;
   const loop = (now) => { frame(now); if (still()) { draw(); raf = 0; } else raf = requestAnimationFrame(loop); };
@@ -273,7 +265,7 @@ void main() {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; run(); }).observe(canvas);
   document.addEventListener('visibilitychange', run);
 
-  // clicking or tapping the rings stops them, and again starts them; the button is for keyboards and screen readers
+  // click or tap on the rings toggles motion; the button does the same from the keyboard
   const toggle = document.querySelector('.motion-toggle');
   const set = (stop) => {
     paused = stop; goal = stop ? 0 : 1;
@@ -293,7 +285,7 @@ void main() {
   plate.addEventListener('pointerleave', () => plate.classList.remove('on-rings'));
 })();
 
-// Figure 1: the readout above the chart shows the overall rates; moving along the chart, or the arrow keys, shows one year's
+// Figure 1: readout shows overall rates, or one year's under the pointer or arrow keys
 (() => {
   const fig = document.getElementById('eid');
   if (!fig) return;
@@ -323,8 +315,7 @@ void main() {
     }
     if (i >= 0) guide.style.setProperty('--x', `${(i / (n - 1)) * 100}%`);
   };
-  // the first time the figure is mostly in view, the lines draw from 2011 to 2025 with a dot riding each line's tip
-  // and the readout counting through the years; then it settles back on the overall rates
+  // first view: lines draw 2011-2025 with the readout following, then return to the overall rates
   const svg = plot.querySelector('svg'), ends = [...plot.querySelectorAll('.chart-end')];
   const endAt = ends.map((e) => parseFloat(e.style.getPropertyValue('--x')) / 100 * (n - 1));
   let drawing = 0, settle = 0;
@@ -376,11 +367,11 @@ void main() {
   });
 })();
 
-/* Small live figures beside the three Background links. Each canvas[data-fig] draws from its project's own data:
-   eid   = the yearly EID rates from Figure 1 (Fox red, MSNBC ink, CNN grey) drawing in, holding, clearing
-   db    = one city's record in the database, 53 years by 14 variables, filling to 95% (2,806,605 of 2,953,902 cells)
-   story = five Snapchat story frames playing in turn, each with its progress bar, a ball's arc passing through them
-   Runs only on screen, holds a finished frame under reduced motion. */
+// Background line figures, canvas[data-fig]:
+//   eid   Figure 1's yearly rates, drawing in and clearing
+//   db    one city's record, 53 years x 14 variables; ranked-choice voting is uncoded before 2011
+//   story five story frames with progress bars and a ball's arc across them
+// Animate only on screen; one finished frame under reduced motion.
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cs = getComputedStyle(document.documentElement);
@@ -421,7 +412,7 @@ void main() {
   const pass = (n) => {
     if (!passes.has(n)) {
       const r = rng(n * 7919 + 17), key = new Float32Array(N), gap = new Uint8Array(N);
-      for (let i = 0; i < N; i++) { key[i] = (Math.floor(i / ROWS) / COLS) * 0.75 + r() * 0.25; gap[i] = r() < 0.0499 ? 1 : 0; }
+      for (let i = 0; i < N; i++) { key[i] = (Math.floor(i / ROWS) / COLS) * 0.75 + r() * 0.25; gap[i] = i % ROWS === ROWS - 1 && Math.floor(i / ROWS) < 37 ? 1 : 0; }
       passes.set(n, { key, gap }); if (passes.size > 4) passes.delete(passes.keys().next().value);
     }
     return passes.get(n);
@@ -435,7 +426,7 @@ void main() {
     if (!g) ctx.fillRect(0, 0, w, h); else for (let i = 0; i < N; i++) cell(i);
     for (let i = 0; i < N; i++) {
       if (gap[i] || key[i] > fill) continue;
-      const age = (fill - key[i]) * 2.5;            /* seconds since this cell was written */
+      const age = (fill - key[i]) * 2.5;   // seconds since the cell filled
       const a = 0.4 + 0.55 * Math.max(0, 1 - age / 0.45);
       ctx.fillStyle = rgba(ink, a * fade); cell(i);
     }
@@ -453,7 +444,7 @@ void main() {
       const p = calm ? 1 : i < cur ? 1 : i === cur ? prog : 0;
       if (p > 0) { ctx.fillStyle = ink; ctx.fillRect(x + inset, inset, (fw - 2 * inset) * p, bar); }
     }
-    /* a shot's arc across the five frames, with the last few positions left behind as in a chronophotograph */
+    // ball arc across the frames, with a short trail
     const r = Math.max(1.4, fw * 0.085), lo = fh * 0.86, hi = fh * 0.3;
     const pos = (v) => [fw * 0.25 + v * (span - fw * 0.5), lo - (lo - hi) * 4 * v * (1 - v)];
     const trail = calm ? 11 : 7, step = calm ? 0.1 : 0.03;
@@ -481,4 +472,102 @@ void main() {
       document.addEventListener('visibilitychange', run);
     }
   }
+})();
+
+// Figure 2: one dot per data point. Cities x years on the floor, one layer per variable; the top layer,
+// ranked-choice voting, covers 2011-2026 only. Builds bottom-up the first time it is in view; still under reduced motion.
+(() => {
+  const canvas = document.getElementById('dataset');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d'), wrap = canvas.parentElement;
+  if (!ctx) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CITIES = 3981, YEARS = 53, VARS = 14, RCV_FROM = 37;   // year index 37 = 2011
+  const SIDE = 0.38, TALL = 0.26, TOP = 0.06, MID = 0.45;      // canvas widths
+  const COS = Math.cos(Math.PI / 6), SIN = 0.5;
+  const cs = getComputedStyle(document.documentElement);
+  const rgb = (name, fallback) => { const n = parseInt((cs.getPropertyValue(name).trim() || fallback).slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const TONES = [rgb('--ink', '#eceef1'), [96, 103, 113]];    // alternate layers
+  const RULE = cs.getPropertyValue('--muted').trim() || '#a0a6af';
+  // x = city, z = year, y = layer, each 0-1 -> canvas widths
+  const place = (x, z, y) => [MID + (x - z) * COS * SIDE, TOP + TALL + (x + z) * SIN * SIDE - y * TALL];
+  const EDGES = [   // label order in the HTML: cities, years, variables
+    { a: place(0, 1, 0), b: place(1, 1, 0), out: [-SIN, COS] },
+    { a: place(1, 1, 0), b: place(1, 0, 0), out: [SIN, COS] },
+    { a: place(1, 0, 0), b: place(1, 0, 1), out: [1, 0] },
+  ];
+  const LINE = 0.03, TICK = 0.008, LABEL = [0.062, 0.062, 0.048];
+  const labels = wrap.querySelectorAll('.dataset-label');
+  let job = 0, drawnAt = 0;
+
+  const draw = (animate) => {
+    const scale = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.round(canvas.clientWidth * scale), H = Math.round(canvas.clientHeight * scale);
+    if (!W || !H) return;
+    const run = ++job;
+    drawnAt = canvas.clientWidth;
+    canvas.width = W; canvas.height = H;
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    const octx = off.getContext('2d'), img = octx.createImageData(W, H), px = new Uint32Array(img.data.buffer);
+    const count = new Uint16Array(W * H);
+    // per-dot opacity set so one layer covers about 75% of its area at this canvas size
+    const area = 2 * COS * SIN * (SIDE * W) ** 2, mark = 1 - Math.pow(0.25, area / (CITIES * YEARS));
+    const cover = new Uint8Array(64);
+    for (let n = 0; n < 64; n++) cover[n] = Math.round(255 * (1 - Math.pow(1 - mark, n)));
+    let seed = 2463534242;
+    const rand = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; };
+    // each variable is a slab one fourteenth of the block's height, painted over the slabs below it
+    const addLayer = (v) => {
+      let lo = H, hi = 0;
+      for (let year = v === VARS - 1 ? RCV_FROM : 0; year < YEARS; year++) {
+        for (let city = 0; city < CITIES; city++) {
+          const [u, w] = place((city + rand()) / CITIES, (year + rand()) / YEARS, (v + rand()) / VARS);
+          const row = Math.floor(w * W), col = Math.floor(u * W);
+          if (row < 0 || row >= H || col < 0 || col >= W) continue;
+          count[row * W + col]++;
+          if (row < lo) lo = row; if (row > hi) hi = row;
+        }
+      }
+      if (hi < lo) return;
+      const [r, g, b] = TONES[v & 1], tone = (b << 16) | (g << 8) | r;
+      for (let p = lo * W, end = (hi + 1) * W; p < end; p++) {
+        const n = count[p];
+        px[p] = n ? ((cover[Math.min(n, 63)] << 24) | tone) >>> 0 : 0;
+        count[p] = 0;
+      }
+      octx.putImageData(img, 0, 0, 0, lo, W, hi - lo + 1);
+      ctx.drawImage(off, 0, lo, W, hi - lo + 1, 0, lo, W, hi - lo + 1);
+    };
+    ctx.strokeStyle = RULE; ctx.globalAlpha = 0.7; ctx.lineWidth = scale;
+    ctx.beginPath();
+    EDGES.forEach(({ a: p0, b: p1, out }) => {
+      const at = (q, d) => [(q[0] + out[0] * d) * W, (q[1] + out[1] * d) * W];
+      ctx.moveTo(...at(p0, LINE)); ctx.lineTo(...at(p1, LINE));
+      for (const q of [p0, p1]) { ctx.moveTo(...at(q, LINE - TICK)); ctx.lineTo(...at(q, LINE + TICK)); }
+    });
+    ctx.stroke(); ctx.globalAlpha = 1;
+    EDGES.forEach(({ a, b, out }, k) => {
+      const label = labels[k];
+      if (!label) return;
+      const mid = [(a[0] + b[0]) / 2 + out[0] * LABEL[k], (a[1] + b[1]) / 2 + out[1] * LABEL[k]];
+      label.style.left = (mid[0] * 100).toFixed(2) + '%';
+      label.style.top = (mid[1] * 100 * canvas.clientWidth / canvas.clientHeight).toFixed(2) + '%';
+    });
+    wrap.classList.add('is-drawn');
+    if (!animate) { for (let v = 0; v < VARS; v++) addLayer(v); return; }
+    let v = 0;
+    const step = () => { if (run !== job) return; addLayer(v++); if (v < VARS) setTimeout(step, 110); };
+    step();
+  };
+
+  if (calm || !('IntersectionObserver' in window)) draw(false);
+  else {
+    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { io.disconnect(); draw(true); } }, { threshold: 0.4 });
+    io.observe(canvas);
+  }
+  let wait = 0;
+  new ResizeObserver(() => {
+    if (!drawnAt || canvas.clientWidth === drawnAt) return;
+    clearTimeout(wait); wait = setTimeout(() => draw(false), 200);
+  }).observe(canvas);
 })();
