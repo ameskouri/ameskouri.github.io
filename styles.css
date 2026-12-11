@@ -130,7 +130,7 @@ em, cite { font-style: italic; }
 #background { grid-template-rows: auto auto 1fr; }
 #background .section-title, #background .section-body { grid-column: 1 / span 8; }
 /* a head-and-shoulders portrait at 4:5, never squeezed to the height of the text beside it */
-#background .portrait { grid-column: 10 / -1; grid-row: 1 / span 3; justify-self: end; width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; background: var(--surface); }
+#background .portrait { grid-column: 10 / -1; grid-row: 1 / span 3; justify-self: end; width: calc(100% + 20px); max-width: 320px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; background: var(--surface); }
 /* the lines sit under the paragraph and end level with the photo; below 1200px the paragraph is already as tall as the photo, so they run full width beneath both */
 .outputs { grid-column: 1 / span 8; grid-row: 3; align-self: end; display: grid; row-gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
 .outputs li { display: grid; grid-template-columns: clamp(96px, 8.5vw, 128px) minmax(0, 1fr); column-gap: clamp(18px, 1.8vw, 28px); align-items: center; }
