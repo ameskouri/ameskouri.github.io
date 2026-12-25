@@ -1,5 +1,5 @@
 // Offline support. Generated with the site: the two names change whenever the lessons or the sound change.
-const SHELL='tz-shell-ee4de2a42b',SOUND='tz-sound-14d0bdd305',FONTS='tz-fonts',FILES=["./", "course.json", "words.json", "clips.json", "voice.json", "drill.json", "app.webmanifest", "icon-192.png"];
+const SHELL='tz-shell-5d45f0eb1b',SOUND='tz-sound-14d0bdd305',FONTS='tz-fonts',FILES=["./", "course.json", "words.json", "clips.json", "voice.json", "drill.json", "mt.json", "app.webmanifest", "icon-192.png"];
 const base=new URL('./',self.location).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('tz-')&&![SHELL,SOUND,FONTS].includes(k))await caches.delete(k);await self.clients.claim()})()));
