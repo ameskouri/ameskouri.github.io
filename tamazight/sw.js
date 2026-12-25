@@ -1,7 +1,7 @@
 // Offline support. Generated with the site: the two names change whenever the lessons or the sound change.
-const SHELL='tz-shell-bbb4ae124b',SOUND='tz-sound-5b36de7bc5',FONTS='tz-fonts',FILES=["./", "course.json", "words.json", "clips.json", "voice.json", "drill.json", "app.webmanifest", "icon-192.png"];
+const SHELL='tz-shell-e5b21bf0f1',SOUND='tz-sound-14d0bdd305',FONTS='tz-fonts',FILES=["./", "course.json", "words.json", "clips.json", "voice.json", "drill.json", "app.webmanifest", "icon-192.png"];
 const base=new URL('./',self.location).href;
-self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'}))))));
+self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('tz-')&&![SHELL,SOUND,FONTS].includes(k))await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('message',e=>{if(e.data==='have')e.waitUntil(caches.open(SOUND).then(c=>c.keys()).then(k=>e.ports[0].postMessage(k.map(r=>r.url.slice(base.length)))))});
 // audio players ask for parts of a file, so cut the part from the saved whole
